@@ -78,3 +78,11 @@ Escape any user text with `esc()` before putting it in HTML.
 - Login (optional): `sync.js`. `FIREBASE_CONFIG` null hai, isliye abhi "coming soon". Config bharne par Google login + Save/Load cloud. Test nahi hua.
 - Syllabus: 4 CSE branches ke liye owner ke diye units (shortened). Engineering Physics Unit 4 aur practicals baaki.
 - Keep in sync: `index.html`, `samx-study.html` (bina manifest/sw), `sw.js` (cache samx-v2).
+
+
+## Update (8 Dec 2026)
+- App ab single file `index.html` hai (css, js, syllabus, PYQ list, login sab andar). Naksha README.md me.
+- Branch choose karte hi 5 subject: DS/AI-ML: Maths-I, Chemistry, BEEE, WT, UHV. CSE Core/CST/IT: Maths-I, Physics, PPS, IoT, English. Sem 2 me abhi sirf Maths II.
+- Syllabus me har topic alag tick hota hai, unit heading ke saath count. Edit syllabus se topics badal sakte hain.
+- Drive PYQ tab: owner tool se lines banti hain, `PYQ LIST` me paste hoti hain.
+- Physics Unit 3 ka last topic ("Electromagnetic waves") title se jodha hai, MDU PDF se milao.

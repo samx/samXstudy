@@ -115,6 +115,36 @@ a.paper-card:hover,.qcard:hover{border-color:var(--accent);transform:translateY(
 .code{font-family:ui-monospace,Consolas,monospace;font-size:.8rem;white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px}
 textarea.big-text{font-family:ui-monospace,Consolas,monospace;min-height:260px}
 @media (prefers-reduced-motion:reduce){.enter,.panel,.saved .paw,.skeleton{animation:none!important}}
+
+.uh{margin:16px 0 4px;font-size:.95rem;border-top:1.5px solid var(--line);padding-top:10px}
+.uh:first-of-type{border-top:0}
+/* ===== DESKTOP ===== */
+.made{text-align:center;color:var(--muted);font-size:.8rem;font-weight:700;margin-top:24px}
+
+ body{padding-left:230px;padding-right:32px}
+ body.nonav{padding-left:32px}
+ .wrap{max-width:1180px;padding-block:28px 48px}
+ body > nav{top:0;right:auto;width:210px;height:100vh;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch;align-content:flex-start;gap:6px;border-top:0;border-right:1.5px solid var(--line);padding:24px 12px}
+ body > nav a{flex:0 0 auto!important;height:auto!important;max-width:none;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:12px;text-align:left;font-size:.95rem;padding:10px 14px}
+ body > nav a svg{margin:0}
+ body > nav a:hover{background:var(--cat)}
+ body.r-home #app,body.r-syllabus #app{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ body.r-home #app>.hero,body.r-home #app>div:first-child,body.r-syllabus #app>:not(details){grid-column:1/-1}
+ #results,.paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .btn,.item,.card.paper-card{cursor:pointer}
+
+/* ===== MOBILE (chhoti screen) ===== */
+@media (max-width:899px){
+ body,body.nonav{padding-left:0;padding-right:0}
+ .wrap{max-width:none;padding-block:revert}
+ body > nav{top:auto;width:auto;height:auto;border-right:0;border-top:1.5px solid var(--line);flex-direction:row!important;justify-content:center!important;gap:0;padding:0}
+ body > nav a{display:block!important;flex-direction:initial!important;gap:0;padding:6px 0}
+ body > nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;justify-content:center;z-index:5;
+ body > nav a{flex:1;max-width:100px;text-align:center;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:800;border-radius:16px;padding:6px 0}
+ body > nav a svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ body > nav a[aria-current="page"]{background:var(--pink);color:var(--pink-ink)}
+ body.r-home #app,body.r-syllabus #app,#results,.paper-grid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -123,9 +153,75 @@ textarea.big-text{font-family:ui-monospace,Consolas,monospace;min-height:260px}
 <link rel="apple-touch-icon" href="icon-180.png">
 </head>
 <body>
-<div class="wrap"><main id="app" class="stack"></main></div>
+<div class="wrap"><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
+<script>
+/* =====================================================================
+   SamX Study: SETTINGS (yahan se app ke main options badlo)
+   ===================================================================== */
+window.SAMX_CONFIG = {
+  madeBy: "Made by SamX",   // har page ke neeche dikhne wala text
+  firebase: null            // optional login ke liye Firebase config (README dekho)
+};
+
+</script>
+<script>
+/* =====================================================================
+   SYLLABUS DATA (yahan se syllabus badlo)
+   - subjects: har subject = ["Subject ka naam", [lines]]. Line jo "# " se shuru ho wo unit ka heading hai
+     (tick nahi hota), baaki har line ek topic hai jise user tick kar sakta hai.
+   - branches: kis branch ke kis semester me kaun se subject dikhenge.
+   Naya branch/semester add karna ho to branches me ek line jodo.
+   User app me topics khud edit bhi kar sakta hai (Syllabus > Edit syllabus).
+   ===================================================================== */
+const U = s => s.split("|").map((t,i)=>"Unit "+(i+1)+": "+t);
+window.SYLLABUS = {
+  pdf: "https://mdu.ac.in/UpFiles/UpPdfFiles/2025/Oct/4_10-23-2025_18-37-55_B.Tech.%201st%20Year%20as%20per%20NEP%20(H-SCHEME)%20w.e.f.%20the%20session%202025-26.pdf",
+  subjects: {
+    maths1: ["Maths-I: Calculus and Linear Algebra", ["# Unit 1: Calculus", "Indeterminate forms", "L'Hospital's rule", "Maxima and minima", "Rolle's theorem", "Lagrange's Mean Value Theorem", "Cauchy's Mean Value Theorem", "Taylor's theorem", "Maclaurin's theorem", "Taylor and Maclaurin series", "Curvature", "Evolutes and involutes", "Beta and Gamma functions", "Definite integrals and applications", "Surface area of solids of revolution", "Volume of solids of revolution", "# Unit 2: Matrices", "Introduction to matrices", "Matrix addition and multiplication", "Determinants", "Elementary transformations", "Inverse of a matrix", "Rank of a matrix", "Normal form", "Echelon form", "System of linear equations", "Linear independence", "Cramer's rule", "Gauss elimination", "Gauss-Jordan elimination", "# Unit 3: Vector Spaces and Linear Transformations", "Vector spaces", "Subspaces", "Linear combinations", "Linear span", "Linear dependence and independence", "Basis and dimension", "Linear transformations", "Kernel of a linear transformation", "Range and image", "Rank and nullity", "Rank-Nullity theorem", "Matrix representation of linear transformations", "Composition of linear maps", "Inverse linear transformations", "# Unit 4: Advanced Linear Algebra", "Eigenvalues", "Eigenvectors", "Characteristic equation", "Symmetric matrices", "Skew-symmetric matrices", "Orthogonal matrices", "Diagonalization", "Eigenbasis", "Inner product spaces", "Orthogonal vectors", "Orthogonal complements", "Orthonormal basis", "Gram-Schmidt orthogonalization"]],
+    physics: ["Engineering Physics", ["# Unit 1: Quantum Mechanics", "Introduction to quantum mechanics", "Wave-particle duality", "de Broglie hypothesis", "Matter waves", "Heisenberg uncertainty principle", "Wave function", "Schrödinger wave equation", "Time-dependent and time-independent Schrödinger equations", "Physical significance of wave function", "Particle in a one-dimensional box", "Quantum tunnelling", "# Unit 2: Wave Optics and Lasers", "Interference of light", "Young's double-slit experiment", "Diffraction of light", "Fresnel and Fraunhofer diffraction", "Polarization of light", "Brewster's law", "Malus' law", "Lasers and their characteristics", "Spontaneous and stimulated emission", "Population inversion", "Einstein coefficients", "Ruby laser", "He-Ne laser", "Semiconductor laser", "Applications of lasers", "# Unit 3: Electromagnetism and Electromagnetic Waves", "Electric field and potential", "Gauss's law", "Dielectric materials", "Polarization", "Magnetic fields", "Biot-Savart law", "Ampere's circuital law", "Faraday's law of electromagnetic induction", "Maxwell's equations", "Displacement current", "Electromagnetic waves", "# Unit 4: Semiconductor Physics and Modern Materials", "Energy bands in solids", "Conductors, insulators and semiconductors", "Intrinsic semiconductors", "Extrinsic semiconductors", "P-type and N-type semiconductors", "Fermi energy", "PN junction", "Semiconductor devices", "Hall effect", "Superconductivity", "Critical temperature", "Meissner effect", "Type-I and Type-II superconductors", "Nanomaterials", "Properties and applications of nanomaterials"]],
+    beee: ["Basic Electrical and Electronics Engineering (BEEE)", ["# Unit 1: Electrical Circuit Fundamentals", "Introduction to electrical engineering", "Basic electrical quantities", "Voltage, current and resistance", "Electrical circuit elements", "Resistors, inductors and capacitors", "Independent and dependent sources", "Ohm's law", "Kirchhoff's Current Law (KCL)", "Kirchhoff's Voltage Law (KVL)", "DC circuit analysis", "Series and parallel circuits", "Superposition theorem", "Thevenin's theorem", "Norton's theorem", "Sinusoidal waveforms", "Frequency and time period", "Peak, average and RMS values", "Phasor representation", "AC circuits", "Real, reactive and apparent power", "Power factor", "Single-phase AC circuits", "Three-phase balanced circuits", "Star and delta connections", "# Unit 2: Transformers", "Introduction to transformers", "Working principle", "Ideal transformer", "Practical transformer", "Transformer construction", "EMF equation", "Transformation ratio", "Transformer losses", "Equivalent circuit", "Phasor diagrams", "Open-circuit test", "Short-circuit test", "Transformer efficiency", "# Unit 3: Electronic Devices", "Semiconductor fundamentals", "Intrinsic and extrinsic semiconductors", "P-type and N-type semiconductors", "PN junction diode", "Forward and reverse bias", "V-I characteristics", "Rectification fundamentals", "Light Emitting Diode (LED)", "Bipolar Junction Transistor (BJT)", "NPN and PNP transistors", "Common Base configuration", "Common Emitter configuration", "Common Collector configuration", "Transistor as a switch", "MOSFET fundamentals", "MOSFET operation", "# Unit 4: Digital Electronics", "Introduction to digital electronics", "Number systems", "Decimal, binary, octal and hexadecimal", "Number system conversions", "Binary addition and subtraction", "1's and 2's complement", "Boolean algebra", "Boolean laws", "Boolean simplification", "SOP and POS representations", "Logic gates", "AND, OR and NOT gates", "NAND and NOR gates", "XOR and XNOR gates", "Universal gates", "# Practical topics", "Verification of Ohm's law", "Verification of KCL and KVL", "Verification of network theorems", "AC circuit measurements", "Transformer testing", "PN junction diode characteristics", "Zener diode characteristics", "BJT characteristics", "Logic gate verification"]],
+    chem: ["Engineering Chemistry", ["# Unit 1: Atomic and Molecular Structure", "Atomic structure", "Quantum numbers", "Electronic configurations", "Effective nuclear charge", "Atomic and ionic radii", "Ionization energy", "Electron affinity", "Electronegativity", "Polarizability", "Oxidation states", "Molecular Orbital Theory", "Bonding and antibonding orbitals", "Molecular orbital energy diagrams", "Homonuclear molecules", "Heteronuclear molecules", "Molecular orbitals of butadiene", "Molecular orbitals of benzene", "Crystal Field Theory", "Transition metal ions", "Crystal field splitting", "Band theory of solids", "Conductors, insulators and semiconductors", "Doping", "Point defects in solids", "# Unit 2: Stereochemistry and Organic Chemistry", "Introduction to organic chemistry", "Molecular representation", "Structural isomerism", "Stereoisomerism", "Configuration and symmetry", "Chirality", "Enantiomers", "Diastereomers", "Optical activity", "Absolute configuration", "R/S configuration", "Conformational analysis", "Ethane, propane and butane conformations", "Substitution reactions", "Addition reactions", "Elimination reactions", "Oxidation reactions", "Reduction reactions", "Cyclization reactions", "Synthesis of Aspirin", "Synthesis of Paracetamol", "# Unit 3: Intermolecular Forces, Water Chemistry and Corrosion", "Ionic interactions", "Dipole-dipole interactions", "Van der Waals forces", "Hydrogen bonding", "Real gases", "Real gas equations", "Critical phenomena", "Water chemistry", "Hardness of water", "Temporary and permanent hardness", "EDTA method", "Lime-soda process", "Zeolite process", "Demineralisation", "Corrosion", "Dry and wet corrosion", "Electrochemical corrosion", "Factors affecting corrosion", "Corrosion prevention", "Protective coatings", "# Unit 4: Spectroscopic Techniques", "Introduction to spectroscopy", "Electromagnetic radiation", "Interaction of radiation with matter", "UV-Visible spectroscopy", "IR spectroscopy", "Molecular vibrations", "NMR spectroscopy", "Chemical shifts", "MRI fundamentals", "Flame photometry", "Applications of spectroscopic techniques", "# Chemistry practicals", "Surface tension measurement", "Viscosity measurement", "Determination of water hardness", "Determination of chloride content", "Rate constant determination", "Saponification value", "Acid value", "EMF measurements", "Resin preparation", "Aspirin synthesis", "Iodoform synthesis", "Crystal lattice studies"]],
+    wt: ["Workshop Technology (WT)", ["# Unit 1: Manufacturing Processes and Safety", "Introduction to manufacturing", "Classification of manufacturing processes", "Conventional manufacturing", "Non-conventional manufacturing", "Additive manufacturing", "Industrial safety", "Workshop safety rules", "Types of industrial accidents", "Causes of accidents", "Accident prevention", "First aid", "Plant layout", "Types of plant layouts", "# Unit 2: Forming, Carpentry and Fitting", "Hot working", "Cold working", "Rolling", "Extrusion", "Forging", "Drawing", "Wire drawing", "Spinning", "Sheet metal operations", "Shearing", "Punching", "Blanking", "Piercing", "Bending", "Forming", "Timber and its properties", "Types of timber", "Timber defects", "Carpentry tools", "Carpentry operations", "Fitting tools", "Fitting operations", "Glass cutting", "# Unit 3: Casting and Machine Tools", "Introduction to casting", "Casting processes", "Steps involved in casting", "Types of patterns", "Pattern allowances", "Moulding sand", "Properties of moulding sand", "Sand preparation", "Gating system", "Risers", "Metal melting", "Cupola furnace", "Casting defects", "Remedies for casting defects", "Plastic moulding", "Lathe machine", "Lathe operations", "Turning", "Facing", "Taper turning", "Thread cutting", "CNC machining", "Shaper machine", "Planer machine", "# Unit 4: Welding", "Introduction to welding", "Classification of welding processes", "Gas welding", "Oxy-acetylene welding", "Resistance welding", "Spot welding", "Seam welding", "Arc welding", "TIG welding", "MIG welding", "Welding equipment", "Welding defects", "Causes and remedies", "Soldering", "Brazing", "# Workshop practicals", "Carpentry operations", "Fitting operations", "Plumbing operations", "Sheet metal work", "Gas welding", "Arc welding", "Soldering", "Foundry practice", "Basic machine operations"]],
+    uhv: ["Universal Human Values (UHV)", ["# Unit 1: Introduction to Value Education", "Understanding value education", "Need for value education", "Basic guidelines for value education", "Self-exploration", "Content of self-exploration", "Natural acceptance", "Experiential validation", "Basic human aspirations", "Happiness and prosperity", "Understanding happiness", "Understanding prosperity", "Human goals and priorities", "# Unit 2: Harmony in the Human Being", "Understanding the human being", "Human being as the coexistence of Self and Body", "Needs of the Self", "Needs of the Body", "Happiness and physical facilities", "Understanding the Self", "Activities of the Self", "Harmony between Self and Body", "Self-regulation", "Health", "Programme for self-regulation and health", "# Unit 3: Harmony in Family and Society", "Family as the basic unit of human interaction", "Values in human relationships", "Trust", "Respect", "Affection", "Care", "Guidance", "Reverence", "Glory", "Gratitude", "Love", "Justice in relationships", "Understanding society", "Undivided society", "Universal human order", "# Unit 4: Harmony in Nature and Existence", "Understanding nature", "Four orders of nature", "Material order", "Plant or bio order", "Animal order", "Human order", "Interconnectedness in nature", "Mutual fulfilment", "Coexistence", "Harmony in existence", "Professional ethics", "Ethical human conduct", "Holistic development"]],
+    pps: ["Programming for Problem Solving (PPS)", ["# Unit 1: Computer Fundamentals", "Introduction to computers", "Characteristics of computers", "Classification of computers", "Functional units of computers", "Computer block diagram", "Input and output units", "Central Processing Unit (CPU)", "Arithmetic Logic Unit (ALU)", "Control Unit", "Primary memory", "Secondary memory", "Memory hierarchy", "RAM and ROM", "Memory units and conversions", "Computer software", "System software", "Application software", "Operating systems", "Number systems", "Decimal number system", "Binary number system", "Octal number system", "Hexadecimal number system", "Number system conversions", "Binary arithmetic", "ASCII", "BCD", "EBCDIC", "Excess-3 code", "Gray code", "# Unit 2: Problem-solving Techniques", "Introduction to problem-solving", "Logical problem-solving", "Numerical problem-solving", "Algorithms", "Characteristics of algorithms", "Flowcharts", "Flowchart symbols", "Pseudocode", "Programming languages", "Machine language", "Assembly language", "High-level languages", "Compiler", "Interpreter", "Assembler", "Compilation process", "Program execution", "Syntax errors", "Logical errors", "Debugging", "Structure of a C program", "# Unit 3: Fundamentals of C Programming", "History of C", "Features of C", "Structure of C programs", "Character sets", "Escape sequences", "Format specifiers", "C tokens", "Keywords", "Identifiers", "Variables", "Constants", "Data types", "Type conversion", "Type casting", "Operators", "Arithmetic operators", "Relational operators", "Logical operators", "Assignment operators", "Increment and decrement operators", "Bitwise operators", "Conditional operator", "Expressions", "Operator precedence", "Operator associativity", "Input and output statements", "Decision-making statements", "if", "if-else", "Nested if", "else-if ladder", "switch", "Loops", "for", "while", "do-while", "Nested loops", "break and continue", "Arrays", "One-dimensional arrays", "Two-dimensional arrays", "Multidimensional arrays", "Strings", "String handling functions", "Linear search", "Binary search", "Bubble sort", "# Unit 4: Advanced C Programming", "Introduction to functions", "Function declaration", "Function definition", "Function calling", "Types of functions", "Library functions", "User-defined functions", "Call by value", "Call by reference", "Recursion", "Recursive functions", "Factorial using recursion", "Fibonacci using recursion", "Input-output functions", "Preprocessor directives", "Macros", "Storage classes", "Automatic variables", "External variables", "Static variables", "Register variables", "Structures", "Unions", "Pointers", "Pointer declaration", "Pointer initialization", "Pointer arithmetic", "Pointers and arrays", "Pointers and functions", "Generic pointers", "Self-referential structures", "Linked lists", "File handling", "File opening and closing", "Reading and writing files", "Dynamic memory allocation", "malloc()", "calloc()", "realloc()", "free()", "Time complexity", "Space complexity", "# PPS practicals", "Basic C programs", "Input and output operations", "Arithmetic operations", "Conditional statements", "Loop-based programs", "Pattern printing", "Number-based problems", "Array operations", "Matrix operations", "String manipulation", "Searching and sorting", "User-defined functions", "Recursion", "Pointers", "Structures and unions", "File handling", "Dynamic memory allocation"]],
+    iot: ["Introduction to Internet of Things (IoT)", ["# Unit 1: Networking and IoT Fundamentals", "Introduction to computer networks", "Network fundamentals", "Types of networks", "LAN, MAN and WAN", "Network topologies", "Layered network models", "OSI model", "TCP/IP model", "Evolution of IoT", "Introduction to Internet of Things", "Characteristics of IoT", "IoT architecture", "IoT enabling technologies", "IoT networking components", "Sensors", "Sensor characteristics", "Types of sensors", "Sensor selection", "Sensing considerations", "Actuators", "Types of actuators", "Actuator characteristics", "# Unit 2: IoT Processing", "Introduction to IoT processing", "Data formats", "Data collection", "Data processing", "Importance of processing in IoT", "Processing topologies", "Edge processing", "Fog processing", "Cloud processing", "IoT device design", "Hardware selection", "Software selection", "Device selection considerations", "Processing offloading", "# Unit 3: Associated IoT Technologies", "Introduction to cloud computing", "Cloud computing architecture", "Cloud deployment models", "Public cloud", "Private cloud", "Hybrid cloud", "Community cloud", "Cloud service models", "IaaS", "PaaS", "SaaS", "Virtualization", "Virtual machines", "Cloud implementation", "Service Level Agreements (SLA)", "Sensor-cloud architecture", "Sensors-as-a-Service", "# Unit 4: IoT Applications and Case Studies", "Introduction to IoT applications", "Smart agriculture", "Agricultural IoT systems", "Smart irrigation", "Agricultural case studies", "Vehicular IoT", "Connected vehicles", "Vehicle monitoring", "Healthcare IoT", "Remote patient monitoring", "Wearable devices", "Healthcare case studies", "IoT analytics", "Data collection and analysis", "Applications of IoT analytics"]],
+    english: ["English", ["# Unit 1: Basic Writing Skills", "Fundamentals of English grammar", "Sentence construction", "Parts of speech", "Nouns", "Pronouns", "Verbs", "Adjectives", "Adverbs", "Prepositions", "Subject-verb agreement", "Noun-pronoun agreement", "Verb patterns", "Sentence structure", "Common grammatical errors", "# Unit 2: Vocabulary and Grammar", "Vocabulary development", "One-word substitutions", "Common idioms", "Phrases", "Tenses", "Present tense", "Past tense", "Future tense", "Active voice", "Passive voice", "Direct and indirect speech", "Grammatical cohesion", "Sentence correction", "Appropriate word usage", "# Unit 3: Oral Communication and Phonetics", "Introduction to communication", "Verbal communication", "Non-verbal communication", "Oral communication", "Communication barriers", "Phonetics", "Speech sounds", "Vowels", "Consonants", "Phonemes", "Syllables", "Word stress", "Sentence stress", "Intonation", "Phonetic transcription", "Pronunciation skills", "# Unit 4: Reading and Writing", "Reading comprehension", "Reading techniques", "Identifying main ideas", "Understanding supporting details", "Vocabulary in context", "The Secret of Work by Swami Vivekananda", "Patriotism Beyond Politics and Religion by Dr. A.P.J. Abdul Kalam", "Official letter writing", "Formal correspondence", "Academic writing", "Social communication"]],
+    maths2: ["Maths II: Probability and Statistics", U("Probability, Bayes rule, discrete distributions|Continuous and bivariate distributions|Moments, correlation, regression, curve fitting|Tests of significance, chi-square")]
+  },
+  branches: (() => {
+    const SET_DS = ["maths1","chem","beee","wt","uhv"];            // Data Science, AI/ML
+    const SET_CS = ["maths1","physics","pps","iot","english"];     // CSE Core, CST, IT
+    return {
+      "B.Tech CSE (Data Science)": {1: SET_DS, 2: ["maths2"]},
+      "B.Tech CSE (AI/ML)":        {1: SET_DS, 2: ["maths2"]},
+      "B.Tech CSE (Core)":         {1: SET_CS, 2: ["maths2"]},
+      "B.Tech CST":                {1: SET_CS, 2: ["maths2"]},
+      "B.Tech IT":                 {1: SET_CS, 2: ["maths2"]}
+    };
+  })()
+};
+
+</script>
+<script>
+/* =====================================================================
+   PYQ LIST (Google Drive)
+   Sabse aasan tarika: app me PYQs > Drive tab > "Add Drive paper (owner tool)".
+   Wahan link, branch, semester, subject bharo, "Add line" dabao, "Copy all" karo,
+   aur lines yahan [ ] ke andar paste kar do. GitHub par commit karo, bas.
+
+   Haath se likhna ho to ek line aisi hoti hai:
+   {"title":"Maths-I Dec 2025","course":"B.Tech CSE (Data Science)","sem":1,"subject":"Maths-I","year":2025,"url":"https://drive.google.com/file/d/XXXX/view"},
+   - course: "all" ya branch ka naam (jaise setup me dikhta hai). Ek se zyada ho to ["B.Tech CST","B.Tech CSE (Core)"]
+   - sem: "all" ya number 1-8 (ya [1,2])
+   User ko sirf apni branch aur semester ke papers dikhte hain.
+   Har line ke baad comma (,) zaroor lagao.
+   ===================================================================== */
+window.DRIVE_PYQS = [
+];
+
+</script>
 <script>
 /* =====================================================================
    3. APNA DATA YAHAN BADLO
@@ -143,85 +239,27 @@ const UNIVERSITIES = {
       ["Student portal", "https://student.mdu.ac.in/index", ["Student services","Student services"]],
       ["University website", "https://mdu.ac.in", ["Main website","Main website"]]
     ],
+    // Naya course add karna ho to ek line jodo. Syllabus js/data/syllabus.js me jata hai.
     courses: {
-      "B.Tech CSE": { semesters: 8, subjects: {
-        1: ["Mathematics I","Physics","Programming in C","English"],
-        2: ["Mathematics II","Chemistry","Basic Electrical","Engineering Graphics"],
-        3: ["Data Structures","Digital Electronics","OOP with C++","Discrete Maths"],
-        4: ["Operating Systems","Computer Organisation","Algorithms","Web Technology"],
-        5: ["DBMS","Computer Networks","Formal Languages","Software Engineering"],
-        6: ["Compiler Design","Artificial Intelligence","Java Programming","Computer Graphics"],
-        7: ["Machine Learning","Cloud Computing","Cyber Security","Project I"],
-        8: ["Big Data","Mobile Computing","Professional Ethics","Project II"] }},
-      "B.Tech ECE": { semesters: 8, subjects: {
-        1: ["Mathematics I","Physics","Programming in C","English"],
-        3: ["Electronic Devices","Network Theory","Signals and Systems","Digital Electronics"],
-        5: ["Microprocessors","Analog Circuits","Control Systems","Communication Systems"] }},
-      "B.Tech IT": { semesters: 8, subjects: {} },
-      "B.Tech Mechanical": { semesters: 8, subjects: {} },
-      "B.Tech Civil": { semesters: 8, subjects: {} },
-      "BCA": { semesters: 6, subjects: {
-        1: ["Computer Fundamentals","Programming in C","Mathematics","English"],
-        3: ["Data Structures","Operating Systems","DBMS","OOP with C++"],
-        5: ["Java Programming","Web Designing","Computer Networks","Software Engineering"] }},
-      "BBA": { semesters: 6, subjects: {
-        1: ["Principles of Management","Business Economics","Financial Accounting","Business Communication"],
-        3: ["Organisational Behaviour","Marketing Management","Business Statistics","Cost Accounting"],
-        5: ["Strategic Management","Financial Management","Human Resource Management","Entrepreneurship"] }}
+      "B.Tech CSE (Data Science)": { semesters: 8 },
+      "B.Tech CSE (AI/ML)": { semesters: 8 },
+      "B.Tech CSE (Core)": { semesters: 8 },
+      "B.Tech CST": { semesters: 8 },
+      "B.Tech ECE": { semesters: 8 },
+      "B.Tech IT": { semesters: 8 },
+      "B.Tech Mechanical": { semesters: 8 },
+      "B.Tech Civil": { semesters: 8 },
+      "BCA": { semesters: 6 },
+      "BBA": { semesters: 6 }
     }
   }
 };
-// Har subject ke sample topics
-const SAMPLE_TOPICS = ["Unit 1: Basics","Unit 2: Core concepts","Unit 3: Practice questions","Unit 4: Revision"];
 
-/* ===== NEP H-SCHEME: B.Tech 1st year, admission 2025 se =====
-   MDU ke PDF se chhota karke likha hai. Verified nahi hai, PDF se milao. */
-const NEP_PDF = "https://mdu.ac.in/UpFiles/UpPdfFiles/2025/Oct/4_10-23-2025_18-37-55_B.Tech.%201st%20Year%20as%20per%20NEP%20(H-SCHEME)%20w.e.f.%20the%20session%202025-26.pdf";
-const U = s => s.split("|").map((t,i)=>"Unit "+(i+1)+": "+t);
-const NEP = {
-  // [Maths sem 1, Maths sem 2, Physics]
-  branches: {"B.Tech CSE":["cs1","cs2","p103"], "B.Tech IT":["cs1","cs2","p103"], "B.Tech ECE":["m1","m2","p101"],
-             "B.Tech Mechanical":["m1","m2","p101"], "B.Tech Civil":["m1","m2","p104"]},
-  maths: {
-    cs1:["Maths I: Calculus and Linear Algebra", U("Calculus, series, Beta/Gamma functions|Matrices, rank, linear equations|Vector spaces and linear maps|Eigenvalues, diagonalization, Gram-Schmidt")],
-    cs2:["Maths II: Probability and Statistics", U("Probability, Bayes rule, discrete distributions|Continuous and bivariate distributions|Moments, correlation, regression, curve fitting|Tests of significance, chi-square")],
-    m1:["Maths I: Calculus and Matrices", U("Calculus, series expansion, Beta/Gamma functions|Sequences, series, Fourier series|Partial derivatives, gradient, divergence, curl|Matrices, rank, eigenvalues")],
-    m2:["Maths II: Calculus, Differential Equations, Complex Analysis", U("Double and triple integrals, Green/Gauss/Stokes|Differential equations|Complex functions and mappings|Contour integrals and residues")]
-  },
-  physics: {
-    p101:["Introduction to Electromagnetic Theory", U("Electrostatics and dielectrics|Magnetostatics and magnetic materials|Faraday law and Maxwell equations|Electromagnetic waves")],
-    p103:["Semiconductor Physics", U("Quantum physics basics, Schrodinger equation|Band theory and Fermi level|Semiconductors, junctions, solar cells, LEDs|Lasers and semiconductor lasers")],
-    p104:["Mechanics", U("Coordinate systems, non-inertial frames|Central forces, orbits, oscillators|Rigid body motion, moment of inertia|Equilibrium, friction, beams, trusses")]
-  },
-  groupA: [
-    ["Programming for Problem Solving", U("Computer basics, memory, number systems|Algorithms, flowcharts, C compilation|C basics, loops, arrays, strings, sorting|Functions, structures, pointers, files")],
-    ["Engineering Graphics and Design", U("Instruments, conic sections, scales|Projection of points and lines|Projection of planes and solids|Sections, development, isometric projection")],
-    ["English", U("Agreement, prepositions, verb patterns|Vocabulary, idioms, tenses, voice|Phonetics basics|Literary texts and official letters")]
-  ],
-  groupB: [
-    ["Chemistry", U("Molecular orbitals, periodic properties|Stereochemistry and organic reactions|Gases, water hardness, corrosion|Spectroscopy: UV, IR, NMR")],
-    ["Basics of Electrical and Electronics", U("Circuits, network theorems, AC|Transformers|Diode, BJT, MOSFET|Number systems and logic gates")],
-    ["Workshop Technology", U("Manufacturing processes, safety|Hot/cold working, sheet metal, fitting|Casting and machine tools|Welding, soldering, brazing")],
-    ["Universal Human Values", ["Module 1: Value education","Module 2: Harmony in the human being","Module 3: Harmony in family and society","Module 4: Harmony in nature","Module 5: Professional ethics"]]
-  ],
-  // Group A ka "Basics of Engineering" subject (college ke hisaab se)
-  basics: {
-    "Introduction to IoT": U("Networking, sensors, actuators|Data processing and device design|Cloud computing|Case studies and IoT analytics"),
-    "Basics of Civil Engineering": U("Scope and surveying|Materials and buildings|Fluids, soil, foundations|Water, sewage, transport"),
-    "Basics of Mechanical Engineering": U("Machine tools and thermodynamics|Refrigeration, turbines, pumps|Power transmission, stress and strain|Manufacturing and CNC"),
-    "Other": []
-  },
-  labs: {A:"Physics Lab, Programming Lab, Language Lab", B:"Chemistry Lab, Electrical and Electronics Lab, Workshop Lab, Design Thinking and Idea Lab"}
-};
-const isNep = p => p.uni==="mdu" && Number(p.year)>=2025 && Number(p.sem)<=2 && Object.hasOwn(NEP.branches, p.course);
-function nepSubjects(p){
-  const b = NEP.branches[p.course], sem = Number(p.sem);
-  const list = [NEP.maths[b[sem-1]]];
-  if(p.group==="B") list.push(...NEP.groupB);
-  else { const basic = Object.hasOwn(NEP.basics, p.basic) ? p.basic : Object.keys(NEP.basics)[0];
-    list.push(NEP.physics[b[2]], ...NEP.groupA, [basic.startsWith("Other")?"Basics of Engineering":basic, NEP.basics[basic]]); }
-  return list;
-}
+/* Syllabus js/data/syllabus.js se aata hai */
+const SYL = window.SYLLABUS || {subjects:{}, branches:{}};
+const NEP_PDF = SYL.pdf || "";
+const baseSyllabus = p => ((SYL.branches[p.course]||{})[Number(p.sem)] || []).map(id => SYL.subjects[id]).filter(Boolean);
+const hasBase = p => baseSyllabus(p).length > 0;
 
 /* ===== 4. APP KA CODE (isse chhedne ki zarurat nahi) ===== */
 const KEY = "mochi-study-v1";
@@ -250,19 +288,21 @@ const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 const uni = () => UNIVERSITIES[S.profile.uni];
 const course = () => uni().courses[S.profile.course];
-const pkey = () => [S.profile.uni,S.profile.course,S.profile.sem].join("|") + (isNep(S.profile) ? "|H"+(S.profile.group||"A") : "");
+const pkey = () => [S.profile.uni,S.profile.course,S.profile.sem].join("|");
 function subjects(){
-  const base = course().subjects[S.profile.sem] || ["Subject 1","Subject 2","Subject 3","Subject 4"];
   const ex = S.extra[pkey()] || {subjects:[], topics:{}};
+  if(ex.list) return ex.list;
   const added = customSyllabus(S.profile.uni, S.profile.course, S.profile.sem);
-  const list = added ? added.map(s=>[s.name, s.topics]) : isNep(S.profile) ? nepSubjects(S.profile) : base.map(n=>[n, SAMPLE_TOPICS]);
+  const list = added ? added.map(s=>[s.name, s.topics]) : baseSyllabus(S.profile);
   return [...list.map(([n,t])=>({name:n, topics:[...t, ...(ex.topics[n]||[])]})),
           ...ex.subjects.map(n=>({name:n, custom:true, topics:ex.topics[n]||[]}))];
 }
 const tkey = (s,t) => pkey()+"|"+s+"|"+t;
+const isH = t => String(t).startsWith("# ");
+const unitCount = (s,j) => { let a=0,k=0; for(let x=j+1;x<s.topics.length&&!isH(s.topics[x]);x++){ a++; if(S.done[tkey(s.name,s.topics[x])]) k++; } return k+"/"+a; };
 function progress(list){
   let all=0, ok=0;
-  list.forEach(s=>s.topics.forEach(t=>{all++; if(S.done[tkey(s.name,t)]) ok++;}));
+  list.forEach(s=>s.topics.forEach(t=>{ if(isH(t)) return; all++; if(S.done[tkey(s.name,t)]) ok++;}));
   return {all, ok, pct: all ? Math.round(ok*100/all) : 0};
 }
 function sampleExams(){
@@ -298,6 +338,7 @@ function cleanBackup(text){
   out.lib = cleanLib(b.lib); out.bm = cleanBm(b.bm);
   for(const [k,v] of Object.entries(b.extra||{})) out.extra[k] = {subjects:(v.subjects||[]).map(String),
     topics:Object.fromEntries(Object.entries(v.topics||{}).map(([s,t])=>[s,t.map(String)]))};
+  for(const [k,v] of Object.entries(b.extra||{})) if(Array.isArray(v.list)) out.extra[k].list = v.list.map(s=>({name:String(s.name), topics:(s.topics||[]).map(String)}));
   for(const [k,v] of Object.entries(b.stats||{})) if(okDate(k)) out.stats[k] = {sessions:Number(v.sessions)||0, minutes:Number(v.minutes)||0};
   out.prefs = {admin:q.admin!==false, lang:q.lang==="hi"?"hi":"en", theme:["auto","light","dark"].includes(q.theme)?q.theme:"auto", font:["14","16","18","20"].includes(q.font)?q.font:"16",
     focus:num(q.focus,D.focus,180), short:num(q.short,D.short,180), long:num(q.long,D.long,180), rounds:num(q.rounds,D.rounds,10),
@@ -344,7 +385,7 @@ const themeBtn = settings => { const dk = document.documentElement.getAttribute(
 
 const SCREENS = {
   setup(){
-    if(!draft) draft = {...(S.profile || {uni:"mdu", college:UNIVERSITIES.mdu.colleges[0], course:"B.Tech CSE", year:new Date().getFullYear()-1, sem:3, name:""})};
+    if(!draft) draft = {...(S.profile || {uni:"mdu", college:UNIVERSITIES.mdu.colleges[0], course:"B.Tech CSE (Data Science)", year:new Date().getFullYear()-1, sem:3, name:""})};
     if(!UNIVERSITIES[draft.uni].colleges.includes(draft.college)) draft.college=UNIVERSITIES[draft.uni].colleges[0];
     const u = UNIVERSITIES[draft.uni], c = u.courses[draft.course];
     const opts = (list, sel) => list.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(sel)?"selected":""}>${esc(l)}</option>`).join("");
@@ -358,16 +399,11 @@ const SCREENS = {
       <label>${L("Your name","Tumhara naam")}<input id="s-name" data-draft="name" value="${esc(draft.name||"")}" maxlength="30"></label>
       <label>University<select id="s-uni" data-draft="uni">${opts(Object.entries(UNIVERSITIES).map(([k,v])=>[k,v.name]), draft.uni)}</select></label>
       <label>College<select id="s-college" data-draft="college">${opts(colleges, draft.college)}</select></label>
-      <label>Course<select id="s-program" data-draft="program">${opts(programs.map(k=>[k,k]), program(draft.course))}</select></label>
-      ${branches.length?`<label>Branch<select id="s-course" data-draft="course">${opts(branches.map(k=>[k,k.slice(program(k).length+1)]), draft.course)}</select></label>`:""}
+      <label>Course and branch<select id="s-course" data-draft="course">${opts(names.map(k=>[k,k]), draft.course)}</select></label>
       <div class="two">
         <label>Admission year<select id="s-year" data-draft="year">${opts(Array.from({length:7},(_,i)=>[y-i,y-i]), draft.year)}</select></label>
         <label>Semester<select id="s-sem" data-draft="sem">${opts(Array.from({length:c.semesters},(_,i)=>[i+1,"Semester "+(i+1)]), draft.sem)}</select></label>
       </div>
-      ${isNep(draft)?`<label>${L("Your group this semester (ask your college)","Is semester ka group (college se pata karo)")}<select id="s-group" data-draft="group">${opts([["A","Group A: Physics, Programming, English"],["B","Group B: Chemistry, Electrical, Workshop"]], draft.group||"A")}</select></label>
-      ${draft.group==="B"?"":`<label>${L("Basics of Engineering subject","Basics of Engineering wala subject")}<select id="s-basic" data-draft="basic">${opts(Object.keys(NEP.basics).map(k=>[k, k==="Other"?L("Other (add your own topics)","Other (khud topics add karo)"):k]), draft.basic)}</select></label>`}
-      <p class="muted"><span class="tag">New NEP scheme</span> ${L("Syllabus is shortened from an MDU PDF. Exam dates are still samples.","Syllabus MDU ke PDF se chhota karke liya hai. Exam dates abhi bhi sample hain.")}</p>`
-      :`<p class="muted"><span class="tag">Sample data</span> ${L("Syllabus and exam dates are examples only. Not official or verified.","Syllabus aur exam dates sirf example hain. Official ya verified nahi.")}</p>`}
       <button class="btn main" type="submit">Save and start</button>
     </form>`;
   },
@@ -382,7 +418,7 @@ const SCREENS = {
     return `${themeBtn(true)}<div class="hero">${cat(mood)}<div class="grow"><h1>Hi${p.name?", "+esc(p.name):""}!</h1><p>${msg}</p><p class="muted">${esc(p.course)} · Sem ${p.sem} · ${esc(p.college)}</p></div></div>
     <section class="card"><div class="row between"><h2>${L("Today's tasks","Aaj ke tasks")}</h2><a class="btn small" href="#planner">Add / edit</a></div>
       ${tasks.length ? tasks.map(t=>taskRow(t,false)).join("") : `<p class="muted">${L("No tasks for today.","Aaj ke liye koi task nahi hai.")}</p>`}</section>
-    <section class="card"><div class="row between"><h2>Next exam</h2>${ex&&ex.sample?'<span class="tag">Sample date</span>':""}</div>
+    <section class="card"><div class="row between"><h2>Next exam</h2></div>
       ${ex ? `<div class="big">${d===0?L("Today","Aaj"):L(d+(d===1?" day left":" days left"), d+" din baaki")}</div><p><b>${esc(ex.name)}</b> · ${nice(ex.date)}</p>` : `<p class="muted">${L("No exam date yet.","Koi exam date nahi hai.")}</p>`}
       <a class="btn small" href="#planner">${L("Add your exam date","Apni exam date daalo")}</a></section>
     <section class="card"><h2>Study progress</h2><div class="row between"><span class="big">${pr.pct}%</span><span class="muted">${pr.ok} of ${pr.all} topics done</span></div>
@@ -392,15 +428,18 @@ const SCREENS = {
     ${weekCard()}`;
   },
   syllabus(){
-    const list = subjects(), pr = progress(list);
-    return `<div class="row between"><h1>Syllabus</h1><span class="tag">${hasAdded()?L("Added syllabus, not verified","Add kiya hua, verified nahi"):isNep(S.profile)?L("NEP H-scheme, please verify","NEP H-scheme, verify karo"):"Sample syllabus, not official"}</span></div>
-    ${isNep(S.profile)&&!hasAdded()?`<p class="muted">Group ${S.profile.group==="B"?"B":"A"}. ${L("Topics are shortened from an MDU PDF. Before exams, check the","Topics MDU ke PDF ka chhota roop hain, exam se pehle")} <a style="color:var(--accent)" href="${NEP_PDF}" target="_blank" rel="noopener noreferrer">original PDF</a>${L("."," se milao.")} Labs: ${NEP.labs[S.profile.group==="B"?"B":"A"]}.</p>`:""}
-    <section class="card"><p>Semester ${S.profile.sem}: <b>${pr.pct}%</b> complete</p><div class="bar"><i style="width:${pr.pct}%"></i></div></section>
-    ${list.map((s,i)=>{const p=progress([s]);return `<details class="card" data-subject="${i}" ${openSubject===i?"open":""}><summary>${esc(s.name)} <span class="muted">${p.ok}/${p.all}</span></summary>
+    const list = subjects(), pr = progress(list), ed = sylEdit;
+    const pdfLink = hasBase(S.profile)&&NEP_PDF ? `<p class="muted">${L("Topics are shortened from the MDU syllabus. Before exams, check the","Topics MDU syllabus ka chhota roop hain, exam se pehle")} <a style="color:var(--accent)" href="${NEP_PDF}" target="_blank" rel="noopener noreferrer">original PDF</a>${L(".",". se milao.")}</p>` : "";
+    return `<div class="row between"><h1>Syllabus</h1><button class="btn small" data-act="sylEdit" aria-pressed="${ed}">${ed?L("Done","Ho gaya"):L("Edit syllabus","Syllabus edit karo")}</button></div>
+    ${pdfLink}
+    ${list.length?`<section class="card"><p>Semester ${S.profile.sem}: <b>${pr.pct}%</b> complete</p><div class="bar"><i style="width:${pr.pct}%"></i></div></section>`:`<p class="card muted">${L("No syllabus for this course and semester yet. Add your subjects below.","Is course aur semester ka syllabus abhi nahi hai. Neeche se subject add karo.")}</p>`}
+    ${list.map((s,i)=>{const p=progress([s]);return `<details class="card" data-subject="${i}" ${openSubject===i||ed&&list.length===1?"open":""}><summary>${esc(s.name)} <span class="muted">${p.ok}/${p.all}</span></summary>
       <div class="bar" style="margin:10px 0"><i style="width:${p.pct}%"></i></div>
-      ${s.topics.map(t=>`<div class="item"><label><input type="checkbox" data-act="topic" data-key="${esc(tkey(s.name,t))}" ${S.done[tkey(s.name,t)]?"checked":""}><span class="grow ${S.done[tkey(s.name,t)]?"done":""}">${esc(t)}</span></label></div>`).join("")}
-      <form class="row" data-form="topic" data-name="${esc(s.name)}"><input class="grow" style="flex:1" name="t" id="topic-${i}" placeholder="${L("New topic","Naya topic")}" required maxlength="80" aria-label="${L("New topic","Naya topic")}"><button class="btn small">Add</button></form></details>`}).join("")}
-    <form class="card" data-form="subject"><h2>${L("Add a subject","Subject add karo")}</h2><div class="row"><input style="flex:1" name="s" id="new-subject" placeholder="${L("Subject name","Subject ka naam")}" required maxlength="60" aria-label="${L("Subject name","Subject ka naam")}"><button class="btn main">Add</button></div></form>`;
+      ${ed?`<div class="row"><input style="flex:1" data-ren="sub" data-i="${i}" value="${esc(s.name)}" maxlength="60" aria-label="Subject name"><button class="btn small" data-act="delSub" data-i="${i}" aria-label="Delete subject">✕</button></div>`:""}
+      ${s.topics.map((t,j)=>ed?`<div class="item"><input class="grow" style="flex:1" data-ren="top" data-i="${i}" data-j="${j}" value="${esc(t)}" maxlength="120" aria-label="Topic"><button class="btn small" data-act="delTopic" data-i="${i}" data-j="${j}" aria-label="Delete topic">✕</button></div>`:isH(t)?`<h3 class="uh">${esc(t.slice(2))} <span class="muted">${unitCount(s,j)}</span></h3>`:`<div class="item"><label><input type="checkbox" data-act="topic" data-key="${esc(tkey(s.name,t))}" ${S.done[tkey(s.name,t)]?"checked":""}><span class="grow ${S.done[tkey(s.name,t)]?"done":""}">${esc(t)}</span></label></div>`).join("")}
+      <form class="row" data-form="topic" data-name="${esc(s.name)}"><input class="grow" style="flex:1" name="t" id="topic-${i}" placeholder="${L("New topic","Naya topic")}" required maxlength="120" aria-label="${L("New topic","Naya topic")}"><button class="btn small">Add</button></form></details>`}).join("")}
+    <form class="card" data-form="subject"><h2>${L("Add a subject","Subject add karo")}</h2><div class="row"><input style="flex:1" name="s" id="new-subject" placeholder="${L("Subject name","Subject ka naam")}" required maxlength="60" aria-label="${L("Subject name","Subject ka naam")}"><button class="btn main">Add</button></div></form>
+    ${ed?`<button class="btn" data-act="sylReset">${askSylReset?L("Tap again to restore default","Dobara tap karo, default wapas aa jayega"):L("Restore default syllabus","Default syllabus wapas lao")}</button>`:""}`;
   },
   planner(){
     const t = S.tasks.find(x=>x.id===editId);
@@ -415,7 +454,7 @@ const SCREENS = {
     <section class="card"><div class="row"><button class="btn small" data-act="filter" data-v="open" aria-pressed="${filter==="open"}">${L("Pending","Baaki")}</button><button class="btn small" data-act="filter" data-v="done" aria-pressed="${filter==="done"}">Done</button></div>
       ${list.length?list.map(x=>taskRow(x,true)).join(""):`<p class="muted">${filter==="done"?L("No finished tasks yet.","Abhi koi task done nahi hua."):L("Nothing pending. Add a new task above.","Koi task baaki nahi. Upar se naya add karo.")}</p>`}</section>
     <section class="card"><h2>Exam dates</h2>
-      ${myExams().map(e=>`<div class="item"><span class="grow">${esc(e.name)}<br><span class="muted">${nice(e.date)}</span> ${e.sample?'<span class="tag">Sample</span>':""}</span><button class="btn small" data-act="delExam" data-id="${e.id}" aria-label="Delete exam">✕</button></div>`).join("") || `<p class="muted">${L("No exams.","Koi exam nahi.")}</p>`}
+      ${myExams().map(e=>`<div class="item"><span class="grow">${esc(e.name)}<br><span class="muted">${nice(e.date)}</span> </span><button class="btn small" data-act="delExam" data-id="${e.id}" aria-label="Delete exam">✕</button></div>`).join("") || `<p class="muted">${L("No exams.","Koi exam nahi.")}</p>`}
       <form class="stack" data-form="exam"><div class="two"><label>Exam / subject<input id="e-name" name="name" required maxlength="60"></label><label>Date<input id="e-date" type="date" name="date" required></label></div><button class="btn">Add exam date</button></form></section>`;
   },
   timer(){
@@ -463,8 +502,9 @@ function render(){
   if(route!=="timer") full = false;
   $("#app").innerHTML = SCREENS[route]() + (storageOk?"":`<p class="muted">${L("This browser is not saving your data. Try turning off private mode.","Is browser mein save nahi ho pa raha. Private mode band karke dekho.")}</p>`);
   $("#nav").hidden = !S.profile;
+  document.body.className = (S.profile?"":"nonav ")+"r-"+route+(route==="paper"||route.startsWith("pyq")?" lib":"");
   const inLib = route==="paper" || route.startsWith("pyq");
-  document.body.classList.toggle("lib", inLib);
+  
   $("#nav").innerHTML = Object.entries(ICONS).filter(([k])=>k!=="prefs").map(([k,[l,p]])=>`<a href="#${k}" ${route===k||(k==="pyq"&&inLib)?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</a>`).join("");
 }
 function go(){
@@ -607,7 +647,7 @@ document.addEventListener("submit", e=>{
   if(kind==="setup"){
     const {program, other, ...rest} = draft;
     S.profile={...rest, sem:+draft.sem, year:+draft.year};
-    if(!myExams().length) sampleExams();
+    
     save(); if(location.hash==="#home") go(); else location.hash="home";
     return;
   }
@@ -621,7 +661,10 @@ document.addEventListener("submit", e=>{
   if(kind==="topic"||kind==="subject"){
     const ex = S.extra[pkey()] || (S.extra[pkey()]={subjects:[], topics:{}});
     const all = subjects();
-    if(kind==="subject"){ const n=clean(d.s); if(n && !all.some(s=>s.name===n)){ ex.subjects.push(n); openSubject=all.length; } }
+    if(ex.list){
+      if(kind==="subject"){ const n=clean(d.s); if(n && !ex.list.some(s=>s.name===n)){ ex.list.push({name:n, topics:[]}); openSubject=ex.list.length-1; } }
+      else { const s=ex.list.find(x=>x.name===f.dataset.name), t=clean(d.t); if(s && t && !s.topics.includes(t)) s.topics.push(t); }
+    } else if(kind==="subject"){ const n=clean(d.s); if(n && !all.some(s=>s.name===n)){ ex.subjects.push(n); openSubject=all.length; } }
     else { const n=f.dataset.name, t=clean(d.t), s=all.find(x=>x.name===n);
       if(t && !s.topics.includes(t)) (ex.topics[n]=ex.topics[n]||[]).push(t); }
   }
@@ -660,7 +703,7 @@ function allPapers(){
 // students ko sirf published papers dikhte hain
 function published(){
   const list = allPapers().filter(p=>p.status==="published");
-  return list.length ? list : [SAMPLE_PAPER];
+  return list;
 }
 const realPapers = () => published().filter(p=>!p.sample);
 const findPaper = id => allPapers().find(p=>p.id===id) || (id==="sample"?SAMPLE_PAPER:null);
@@ -701,7 +744,7 @@ const sylKey = (uniId, courseName, sem) => [uniId, courseName, sem].join("|");
 const customSyllabus = (uniId, courseName, sem) => S.lib.syllabus[sylKey(uniId,courseName,sem)] || lib.shared.syllabus[sylKey(uniId,courseName,sem)];
 function topicsFor(paper){
   const out=[];
-  const add = list => (list||[]).forEach(s=>{ if(low(s.name)===low(paper.subject)) s.topics.forEach(t=>out.push(t.replace(/^(unit|module)\s*[\divx]+\s*[:.\-]\s*/i,""))); });
+  const add = list => (list||[]).forEach(s=>{ if(low(s.name)===low(paper.subject)) s.topics.filter(t=>!t.startsWith("# ")).forEach(t=>out.push(t.replace(/^(unit|module)\s*[\divx]+\s*[:.\-]\s*/i,""))); });
   add(customSyllabus(paper.uni, paper.course, paper.sem));
   Object.values(S.lib.syllabus).forEach(add); Object.values(lib.shared.syllabus).forEach(add);
   allPapers().filter(p=>low(p.subject)===low(paper.subject)).forEach(p=>items([p],true).forEach(i=>out.push(...tagsOf(i.x).topics)));
@@ -796,7 +839,7 @@ function cleanItem(x){
 function cleanPaper(p){
   if(!p || !Array.isArray(p.sections)) throw new Error("bad paper");
   return {id:okId(p.id)?p.id:uid(), status:p.status==="published"?"published":"draft", contributed:!!p.contributed,
-    uni:Object.hasOwn(UNIVERSITIES,p.uni)?p.uni:"mdu", course:String(p.course||"B.Tech CSE"), sem:num0(p.sem)||1, subject:String(p.subject||""),
+    uni:Object.hasOwn(UNIVERSITIES,p.uni)?p.uni:"mdu", course:String(p.course||"B.Tech CSE (Core)"), sem:num0(p.sem)||1, subject:String(p.subject||""),
     year:num0(p.year), session:String(p.session||""), code:String(p.code||""), duration:String(p.duration||""), marks:num0(p.marks), instructions:String(p.instructions||""),
     sections:p.sections.map(s=>({id:okId(s.id)?s.id:uid(), title:String(s.title||""),
       questions:(s.questions||[]).map(q=>({...cleanItem(q), or:!!q.or, subs:(q.subs||[]).map(cleanItem)}))}))};
@@ -821,7 +864,7 @@ function loadShared(){
 
 /* ---------- small UI pieces ---------- */
 const PAW = '<svg class="paw" viewBox="0 0 24 24" aria-label="Saved"><circle cx="5" cy="10" r="2.4"/><circle cx="9.5" cy="5.5" r="2.4"/><circle cx="14.500" cy="5.500" r="2.400"/><circle cx="19" cy="10" r="2.400"/><path d="M12 11c-3.500 0-6.500 3.500-6.500 6.200 0 2.800 3 2 6.500 2s6.500.8 6.500-2c0-2.700-3-6.200-6.500-6.200z"/></svg>';
-const tabs = () => `<nav class="tabs" aria-label="PYQ sections" style="position:static;border:0;background:none;padding:0 0 4px;justify-content:flex-start">${[["pyq","Papers"],["pyq-explore","Explorer"],["pyq-saved",L("Bookmarks","Saved")],["pyq-important","Important"],["pyq-insights","Insights"],["pyq-manage",S.prefs.admin?"Manage":L("Contribute","Paper bhejo")]].map(([h,l])=>`<a href="#${h}" ${route===h?'aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
+const tabs = () => `<nav class="tabs" aria-label="PYQ sections" style="position:static;border:0;background:none;padding:0 0 4px;justify-content:flex-start">${[["pyq","Papers"],["pyq-explore","Explorer"],["pyq-saved",L("Bookmarks","Saved")],["pyq-important","Important"],["pyq-drive","Drive"],["pyq-insights","Insights"],["pyq-manage",S.prefs.admin?"Manage":L("Contribute","Paper bhejo")]].map(([h,l])=>`<a href="#${h}" ${route===h?'aria-current="page"':""}>${l}</a>`).join("")}</nav>`;
 const head = title => `<h1>${title}</h1>${tabs()}${lib.msg?`<p class="card" role="status">${esc(lib.msg)}</p>`:""}${lib.loading?'<div class="skeleton" aria-label="Loading"></div>':""}`;
 const empty = text => `<section class="card" style="align-items:center;text-align:center">${cat("sleep")}<p class="muted">${text}</p></section>`;
 const option = (list, sel, first) => (first!=null?`<option value="">${first}</option>`:"")+list.map(v=>{const [val,lab]=Array.isArray(v)?v:[v,v]; return `<option value="${esc(val)}" ${String(val)===String(sel)?"selected":""}>${esc(lab)}</option>`;}).join("");
@@ -1253,6 +1296,74 @@ if(S.profile && S.pyq?.length){
     sections:[{title:"", questions:l.map((x,i)=>({id:x.id, no:String(i+1), text:x.q, marks:x.marks}))}]})));
   S.oldPyq=S.pyq; S.pyq=[]; save();
 }
+
+/* ===== DRIVE PYQ: papers js/data/pyq-list.js me hain. Add karne ke liye Drive tab ka "Add Drive paper" tool use karo ===== */
+const asList = v => Array.isArray(v) ? v : [v];
+const driveList = () => Array.isArray(window.DRIVE_PYQS) ? window.DRIVE_PYQS.filter(d=>d && /^https:\/\//.test(d.url||"")) : [];
+const driveFor = (d,p) => { const c=asList(d.course||"all"), m=asList(d.sem||"all"); return (c.includes("all")||c.includes(p.course)) && (m.includes("all")||m.map(Number).includes(Number(p.sem))); };
+let driveOut = "";
+SCREENS["pyq-drive"] = () => {
+  const p=S.profile, all=driveList(), show=lib.driveAll?all:all.filter(d=>driveFor(d,p)), by={}, order=subjects().map(s=>s.name);
+  show.forEach(d=>(by[d.subject||"Other"] ??= []).push(d));
+  const keys=Object.keys(by).sort((a,b)=>(order.indexOf(a)<0?99:order.indexOf(a))-(order.indexOf(b)<0?99:order.indexOf(b)));
+  const courses=Object.keys(UNIVERSITIES[p.uni].courses), subs=Object.values(SYL.subjects).map(x=>x[0]);
+  return `${head("PYQ Library")}<div class="row">${[[false,L("My branch and semester","Meri branch aur semester")],[true,L("All papers","Sab papers")]].map(([v,l])=>`<button type="button" class="btn small" data-act="driveAll" data-v="${v}" aria-pressed="${!!lib.driveAll===v}">${l}</button>`).join("")}</div>
+  ${show.length?keys.map(sub=>`<section class="card"><h2>${esc(sub)}</h2>${by[sub].sort((a,b)=>(b.year||0)-(a.year||0)).map(d=>`<a class="item" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"><span class="grow">${esc(d.title||sub)}<br><span class="muted">${esc(asList(d.course||"all").join(", ")==="all"?"All branches":asList(d.course).join(", "))} · Sem ${esc(asList(d.sem||"all").join(", "))}${d.year?" · "+esc(d.year):""}</span></span><span class="tag">Drive</span></a>`).join("")}</section>`).join(""):`<p class="card muted">${L("No papers for your branch and semester yet.","Tumhari branch aur semester ke papers abhi nahi hain.")}</p>`}
+  ${S.prefs.admin?`<details class="card"><summary>${L("Add Drive paper (owner tool)","Drive paper add karo (owner tool)")}</summary>
+    <p class="muted">${L("Fill it, tap Add line, repeat for more files. Then tap Copy all and paste the lines inside the [ ] of js/data/pyq-list.js on GitHub.","Bharo, Add line dabao, aur files ke liye dohrao. Phir Copy all dabake lines GitHub par js/data/pyq-list.js ke [ ] ke andar paste karo.")}</p>
+    <div class="stack"><label>Drive link<input id="dg-url" placeholder="https://drive.google.com/file/d/..."></label>
+    <label>Title<input id="dg-title" placeholder="Maths-I Dec 2025"></label>
+    <div class="two"><label>Branch<select id="dg-course"><option value="all">All branches</option>${courses.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    <label>Semester<select id="dg-sem"><option value="all">All</option>${[1,2,3,4,5,6,7,8].map(n=>`<option>${n}</option>`).join("")}</select></label>
+    <label>Subject<input id="dg-subject" list="dg-subs" placeholder="Maths-I"></label><datalist id="dg-subs">${subs.map(x=>`<option value="${esc(x)}">`).join("")}</datalist>
+    <label>Year<input id="dg-year" type="number" placeholder="2025"></label></div>
+    <div class="row"><button type="button" class="btn main" onclick="driveGen()">Add line</button><button type="button" class="btn" onclick="driveCopy()">Copy all</button></div>
+    <textarea id="dg-out" rows="5" readonly style="width:100%">${esc(driveOut)}</textarea><p class="muted" id="dg-msg"></p></div></details>`:""}`;
+};
+function driveGen(){
+  const g=id=>document.getElementById(id), url=g("dg-url").value.trim(), msg=g("dg-msg");
+  if(!/^https:\/\//.test(url)){ msg.textContent=L("Paste a full https link first.","Pehle poora https link paste karo."); return; }
+  const o={title:g("dg-title").value.trim(), course:g("dg-course").value, sem:g("dg-sem").value==="all"?"all":Number(g("dg-sem").value), subject:g("dg-subject").value.trim(), year:Number(g("dg-year").value)||undefined, url};
+  driveOut += (driveOut?"\n":"")+"  "+JSON.stringify(o)+",";
+  g("dg-out").value=driveOut; g("dg-url").value=""; g("dg-title").value=""; msg.textContent=L("Line added.","Line add ho gayi.");
+}
+function driveCopy(){
+  const t=document.getElementById("dg-out"), msg=document.getElementById("dg-msg"); if(!driveOut){ msg.textContent=L("Nothing to copy yet.","Abhi copy karne ko kuch nahi."); return; }
+  t.select(); try{ navigator.clipboard.writeText(driveOut).then(()=>{msg.textContent=L("Copied.","Copy ho gaya.");},()=>{msg.textContent=L("Text selected. Copy it now.","Text select hai. Ab copy karo.");}); }catch(e){ msg.textContent=L("Text selected. Copy it now.","Text select hai. Ab copy karo."); }
+}
+ACTIONS.driveAll = el => { lib.driveAll = el.dataset.v==="true"; };
+
+/* ===== SYLLABUS EDIT ===== */
+let sylEdit=false, askSylReset=false;
+const own = () => { const ex=(S.extra[pkey()] ||= {subjects:[], topics:{}}); if(!ex.list) ex.list=subjects().map(s=>({name:s.name, topics:[...s.topics]})); return ex.list; };
+const moveDone = (oN,nN,oT,nT) => { const a=pkey()+"|"+oN+"|"+oT, b=pkey()+"|"+nN+"|"+nT; if(S.done[a]){ delete S.done[a]; S.done[b]=true; } };
+Object.assign(ACTIONS,{
+  sylEdit:()=>{ sylEdit=!sylEdit; askSylReset=false; },
+  delTopic:el=>{ openSubject=+el.dataset.i; const s=own()[+el.dataset.i], t=s.topics.splice(+el.dataset.j,1)[0]; delete S.done[tkey(s.name,t)]; },
+  delSub:el=>{ const s=own().splice(+el.dataset.i,1)[0]; s.topics.forEach(t=>delete S.done[tkey(s.name,t)]); },
+  sylReset:()=>{ if(!askSylReset){ askSylReset=true; return; } delete S.extra[pkey()]; askSylReset=false; sylEdit=false; }
+});
+document.addEventListener("change", e=>{
+  const el=e.target; if(!el.dataset || !el.dataset.ren) return;
+  const l=own(), i=+el.dataset.i, s=l[i], v=el.value.trim(); openSubject=i;
+  if(!v){ render(); return; }
+  if(el.dataset.ren==="sub"){ if(l.some((x,k)=>k!==i&&x.name===v)){ render(); return; } s.topics.forEach(t=>moveDone(s.name,v,t,t)); s.name=v; }
+  else { const j=+el.dataset.j; if(s.topics[j]!==v && s.topics.includes(v)){ render(); return; } moveDone(s.name,s.name,s.topics[j],v); s.topics[j]=v; }
+  save(); render();
+});
+
+/* ===== OPTIONAL LOGIN / SYNC (sync.js + Firebase). Login zaruri nahi. ===== */
+const syncCard = () => { const y=window.SamxSync;
+  if(!y||!y.enabled) return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${L("Optional. Coming soon.","Optional hai. Jaldi aa raha hai.")}</p></section>`;
+  return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${y.user?esc(y.user.email||""):L("Optional. Use it only if you want your data on all devices.","Optional. Sab devices par data chahiye to hi use karo.")}</p>
+  <div class="row">${y.user?`<button class="btn main" data-act="syncUp">${L("Save to cloud","Cloud me save")}</button><button class="btn" data-act="syncDown">${L("Load from cloud","Cloud se lao")}</button><button class="btn" data-act="syncOut">${L("Log out","Log out")}</button>`:`<button class="btn main" data-act="syncIn">${L("Login with Google","Google se login")}</button>`}</div></section>`; };
+const _prefs = SCREENS.prefs; SCREENS.prefs = () => _prefs() + syncCard();
+Object.assign(ACTIONS, {
+  syncIn:()=>{ window.SamxSync.login(); }, syncOut:()=>{ window.SamxSync.logout(); },
+  syncUp:()=>{ window.SamxSync.push(JSON.stringify(S)); },
+  syncDown:()=>{ window.SamxSync.pull().then(t=>{ if(t){ try{ S=cleanBackup(t); save(); applyLook(); render(); }catch(e){} } }); }
+});
+window.addEventListener("samx-sync", () => render());
 loadShared();
 window.addEventListener("hashchange", go);
 if(S.profile?.basic?.startsWith("Other")) S.profile.basic="Other";
@@ -1260,6 +1371,35 @@ if(S.profile && UNIVERSITIES[S.profile.uni]) S.profile.college=UNIVERSITIES[S.pr
 // purana / galat saved data ho to setup dobara
 if(S.profile && !UNIVERSITIES[S.profile.uni]?.courses[S.profile.course]) S.profile=null;
 applyLook(); go(); tick();
+
+;(()=>{ const m=document.querySelector(".made"); if(m) m.textContent=(window.SAMX_CONFIG||{}).madeBy||"Made by SamX"; })();
+
+</script>
+<script type="module">
+/* SamX Study: optional login + cloud sync (Firebase). Login zaruri nahi.
+   Jab tak js/config.js me firebase null hai, Settings me login card "coming soon" dikhata hai.
+   Setup README.md me likha hai. */
+const FIREBASE_CONFIG = (window.SAMX_CONFIG || {}).firebase || null;
+const api = window.SamxSync = { enabled:false, user:null };
+const ping = () => window.dispatchEvent(new Event("samx-sync"));
+if (FIREBASE_CONFIG) {
+  const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+  try {
+    const [{ initializeApp }, A, F] = await Promise.all([import(V+"firebase-app.js"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
+    const app = initializeApp(FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
+    const ref = () => F.doc(db, "users", auth.currentUser.uid);
+    Object.assign(api, {
+      enabled:true,
+      login:() => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(()=>{}),
+      logout:() => A.signOut(auth),
+      push:text => F.setDoc(ref(), { data:text, at:Date.now() }).catch(()=>{}),
+      pull:() => F.getDoc(ref()).then(d => d.exists() ? d.data().data : null).catch(()=>null)
+    });
+    A.onAuthStateChanged(auth, u => { api.user = u; ping(); });
+  } catch (e) { api.enabled = false; }
+}
+ping();
+
 </script>
 <script>
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
