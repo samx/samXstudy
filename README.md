@@ -38,3 +38,7 @@ Login ke baad Settings me "Cloud me save" aur "Cloud se lao" aate hain. Login na
 
 ## Deploy
 GitHub repo > Settings > Pages > branch `main`, folder `/ (root)`. Ya poora folder Netlify par drop karo.
+
+## samX-Papers se PYQs (alag repo)
+Main app ke PYQ section me papers ab dono jagah se aate hain: is repo ka `library.json` aur `samx/samX-Papers` repo ka `library.json` (raw.githubusercontent.com se). Papers repo ki dates bhi Home ke "Upcoming exams" me aa jati hain (same subject ki purani built-in date replace ho jati hai).
+Naya paper: samX-Papers app ke Studio me banao > `library.json` download karo > samX-Papers repo me replace karke push karo. Main app apne aap utha leta hai (GitHub cache ke wajah se 5 minute lag sakte hain). URL badalna ho to `index.html` me `PAPERS_LIB_URL` dhundho.

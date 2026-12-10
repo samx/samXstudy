@@ -870,13 +870,29 @@ function cleanBm(o){
     cols:(o?.cols||[]).filter(c=>okId(c.id)).map(c=>({id:c.id, name:String(c.name), items:strs(c.items).filter(okId)}))};
 }
 // Netlify wali shared library
+/* ===== samX-Papers repo se papers + dates (apna alag PYQ repo). URL badalna ho to sirf ye ek line badlo ===== */
+const PAPERS_LIB_URL = "https://raw.githubusercontent.com/samx/samX-Papers/main/library.json";
+function fromPapersRepo(o){
+  const imp={"Very important":"Most Important","Important":"Important","Regular":"Regular"};
+  const item=x=>cleanItem({id:x.id, no:x.label||"", text:[x.text,x.equation].filter(Boolean).join("\n"), marks:x.marks, diagramFile:x.image, tags:{imp:imp[x.importance]||""}});
+  const papers=(Array.isArray(o&&o.papers)?o.papers:[]).map(p=>{ try{
+    return cleanPaper({id:p.id, status:"published", uni:"mdu", course:p.course||"B.Tech CSE (Core)", sem:p.sem, subject:p.subject, year:p.year, session:p.session, code:p.code, duration:p.duration, marks:p.marks, instructions:p.instructions,
+      sections:(p.sections||[]).map(s=>({id:s.id, title:s.title, questions:(s.questions||[]).map(q=>({...item(q), or:!!q.or, subs:(q.parts||[]).map(item)}))}))});
+  }catch(e){ return null; }}).filter(Boolean);
+  return {papers, dates:Array.isArray(o&&o.dates)?o.dates:[]};
+}
 function loadShared(){
   if(!location.protocol.startsWith("http") || !document.querySelector('link[rel="manifest"]')) return;
   lib.loading=true;
-  fetch("library.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{
+  const own=fetch("library.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{
     if(o){ const c=cleanLib(o); lib.shared={papers:c.papers.filter(p=>p.status==="published"), syllabus:c.syllabus}; }
-  }).catch(()=>{ lib.msg=L("The shared library could not be loaded.","Shared library load nahi ho payi."); })
-   .finally(()=>{ lib.loading=false; if(S.profile) render(); });
+  }).catch(()=>{ lib.msg=L("The shared library could not be loaded.","Shared library load nahi ho payi."); });
+  const remote=fetch(PAPERS_LIB_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([own,remote]).then(([,r])=>{
+    if(!r) return; const c=fromPapersRepo(r), ids=new Set(lib.shared.papers.map(p=>p.id));
+    lib.shared.papers.push(...c.papers.filter(p=>!ids.has(p.id)));
+    if(window.samxRemoteDates) window.samxRemoteDates(c.dates);
+  }).finally(()=>{ lib.loading=false; if(S.profile) render(); });
 }
 
 /* ---------- small UI pieces ---------- */
@@ -1518,6 +1534,7 @@ window.addEventListener("samx-sync", () => render());
   let sharedDates=cleanDates({title:'First-year exam datesheet',pdf:'',rows:[['2026-12-22','Maths 1','maths1'],['2026-12-28','Physics','physics'],['2026-12-31','Chemistry','chem'],['2027-01-04','PPS','pps'],['2027-01-07','BEEE','beee'],['2027-01-09','WT','wt'],['2027-01-12','English','english'],['2027-01-14','UHV','uhv'],['2027-01-16','IoT','iot']].map(([date,subject,sub],i)=>({id:'d'+i,date,subject,sub,course:'all',sem:1}))}), localDates=null,dateEdit=null,dateMsg='';
   try{const v=localStorage.getItem(dateKey);if(v)localDates=cleanDates(JSON.parse(v));}catch(e){}
   function publicDates(){return owner&&localDates?localDates:sharedDates;}
+  window.samxRemoteDates=list=>{const rem=(list||[]).map((d,i)=>{let sub='';for(const k in SUBRX)if(SUBRX[k].test(d.subject||'')){sub=k;break;}return {id:'pr'+i+String(d.id||'').slice(0,20),date:String(d.date||''),subject:String(d.subject||''),time:String(d.time||''),course:String(d.course||'')||'all',sem:Number(d.sem)||0,code:String(d.code||''),sub};}).filter(r=>validDate(r.date)&&r.subject);if(!rem.length)return;const subs=new Set(rem.map(r=>r.sub).filter(Boolean));sharedDates=cleanDates({...sharedDates,rows:[...sharedDates.rows.filter(r=>!(r.sub&&subs.has(r.sub))),...rem]});};
   const SUBRX={maths1:/maths?[- ]?(i\b|1)/i,maths2:/maths?[- ]?(ii\b|2)/i,physics:/physics/i,chem:/chemistry/i,pps:/programming|\bpps\b/i,beee:/beee|basic electrical/i,wt:/workshop|\bwt\b/i,english:/english/i,uhv:/human values|\buhv\b/i,iot:/internet of things|\biot\b/i};
   function mySubs(){const out=new Set();try{subjects().forEach(s=>{for(const k in SUBRX)if(SUBRX[k].test(s.name))out.add(k);});}catch(e){}return out;}
   function matchesProfile(r){return S.profile&&(r.course==='all'||r.course===S.profile.course)&&(!r.sem||r.sem===Number(S.profile.sem))&&(!r.sub||mySubs().has(r.sub));}

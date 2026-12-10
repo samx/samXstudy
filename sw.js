@@ -1,4 +1,4 @@
-const CACHE = "samx-pyq-studio-v3";
+const CACHE = "samx-pyq-studio-v4";
 const FILES = ["./","index.html","manifest.json","icon-192.png","icon-512.png","library.json","samx-v2.css","samx-v2.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("samx-")&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
