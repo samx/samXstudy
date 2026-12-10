@@ -1364,6 +1364,160 @@ Object.assign(ACTIONS, {
   syncDown:()=>{ window.SamxSync.pull().then(t=>{ if(t){ try{ S=cleanBackup(t); save(); applyLook(); render(); }catch(e){} } }); }
 });
 window.addEventListener("samx-sync", () => render());
+/* SamXStudy PYQ Studio v3 — insert before loadShared() in the existing main script. */
+;(() => {
+  const ownerKey='samx-pyq-owner-v2';
+  let owner=false;
+  try {
+    const url=new URL(location.href);
+    if(url.searchParams.has('owner')) {
+      localStorage.setItem(ownerKey,url.searchParams.get('owner')==='1'?'1':'0');
+      url.searchParams.delete('owner'); history.replaceState(null,'',url);
+    }
+    owner=localStorage.getItem(ownerKey)==='1';
+  } catch(e) {}
+  S.prefs.admin=owner;
+  const style=document.createElement('style');
+  style.textContent=`
+  .sx-sheet{font-family:Nunito,system-ui,sans-serif;border-radius:24px;padding:clamp(12px,3vw,24px);background:var(--card)}
+  .sx-sheet header{padding:16px;border-radius:20px;background:linear-gradient(125deg,var(--card) 70%,color-mix(in srgb,var(--lav) 35%,var(--card)));color:var(--ink)}
+  .sx-sheet .meta{border:0;padding:10px;border-radius:12px;background:var(--bg);font-size:.88rem;flex-wrap:wrap}
+  .sx-sheet .sec{margin:26px 0 12px;font-family:inherit;font-size:.86rem}
+  .sx-instructions{font-size:.86rem;color:var(--muted);white-space:pre-wrap}
+  .sx-question{border:1px solid var(--line);border-radius:23px;margin:16px 0;padding:10px 12px;background:linear-gradient(145deg,var(--card) 72%,color-mix(in srgb,var(--lav) 24%,var(--card)));box-shadow:0 5px 18px #30204f0a;animation:sx-in .35s ease both}
+  .sx-question:nth-of-type(3n+2){background:linear-gradient(145deg,var(--card) 72%,color-mix(in srgb,var(--lav) 24%,var(--card)))}
+  .sx-question:nth-of-type(3n){background:linear-gradient(145deg,var(--card) 72%,color-mix(in srgb,var(--lav) 24%,var(--card)))}
+  .sx-qline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px;align-items:start}
+  .sx-sheet .ql{grid-template-columns:auto minmax(0,1fr) auto;gap:7px;padding:7px 3px;font-size:.94rem;border-radius:12px;align-items:start}
+  .sx-sheet .ql.sub{padding:5px 3px 5px 12px;font-size:.9rem;grid-template-columns:1.7em minmax(0,1fr) auto}
+  .sx-qline+.sx-qline{border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+  .sx-qside{display:flex;align-items:center;gap:3px;flex-direction:column;padding-top:2px;max-width:94px}
+  .sx-mark{font-size:.74rem;font-weight:800;white-space:nowrap;color:var(--muted)}
+  .sx-priority{font-size:.65rem;font-weight:800;line-height:1.25;border-radius:8px;padding:3px 5px;text-align:center;background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .sx-priority.high{background:transparent;color:var(--accent)} .sx-priority.regular{background:transparent}
+  .sx-book{border:0;background:transparent;color:var(--accent);cursor:pointer;border-radius:10px;width:34px;height:34px;display:grid;place-items:center;transition:transform .2s ease,background .2s ease}
+  .sx-book:hover{background:var(--lav)} .sx-book:active{transform:scale(.84)} .sx-book svg{width:19px;height:19px}
+  .sx-or{display:flex;align-items:center;gap:12px;margin:12px auto;max-width:85%;font-weight:800;font-size:.75rem;letter-spacing:.12em;color:var(--accent)}
+  .sx-or:before,.sx-or:after{content:'';height:1px;background:var(--line);flex:1}.sx-or span{border:1px solid var(--line);border-radius:99px;padding:4px 18px;background:var(--card)}
+  .sx-comp{display:inline-block;font-size:.7rem;font-weight:800;border-radius:99px;background:var(--mint);padding:3px 9px;margin:0 0 3px 3px}
+  .sx-diagram{max-width:100%;max-height:260px;object-fit:contain;display:block;margin:6px auto;border-radius:10px;background:white}
+  .sx-build{border-radius:24px;background:var(--card);border:1px solid var(--line);padding:14px;display:grid;gap:12px}
+  .sx-build-grid{display:grid;gap:14px;min-width:0}.sx-tools{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .sx-edit-section{border:1px solid var(--line);background:var(--bg);padding:10px;border-radius:18px;display:grid;gap:10px;min-width:0}
+  .sx-edit-q{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:10px;display:grid;gap:7px;min-width:0}
+  .sx-edit-row{display:grid;grid-template-columns:3.1rem minmax(0,1fr) 4.1rem;gap:6px;align-items:start}
+  .sx-edit-row input{padding:7px 6px;min-height:36px}.sx-edit-row textarea{width:100%;min-height:56px;padding:7px;resize:vertical;font:inherit;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--bg)}
+  .sx-edit-sub{border-top:1px dashed var(--line);padding:6px 0 0 8px}.sx-edit-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px}.sx-edit-meta select{width:auto;max-width:100%;min-height:32px;padding:3px 7px;font-size:.8rem}.sx-upload{display:inline-flex;cursor:pointer;font-size:.78rem;color:var(--accent);padding:4px 7px;border:1px solid var(--line);border-radius:99px}.sx-upload input{position:absolute;width:1px;height:1px;opacity:0;min-height:0}.sx-upload:focus-within{outline:2px solid var(--accent)}
+  .sx-owner-link{margin-left:auto;align-self:center}.sx-build textarea{max-width:100%}.sx-edit-q .btn.small{min-height:30px;font-size:.75rem;padding:3px 8px}
+  @media(min-width:1000px){.sx-build-grid{grid-template-columns:minmax(0,1fr) 180px;align-items:start}.sx-tools{position:sticky;top:16px}}
+  @media(max-width:480px){.sx-sheet .ql{font-size:.88rem}.sx-sheet .ql.sub{font-size:.84rem;padding-left:5px}.sx-question{padding:8px;margin:14px 0}.sx-qside{max-width:68px}.sx-priority{font-size:.6rem}.sx-edit-row{grid-template-columns:2.7rem minmax(0,1fr) 3.6rem}}
+  @keyframes sx-in{from{opacity:.3;transform:translateY(7px) scale(.99)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.sx-question{animation:none}.sx-book{transition:none}}
+  `; document.head.append(style);
+  // OR applies to the next item at either level; preserve choice flags in the raw editor.
+  parsePaper=function(text){const sections=[],notes=[];let sec=null,q=null,last=null,or=false;const SUB=/^(?:\(([a-z]|[ivx]{1,4})\)|([a-z]|[ivx]{1,4})\))\s*(.*)$/i;
+    const addSub=(no,rest,choice)=>{const [t,m]=takeMarks(rest);last={no,text:t,marks:m,or:!!choice&&q.subs.length>0};q.subs.push(last);};
+    String(text).split('\n').forEach(raw=>{const line=raw.trim();let m;if(!line)return;if(line.length<60&&/^(section|part|unit)\s*[-–:]?\s*([a-z]|\d+|[ivx]+)\b/i.test(line)){sec={title:line,questions:[]};sections.push(sec);q=last=null;or=false;return;}if(/^\(?or\)?$/i.test(line)){or=true;return;}
+    if((m=line.match(/^(?:Q(?:uestion)?\s*\.?\s*(\d+)|(\d{1,2})(?=[.)](?:\s|$)))\s*[.):\-]?\s*(.*)$/i))){if(!sec){sec={title:'',questions:[]};sections.push(sec);}q={no:m[1]||m[2],text:'',marks:0,subs:[],or:or&&sec.questions.length>0};or=false;sec.questions.push(q);last=q;const inner=m[3].match(SUB);if(inner)addSub(inner[1]||inner[2],inner[3],false);else [q.text,q.marks]=takeMarks(m[3]);return;}
+    if(q&&(m=line.match(SUB))){addSub(m[1]||m[2],m[3],or);or=false;return;}if(last){const [t,mk]=takeMarks(line);last.text=(last.text?last.text+'\n':'')+t;if(mk)last.marks=mk;return;}notes.push(line.replace(/^(instructions?|note)\s*:\s*/i,''));});return {instructions:notes.join('\n'),sections};};
+  paperToText=function(p){const mk=x=>x.marks?' ['+x.marks+']':'';const out=p.instructions?p.instructions.split('\n').map(l=>'Note: '+l):[];p.sections.forEach(s=>{out.push('');if(s.title)out.push(s.title);s.questions.forEach((q,j)=>{if(j&&q.or)out.push('OR');out.push('Q'+q.no+'. '+q.text+mk(q));q.subs.forEach((u,k)=>{if(k&&u.or)out.push('OR');out.push('('+u.no+') '+u.text+mk(u));});});});return out.join('\n').trim();};
+  const imageOK=v=>typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<420000;
+  const oldClean=cleanItem; cleanItem=x=>{const n=oldClean(x);if(imageOK(x.image))n.image=x.image;if(x.or)n.or=true;return n;};
+  const oldKeep=keepIds; keepIds=(parsed,old)=>{const imgs=new Map();old.forEach(s=>s.questions.forEach(q=>[q,...q.subs].forEach(x=>{if(imageOK(x.image))imgs.set(x.id,x.image);})));const out=oldKeep(parsed,old);out.forEach(s=>s.questions.forEach(q=>[q,...q.subs].forEach(x=>{if(imgs.has(x.id))x.image=imgs.get(x.id);})));return out;};
+  const imgHTML=x=>imageOK(x.image)?`<img class="sx-diagram" src="${esc(x.image)}" alt="Question diagram">`:'';
+  const bookmark=x=>`<button type="button" class="sx-book" data-act="bmQ" data-id="${esc(x.id)}" aria-label="${isSavedQ(x.id)?'Remove bookmark':'Bookmark question'}" aria-pressed="${isSavedQ(x.id)}"><svg viewBox="0 0 24 24" fill="${isSavedQ(x.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>`;
+  const priority=x=>{const p=tagsOf(x).imp;return p?`<span class="sx-priority ${p==='Most Important'?'high':p==='Regular'?'regular':''}">${p==='Most Important'?'Very important':esc(p)}</span>`:'';};
+  sheet=(p,live)=>{
+    const pool=live?[]:items(realPapers(),true);
+    const line=(q,u,s)=>{const x=u||q,t=tagsOf(x),open=!live&&lib.open===x.id;
+      const it={p,q,x,s,parent:u?q:null,label:'Q'+q.no+(u?' ('+u.no+')':'')};
+      const computed=!u&&!x.marks&&q.subs.length&&q.subs.every(v=>v.marks)?choiceMarks(q.subs,v=>v.marks).total:0;
+      return `<div class="sx-qline"><button type="button" class="ql ${u?'sub':''} ${lib.jump===x.id?'flash':''}" id="q-${esc(x.id)}" ${live?'disabled':`data-act="openPanel" data-id="${esc(x.id)}" aria-expanded="${open}"`}><b>${u?'('+esc(u.no)+')':'Q'+esc(q.no)+'.'}</b><span class="txt">${esc(x.text)||(!u&&q.subs.length?'':'—')}${imgHTML(x)}</span><span class="sx-mark">${x.marks?'['+x.marks+']':computed?'['+computed+']':''}</span></button><div class="sx-qside">${priority(x)}${live?'':bookmark(x)}</div></div>${open?`<div class="panel"><div><b>Importance:</b> ${esc(t.imp||'Not tagged')}</div><div><b>Topic:</b> ${esc(t.topics.join(', ')||'Not tagged')}</div><div><b>Type:</b> ${esc(t.types.join(', ')||'Not tagged')}</div>${repeatText(it,pool)}<b>Collections</b>${colPicker(x.id)}</div>`:''}`;
+    };
+    return `<article class="sheet sx-sheet"><header><h2>${esc(p.subject||'Subject')}</h2><div>${esc(UNIVERSITIES[p.uni].name)} · ${esc(p.course)} · Semester ${p.sem}</div><div>${esc(examName(p))}${p.code?' · '+esc(p.code):''}</div></header><div class="meta"><span>Time: ${esc(p.duration||'—')}</span><span>Maximum marks: ${p.marks||'—'}</span></div>${p.instructions?`<p class="sx-instructions"><b>Instructions:</b> ${esc(p.instructions)}</p>`:''}${p.sections.map((s,i)=>`<div id="sec-${i}" ${s.title?'class="sec"':''}>${esc(s.title)}</div>${s.questions.map((q,j)=>`${q.or?'<div class="sx-or"><span>OR</span></div>':''}<section class="sx-question">${line(q,null,s)}${q.subs.map((u,k)=>`${k&&u.or?'<div class="sx-or sx-inner-or"><span>OR</span></div>':''}${line(q,u,s)}`).join('')}</section>`).join('')}`).join('')}</article>`;
+  };
+  // Owner controls are hidden on normal visits. This is a UI preference, not authentication.
+  const oldRender=render; render=function(){S.prefs.admin=owner;oldRender();const root=$('#app');if(!root)return;const tabs=root.querySelector('.tabs');if(tabs){const a=tabs.querySelector('a[href="#pyq-manage"]');if(!owner)a?.remove();else if(a){a.textContent='⚙ Studio';a.classList.add('sx-owner-link');}}};
+  const oldManage=SCREENS['pyq-manage']; SCREENS['pyq-manage']=()=>owner?oldManage().replace(/<section class="card"><div class="item"><label><input type="checkbox" data-pref="admin"[\s\S]*?<\/section>/,'<section class="card"><p class="muted">Owner tools are local. Export library.json and push it to publish.</p><button class="btn small" data-act="sxExitOwner">Exit owner mode</button></section>'):head('PYQ Studio')+'<section class="card"><p>Student view. Browse published papers.</p><a class="btn" href="#pyq">Back to papers</a></section>';
+  const oldPrefs=SCREENS.prefs;SCREENS.prefs=()=>oldPrefs()+(owner?'<section class="card"><h2>Owner tools</h2><a class="btn main" href="#pyq-manage">Open PYQ Studio</a><button class="btn" data-act="sxExitOwner">Exit owner mode</button></section>':'');
+  ACTIONS.sxExitOwner=()=>{owner=false;S.prefs.admin=false;try{localStorage.removeItem(ownerKey);}catch(e){}location.hash='pyq';};
+  const item=(no,marks=0)=>({id:uid(),no:String(no),text:'',marks, tags:{imp:'',types:[],pattern:[],topics:[]}});
+  const question=(no,marks=0,or=false)=>({...item(no,marks),or,subs:[]});
+  const section=title=>({id:uid(),title,questions:[]});
+  const ed=()=>S.editing;
+  const rewrite=()=>{ed().text=paperToText(ed());};
+  const find=id=>items([ed()],true).find(i=>i.x.id===id);
+  const nextNo=()=>Math.max(0,...ed().sections.flatMap(s=>s.questions.map(q=>Number(q.no)||0)))+1;
+  const subNo=q=>{for(let n=0;n<26;n++){const a=String.fromCharCode(97+n);if(!q.subs.some(x=>x.no===a))return a;}return String(q.subs.length+1);};
+  const refresh=()=>{rewrite();save();const pv=$('#preview'),checks=$('#checks'),tags=$('#tags');if(pv)pv.innerHTML=sheet(ed(),true);if(checks)checks.innerHTML=checksHtml();if(tags)tags.innerHTML=tagEditor();};
+  let raw=false;
+  const oldAdd=ACTIONS.addPaper; ACTIONS.addPaper=el=>{if(!owner)return;raw=false;oldAdd(el);};
+  const oldEdit=ACTIONS.editPaper; ACTIONS.editPaper=el=>{if(!owner)return;raw=false;oldEdit(el);};
+  const guard=fn=>el=>{if(!owner||!ed())return;fn(el);rewrite();};
+  ACTIONS.sxPreset=guard(()=>{if(ed().sections.length&&!confirm('Replace the current questions with a blank 75-mark template?'))return;const first=section('');const q=question(1);q.subs=Array.from({length:6},(_,i)=>item(String.fromCharCode(97+i),2.5));first.questions=[q];ed().sections=[first,...Array.from({length:4},(_,i)=>{const s=section('Section '+String.fromCharCode(65+i));s.questions=[question(2+i*2,15),question(3+i*2,15,true)];return s;})];ed().instructions='';ed().marks=75;ed().duration='3 hours';});
+  ACTIONS.sxSection=guard(()=>{const n=ed().sections.filter(s=>s.title).length;ed().sections.push(section('Section '+String.fromCharCode(65+n)));});
+  ACTIONS.sxQ=guard(el=>{const s=ed().sections[+el.dataset.s];s.questions.push(question(nextNo(),0,el.dataset.or==='1'&&s.questions.length>0));});
+  ACTIONS.sxSub=guard(el=>{const q=find(el.dataset.id).q;const u=item(subNo(q));u.or=el.dataset.or==='1'&&q.subs.length>0;q.subs.push(u);});
+  ACTIONS.sxBlank=guard(()=>{if(ed().sections.length&&!confirm('Replace questions with one blank section?'))return;const s=section('');s.questions=[question(1)];ed().sections=[s];});
+  ACTIONS.sxDelete=guard(el=>{const i=find(el.dataset.id);if(!i)return;if(!confirm('Remove this item?'))return;const a=i.x===i.q?i.s.questions:i.q.subs;const idx=a.indexOf(i.x);a.splice(idx,1);if(idx===0&&a[0])a[0].or=false;});
+  ACTIONS.sxDelSection=guard(el=>{if(confirm('Remove this section and its questions?'))ed().sections.splice(+el.dataset.s,1);});
+  ACTIONS.sxRemoveImage=guard(el=>{delete find(el.dataset.id).x.image;});
+  ACTIONS.sxRaw=el=>{if(!owner||!ed())return;if(raw)syncText();else rewrite();raw=!raw;};
+  const row=(x,q,isSub)=>`<div class="sx-edit-row"><input aria-label="${isSub?'Part':'Question number'}" data-sx="no" data-id="${x.id}" value="${esc(x.no)}"><textarea aria-label="Question text" data-sx="text" data-id="${x.id}" placeholder="${isSub?'Sub-question':'Question / heading'}">${esc(x.text)}</textarea><input aria-label="Marks" type="number" min="0" step="0.5" data-sx="marks" data-id="${x.id}" value="${x.marks||''}" placeholder="Marks"></div><div class="sx-edit-meta"><select data-sx="imp" data-id="${x.id}" aria-label="Importance">${option([['Most Important','Very important'],['Important','Important'],['Regular','Regular']],tagsOf(x).imp,'Not tagged')}</select><label class="sx-upload">+ Image<input type="file" data-sx="image" data-id="${x.id}" accept="image/png,image/jpeg,image/webp"></label>${x.image?`<button class="btn small" data-act="sxRemoveImage" data-id="${x.id}">Remove image</button>`:''}<button class="btn small" data-act="sxDelete" data-id="${x.id}">Remove</button></div>${imgHTML(x)}`;
+  const build=()=>`<section class="sx-build"><div class="row between"><h2>2. Question builder</h2><button class="btn small" data-act="sxRaw">${raw?'Visual editor':'Paste text'}</button></div>${raw?`<textarea id="paper-text" class="big-text" aria-label="Paper text">${esc(ed().text)}</textarea>`:`<div class="sx-build-grid"><div class="stack"><label>Instructions<textarea data-sx="instructions" rows="2">${esc(ed().instructions)}</textarea></label>${ed().sections.map((s,i)=>`<div class="sx-edit-section"><div class="row"><input class="grow" aria-label="Section title" placeholder="Compulsory (no section heading)" data-sx="title" data-s="${i}" value="${esc(s.title)}"><button class="btn small" data-act="sxDelSection" data-s="${i}">Remove</button></div>${s.questions.map((q,j)=>`${q.or?'<div class="sx-or"><span>OR</span></div>':''}<div class="sx-edit-q"><div class="row between"><b>Q${esc(q.no)}</b>${j?`<label class="sx-edit-meta" style="flex-direction:row"><input type="checkbox" data-sx="or" data-id="${q.id}" ${q.or?'checked':''}> OR above</label>`:''}</div>${row(q,q,false)}${q.subs.map((u,k)=>`<div class="sx-edit-sub">${k?`<label class="sx-edit-meta" style="flex-direction:row"><input type="checkbox" data-sx="or" data-id="${u.id}" ${u.or?'checked':''}> OR with previous part</label>`:''}${row(u,q,true)}</div>`).join('')}<div class="row"><button class="btn small" data-act="sxSub" data-id="${q.id}">+ Part</button><button class="btn small" data-act="sxSub" data-id="${q.id}" data-or="1" ${q.subs.length?'':'disabled'}>+ OR part</button></div></div>`).join('')}<div class="row"><button class="btn small" data-act="sxQ" data-s="${i}">+ Question</button><button class="btn small" data-act="sxQ" data-s="${i}" data-or="1">+ OR alternative</button></div></div>`).join('')}</div><aside class="sx-tools"><button class="btn main" data-act="sxPreset">75-mark preset (optional)</button><button class="btn" data-act="sxBlank">Blank paper</button><button class="btn" data-act="sxSection">+ Section</button><p class="muted">Use any structure. OR can be between main questions or between parts (a) and (b). Edit labels, marks and instructions freely.</p><p class="muted">Importance is a manual study tag, not an exam prediction. Draft autosaves here.</p></aside></div>`}</section>`;
+  const oldEditor=editorScreen; editorScreen=()=>{const html=oldEditor();return owner?html.replace(/<section class="card"><h2>2\.[\s\S]*?(?=<section class="card"><h2>3\.)/,build()):html;};
+  const oldProblems=problems;problems=p=>{const list=oldProblems(p).filter(msg=>!items([p],true).some(i=>i.x.image&&i.x===i.q&&!i.q.subs.length&&msg.startsWith(i.label+': ')));items([p],true).forEach(i=>{if((i.x!==i.q||!i.q.subs.length)&&!i.x.text.trim()&&!i.x.image)list.push(i.label+': question text');});return [...new Set(list)];};
+  // Blank draft entries must remain editable; do not reparse the generated text on each visual save.
+  const oldSync=syncText; syncText=()=>{if(owner&&!raw){rewrite();return;}oldSync();};
+  function choiceMarks(list, marks){let total=0, group=[], unequal=false;const flush=()=>{if(group.length){total+=group[0];if(group.some(v=>v!==group[0]))unequal=true;group=[];}};list.forEach((x,i)=>{if(!i||!x.or)flush();group.push(marks(x));});flush();return {total,unequal};}
+  const oldWarnings=warnings; warnings=p=>{const w=oldWarnings(p).filter(t=>!t.startsWith('Question marks add up')&&!t.startsWith('Sawalon ke marks'));let unequal=false,total=0;for(const s of p.sections){const r=choiceMarks(s.questions,q=>{const r=choiceMarks(q.subs,u=>u.marks||0);unequal||=r.unequal;return q.marks||r.total;});total+=r.total;unequal||=r.unequal;}if(unequal)w.push('Some OR alternatives have unequal marks; verify against the paper.');if(p.marks&&total&&total!==p.marks)w.push('Estimated attempted marks: '+total+' / '+p.marks+'. Check the printed instructions.');return w;};
+  const update=el=>{if(!owner||!ed()||raw)return;const k=el.dataset.sx;if(!k||k==='image')return;if(k==='instructions')ed().instructions=el.value;else if(k==='title')ed().sections[+el.dataset.s].title=el.value;else {const i=find(el.dataset.id);if(!i)return;if(k==='imp')i.x.tags={...tagsOf(i.x),imp:el.value};else if(k==='or')i.x.or=el.checked;else if(k==='marks')i.x.marks=Math.max(0,Number(el.value)||0);else i.x[k]=el.value;}refresh();};
+  document.addEventListener('input',e=>{if(e.target.dataset.sx&&!['image','or','imp'].includes(e.target.dataset.sx))update(e.target);});
+  document.addEventListener('change',e=>{const el=e.target,k=el.dataset.sx;if(!owner||!ed()||!k)return;if(k==='or'||k==='imp'){update(el);if(k==='or')render();}if(k==='image'){const file=el.files?.[0],id=el.dataset.id,pid=ed().id;if(!file)return;if(file.size>300000||!['image/png','image/jpeg','image/webp'].includes(file.type)){alert('Use PNG, JPEG or WebP under 300 KB.');el.value='';return;}const reader=new FileReader();reader.onload=()=>{if(!ed()||ed().id!==pid||!imageOK(reader.result))return;const i=find(id);if(i){i.x.image=reader.result;refresh();render();}};reader.readAsDataURL(file);}});
+
+  // App-wide typography: handwritten display/text, sans for metadata and controls.
+  const font=document.createElement('link');font.rel='stylesheet';font.href='https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap';document.head.append(font);
+  style.textContent+=`
+  body,h1,h2,h3,.sx-sheet,.sx-sheet h2,.sx-sheet h3{font-family:'Patrick Hand',Nunito,system-ui,sans-serif}
+  body{font-size:1.12rem;line-height:1.45}h1{font-size:2rem}h2{font-size:1.45rem}h3{font-size:1.2rem}
+  .btn,input,select,textarea,.muted,.tag,.chip,.meta,.sx-qside,.sx-mark,.sx-or,body>nav,.clock,.sx-edit-meta,.sx-date-meta{font-family:Nunito,system-ui,sans-serif}
+  .card{box-shadow:0 3px 18px #30204f07}.sx-sheet .ql{font-size:1.12rem}.sx-sheet .ql.sub{font-size:1.04rem;padding-top:3px;padding-bottom:3px}
+  .sx-question{margin:18px 0;padding:10px 12px;box-shadow:0 3px 14px #30204f08}.sx-question .sx-qline{border-top-color:transparent}
+  .sx-inner-or{margin:3px 0 3px 1.3rem;max-width:62%;font-size:.65rem}.sx-inner-or span{padding:1px 12px}
+  .sx-focus-island{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;max-width:100%;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(120deg,var(--card),color-mix(in srgb,var(--lav) 28%,var(--card)));color:var(--ink);text-decoration:none;box-shadow:0 5px 16px #30204f0c;font-family:Nunito,system-ui,sans-serif;font-size:.88rem;font-weight:800;transition:transform .18s ease}.sx-focus-island:active{transform:scale(.98)}.sx-focus-time{font-variant-numeric:tabular-nums;color:var(--accent)}
+  .sx-date-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.sx-date-meta{font-size:.8rem;color:var(--muted)}.sx-date-day{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px;text-align:center;font-family:Nunito,system-ui,sans-serif;font-size:.78rem}.sx-date-day strong{display:block;font-size:1.25rem;line-height:1.1}.sx-date-row .grow{overflow-wrap:anywhere}
+  @media(max-width:480px){.sx-sheet .ql{font-size:1.03rem}.sx-sheet .ql.sub{font-size:.98rem}.sx-question{padding:8px}.sx-date-row{grid-template-columns:4.2rem minmax(0,1fr) auto;gap:7px}}
+  @media(prefers-reduced-motion:reduce){.sx-focus-island{transition:none}}
+  `;
+  const oldHome=SCREENS.home;
+  SCREENS.home=()=>oldHome().replace(/<a class="btn main" href="#timer">[^<]*<\/a>/,`<a class="sx-focus-island" href="#timer"><span>◷ ${S.timer.mode==='focus'?'Focus':'Break'}</span><span id="sx-focus-time" class="sx-focus-time">${fmt(remaining())}</span><span aria-hidden="true">›</span></a>`)+`<section class="card"><div class="row between"><h2>Datesheet</h2><a class="btn small" href="#datesheet">View datesheet</a></div><p class="muted">Exam schedule and original notice.</p>${dateRows(publicDates().rows.filter(matchesProfile).filter(x=>x.date>=today()).slice(0,2),false)}</section>`;
+  setInterval(()=>{const el=document.getElementById('sx-focus-time');if(route==='home'&&el)el.textContent=fmt(remaining());},500);
+  // Datesheet is a separate static library: owner edits locally, exports JSON, publishes via GitHub.
+  const dateKey='samx-datesheet-v3';
+  const blankDates=()=>({title:'Exam datesheet',pdf:'',rows:[]});
+  const validDate=x=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x;};
+  const safeLink=x=>{try{const u=new URL(String(x));return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
+  const cleanDates=x=>({title:String(x?.title||'Exam datesheet').slice(0,160),pdf:safeLink(x?.pdf),rows:(Array.isArray(x?.rows)?x.rows:[]).filter(r=>r&&validDate(String(r.date))&&String(r.subject||'').trim()).map(r=>({id:okId(r.id)?r.id:uid(),date:String(r.date),subject:String(r.subject).slice(0,180),time:String(r.time||'').slice(0,100),course:String(r.course||'all'),sem:Number(r.sem)||0,code:String(r.code||'').slice(0,80)})).sort((a,b)=>a.date.localeCompare(b.date))});
+  let sharedDates=blankDates(), localDates=null,dateEdit=null,dateMsg='';
+  try{const v=localStorage.getItem(dateKey);if(v)localDates=cleanDates(JSON.parse(v));}catch(e){}
+  function publicDates(){return owner&&localDates?localDates:sharedDates;}
+  function matchesProfile(r){return S.profile&&(r.course==='all'||r.course===S.profile.course)&&(!r.sem||r.sem===Number(S.profile.sem));}
+  function writeDates(d){localDates=cleanDates(d);try{localStorage.setItem(dateKey,JSON.stringify(localDates));dateMsg='Saved on this device. Export to publish.';}catch(e){dateMsg='Browser storage failed. Export your datesheet before leaving.';}}
+  function dateRows(rows,editing){return rows.length?rows.map(r=>`<div class="sx-date-row"><div class="sx-date-day"><strong>${r.date.slice(8)}</strong>${esc(new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</div><div class="grow"><b>${esc(r.subject)}</b><div class="sx-date-meta">${[r.time,r.code,editing?(r.course==='all'?'All branches':r.course):'',editing&&r.sem?'Sem '+r.sem:''].filter(Boolean).map(esc).join(' · ')||'Time not specified'}</div></div>${editing?`<div class="stack" style="gap:4px"><button class="btn small" data-act="sxDateEdit" data-id="${r.id}">Edit</button><button class="btn small" data-act="sxDateDel" data-id="${r.id}">Remove</button></div>`:''}</div>`).join(''):'<p class="muted">No dates added for this view yet.</p>';}
+  let allDates=false;
+  SCREENS.datesheet=()=>{const d=publicDates(),rows=allDates?d.rows:d.rows.filter(matchesProfile);const r=dateEdit||{id:'',subject:'',date:'',time:'',course:S.profile.course,sem:S.profile.sem,code:''};return `<div class="row between"><h1>Datesheet</h1><a class="btn small" href="#exams">Exam links</a></div><section class="card"><h2>${esc(d.title)}</h2><p class="muted">Check the original university notice for changes.</p>${d.pdf?`<a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener noreferrer">Open original notice / PDF</a>`:''}<div class="row"><button class="btn small" data-act="sxDateFilter" aria-pressed="${!allDates}" data-v="my">My semester</button><button class="btn small" data-act="sxDateFilter" aria-pressed="${allDates}" data-v="all">All exams</button></div>${dateRows(rows,false)}</section>${owner?`<section class="card"><h2>Datesheet editor</h2><p class="muted">Owner-only controls (local, not a login).</p>${dateMsg?`<p role="status">${esc(dateMsg)}</p>`:''}<label>Notice title<input id="sx-d-title" value="${esc(d.title)}"></label><label>Original PDF / notice URL (HTTPS)<input id="sx-d-pdf" type="url" value="${esc(d.pdf)}" placeholder="https://…"></label><button class="btn small" data-act="sxDateMeta">Save notice details</button><hr><h3>${r.id?'Edit exam':'Add exam'}</h3><label>Subject<input id="sx-d-sub" value="${esc(r.subject)}"></label><div class="two"><label>Date<input id="sx-d-date" type="date" value="${esc(r.date)}"></label><label>Time<input id="sx-d-time" value="${esc(r.time)}" placeholder="9:30 AM – 12:30 PM"></label><label>Course / branch<select id="sx-d-course">${option([['all','All branches'],...Object.keys(UNIVERSITIES.mdu.courses)],r.course)}</select></label><label>Semester<select id="sx-d-sem">${option([[0,'All semesters'],1,2,3,4,5,6,7,8],r.sem)}</select></label></div><label>Paper code (optional)<input id="sx-d-code" value="${esc(r.code)}"></label><div class="row"><button class="btn main" data-act="sxDateSave">${r.id?'Update exam':'+ Add exam'}</button>${r.id?'<button class="btn" data-act="sxDateCancel">Cancel</button>':''}</div>${dateRows(d.rows,true)}<button class="btn main" data-act="sxDateExport">Download datesheet.json</button><p class="muted">Push this file beside index.html to share the schedule with students.</p></section>`:''}`;};
+  const oldExams=SCREENS.exams;SCREENS.exams=()=>`<section class="card"><div class="row between"><h2>Datesheet</h2><a class="btn main" href="#datesheet">Open</a></div><p class="muted">Published schedule, exam dates and original notice.</p></section>`+oldExams();
+  const prefsWithOwner=SCREENS.prefs;SCREENS.prefs=()=>prefsWithOwner()+(owner?'<section class="card"><h2>Datesheet</h2><a class="btn" href="#datesheet">Manage datesheet</a></section>':'');
+  ACTIONS.sxDateFilter=el=>{allDates=el.dataset.v==='all';};
+  const dateGuard=fn=>el=>{if(owner)fn(el);};
+  ACTIONS.sxDateMeta=dateGuard(()=>{const title=$('#sx-d-title').value.trim(),pdf=$('#sx-d-pdf').value.trim();if(pdf&&!safeLink(pdf)){dateMsg='Use a valid HTTPS link.';return;}writeDates({...publicDates(),title,pdf});});
+  ACTIONS.sxDateSave=dateGuard(()=>{const date=$('#sx-d-date').value,subject=$('#sx-d-sub').value.trim();if(!validDate(date)||!subject){dateMsg='Enter a subject and valid date.';return;}const r={id:dateEdit?.id||uid(),date,subject,time:$('#sx-d-time').value.trim(),course:$('#sx-d-course').value,sem:Number($('#sx-d-sem').value),code:$('#sx-d-code').value.trim()};const d=publicDates();writeDates({...d,rows:[...d.rows.filter(x=>x.id!==r.id),r]});dateEdit=null;});
+  ACTIONS.sxDateEdit=dateGuard(el=>{dateEdit=publicDates().rows.find(r=>r.id===el.dataset.id)||null;});
+  ACTIONS.sxDateCancel=dateGuard(()=>{dateEdit=null;});
+  ACTIONS.sxDateDel=dateGuard(el=>{if(confirm('Remove this exam?')){const d=publicDates();writeDates({...d,rows:d.rows.filter(x=>x.id!==el.dataset.id)});if(dateEdit?.id===el.dataset.id)dateEdit=null;}});
+  ACTIONS.sxDateExport=dateGuard(()=>{const blob=new Blob([JSON.stringify(publicDates(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='datesheet.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+  if(location.protocol.startsWith('http'))fetch('datesheet.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){sharedDates=cleanDates(d);if(['home','datesheet'].includes(route))render();}}).catch(()=>{});
+})();
 loadShared();
 window.addEventListener("hashchange", go);
 if(S.profile?.basic?.startsWith("Other")) S.profile.basic="Other";
