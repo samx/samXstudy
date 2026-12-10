@@ -133,27 +133,41 @@ textarea.big-text{font-family:ui-monospace,Consolas,monospace;min-height:260px}
  #results,.paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
  .btn,.item,.card.paper-card{cursor:pointer}
 
-/* ===== MOBILE (chhoti screen) ===== */
-@media (max-width:899px){
- body,body.nonav{padding-left:0;padding-right:0}
- .wrap{max-width:none;padding-block:revert}
- body > nav{top:auto;width:auto;height:auto;border-right:0;border-top:1.5px solid var(--line);flex-direction:row!important;justify-content:center!important;gap:0;padding:0}
- body > nav a{display:block!important;flex-direction:initial!important;gap:0;padding:6px 0}
- body > nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;justify-content:center;z-index:5;
- body > nav a{flex:1;max-width:100px;text-align:center;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:800;border-radius:16px;padding:6px 0}
- body > nav a svg{display:block;margin:0 auto 2px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
- body > nav a[aria-current="page"]{background:var(--pink);color:var(--pink-ink)}
- body.r-home #app,body.r-syllabus #app,#results,.paper-grid{grid-template-columns:minmax(0,1fr)}
+/* ===== SAMX RESPONSIVE UPDATE ===== */
+.layout-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 14px;color:var(--muted);font-size:.82rem}
+.layout-controls select{width:auto;min-height:38px;padding:4px 12px;font-size:.82rem}
+.pyq-diagram{display:block;max-width:100%;height:auto;margin:10px auto 4px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.pyq-source{font-size:.8rem;overflow-wrap:anywhere;color:var(--muted)}
+.ql .txt{overflow-wrap:anywhere}
+html[data-samx-layout="mobile"] body,
+html[data-samx-layout="mobile"] body.nonav{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+html[data-samx-layout="mobile"] .wrap{max-width:640px;padding-block:14px calc(90px + env(safe-area-inset-bottom))}
+html[data-samx-layout="mobile"] body > nav{inset:auto 0 0;width:auto;height:auto;flex-direction:row!important;justify-content:center!important;align-items:stretch;gap:3px;border-right:0;border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));}
+html[data-samx-layout="mobile"] body > nav a{flex:1 1 0!important;display:block!important;min-width:0;max-width:100px;text-align:center;font-size:.66rem;padding:7px 2px}
+html[data-samx-layout="mobile"] body > nav a svg{margin:0 auto 3px;width:20px;height:20px}
+html[data-samx-layout="mobile"] body.r-home #app,html[data-samx-layout="mobile"] body.r-syllabus #app,html[data-samx-layout="mobile"] #results,html[data-samx-layout="mobile"] .paper-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-width:899px){
+ html:not([data-samx-layout="desktop"]) body,html:not([data-samx-layout="desktop"]) body.nonav{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ html:not([data-samx-layout="desktop"]) .wrap{max-width:640px;padding-block:14px calc(90px + env(safe-area-inset-bottom))}
+ html:not([data-samx-layout="desktop"]) body > nav{inset:auto 0 0;width:auto;height:auto;flex-direction:row!important;justify-content:center!important;align-items:stretch;gap:3px;border-right:0;border-top:1.5px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ html:not([data-samx-layout="desktop"]) body > nav a{flex:1 1 0!important;display:block!important;min-width:0;max-width:100px;text-align:center;font-size:.66rem;padding:7px 2px}
+ html:not([data-samx-layout="desktop"]) body > nav a svg{margin:0 auto 3px;width:20px;height:20px}
+ html:not([data-samx-layout="desktop"]) body.r-home #app,html:not([data-samx-layout="desktop"]) body.r-syllabus #app,html:not([data-samx-layout="desktop"]) #results,html:not([data-samx-layout="desktop"]) .paper-grid{grid-template-columns:minmax(0,1fr)}
+ html[data-samx-layout="desktop"] body{min-width:960px}
 }
+@media(max-width:480px){.sheet{padding:12px 8px}.ql{grid-template-columns:1.8em minmax(0,1fr) auto;gap:5px}.ql.sub{padding-left:1em;grid-template-columns:1.6em minmax(0,1fr) auto}.panel{margin-left:0}.sheet .meta{font-size:.78rem}.layout-controls{margin-bottom:10px}.hero{padding:12px}.cat{max-width:90px}.clock{font-size:clamp(2.7rem,16vw,4.5rem)}.two{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.card{min-width:0}}
 </style>
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffbdd6">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},options:{ignoreHtmlClass:".*",processHtmlClass:"samx-math"},startup:{typeset:false}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onload="window.samxTypeset && window.samxTypeset()"></script>
+<link rel="stylesheet" href="samx-v2.css">
 </head>
 <body>
-<div class="wrap"><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
+<div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
 <script>
@@ -499,7 +513,7 @@ const SCREENS = {
 
 function render(){
   if(!S.profile) route = "setup";
-  if(route!=="timer") full = false;
+  if(route!=="timer"&&route!=="planner") full = false;
   $("#app").innerHTML = SCREENS[route]() + (storageOk?"":`<p class="muted">${L("This browser is not saving your data. Try turning off private mode.","Is browser mein save nahi ho pa raha. Private mode band karke dekho.")}</p>`);
   $("#nav").hidden = !S.profile;
   document.body.className = (S.profile?"":"nonav ")+"r-"+route+(route==="paper"||route.startsWith("pyq")?" lib":"");
@@ -558,7 +572,7 @@ function tick(){
       const s=todayStats(); S.stats[today()]={sessions:s.sessions+1, minutes:s.minutes+S.prefs.focus}; }
     beep(); nextMode(true);
     if(S.prefs.autoStart) T.end = Date.now()+length()*1000;
-    save(); if(route==="timer"||route==="home") render();
+    save(); if(route==="timer"||route==="home"||route==="planner") render();
   }
   if($("#clock")) $("#clock").textContent = fmt(remaining());
   document.title = T.end ? fmt(remaining())+" · SamX Study" : "SamX Study";
@@ -754,7 +768,7 @@ function topicsFor(paper){
 function allSubjects(){
   const out=[];
   Object.values(S.lib.syllabus).concat(Object.values(lib.shared.syllabus)).forEach(l=>l.forEach(s=>out.push(s.name)));
-  Object.values(UNIVERSITIES).forEach(u=>Object.values(u.courses).forEach(c=>Object.values(c.subjects).forEach(l=>out.push(...l))));
+  Object.values(UNIVERSITIES).forEach(u=>Object.values(u.courses).forEach(c=>Object.values(c.subjects||{}).forEach(l=>out.push(...l))));
   allPapers().forEach(p=>out.push(p.subject));
   return uniq(out).sort();
 }
@@ -820,7 +834,7 @@ function keepIds(parsed, old){
   const byText=new Map(), byPos=new Map(), used=new Set();
   const walk=(secs, fn)=>secs.forEach((s,si)=>s.questions.forEach(q=>{ fn(q, si+"|"+q.no); q.subs.forEach(u=>fn(u, si+"|"+q.no+"|"+u.no)); }));
   walk(old, (x,pos)=>{ byText.set(norm(x.text)+"#"+x.no, x); byPos.set(pos, x); });
-  const give=(x, prev)=>{ if(prev && !used.has(prev.id)){ x.id=prev.id; x.tags=prev.tags; used.add(prev.id); } };
+  const give=(x, prev)=>{ if(prev && !used.has(prev.id)){ x.id=prev.id; x.tags=prev.tags; if(!x.diagramFile && norm(x.text)===norm(prev.text)) x.diagramFile=safeDiagram(prev.diagramFile); used.add(prev.id); } };
   walk(parsed, x=>give(x, byText.get(norm(x.text)+"#"+x.no)));
   walk(parsed, (x,pos)=>{ if(!x.id) give(x, byPos.get(pos)); if(!x.id) x.id=uid(); });
   parsed.forEach((s,i)=>{ s.id = old[i]?.id || uid(); });
@@ -831,14 +845,17 @@ function keepIds(parsed, old){
 const okId = x => typeof x==="string" && /^[a-z0-9]{1,40}$/.test(x);
 const num0 = v => { const n=Number(v); return Number.isFinite(n)&&n>0 ? n : 0; };
 const strs = a => Array.isArray(a) ? a.map(String) : [];
+const safeDiagram = v => typeof v === "string" && (/^(?:diagrams\/)?[a-z0-9_-]+\.(?:png|jpe?g)$/i.test(v) || (v.length <= 2800000 && /^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+={0,2}$/.test(v))) ? v : null;
+
+const diagramHTML = x => safeDiagram(x.diagramFile) ? `<img class="pyq-diagram" loading="lazy" src="${esc(x.diagramFile)}" alt="${L("Question diagram","Sawal ka diagram")}">` : "";
 function cleanItem(x){
   const t=x.tags||{};
-  return {id:okId(x.id)?x.id:uid(), no:String(x.no||""), text:String(x.text||""), marks:num0(x.marks),
+  return {id:okId(x.id)?x.id:uid(), no:String(x.no||""), text:String(x.text||""), marks:num0(x.marks), diagramFile:safeDiagram(x.diagramFile),
     tags:{imp:TAGS.imp.includes(t.imp)?t.imp:"", types:strs(t.types).filter(v=>TAGS.types.includes(v)), pattern:strs(t.pattern).filter(v=>TAGS.pattern.includes(v)), topics:strs(t.topics)}};
 }
 function cleanPaper(p){
   if(!p || !Array.isArray(p.sections)) throw new Error("bad paper");
-  return {id:okId(p.id)?p.id:uid(), status:p.status==="published"?"published":"draft", contributed:!!p.contributed,
+  return {id:okId(p.id)?p.id:uid(), status:p.status==="published"?"published":"draft", contributed:!!p.contributed, ocrDraft:!!p.ocrDraft, sourceFile:String(p.sourceFile||""),
     uni:Object.hasOwn(UNIVERSITIES,p.uni)?p.uni:"mdu", course:String(p.course||"B.Tech CSE (Core)"), sem:num0(p.sem)||1, subject:String(p.subject||""),
     year:num0(p.year), session:String(p.session||""), code:String(p.code||""), duration:String(p.duration||""), marks:num0(p.marks), instructions:String(p.instructions||""),
     sections:p.sections.map(s=>({id:okId(s.id)?s.id:uid(), title:String(s.title||""),
@@ -884,7 +901,7 @@ function repeatText(it, pool){
 function qCard(it, pool){
   const t=tagsOf(it.x);
   return `<section class="card qcard">
-    <p class="wrapany"><b>${it.parent&&it.parent.text?`<span class="muted">${esc(it.parent.text)}<br></span>`:""}${esc(it.x.text)}</b></p>
+    <p class="wrapany samx-math"><b>${it.parent&&it.parent.text?`<span class="muted">${esc(it.parent.text)}<br></span>`:""}${esc(it.x.text)}</b></p>${diagramHTML(it.x)}
     <p class="muted">${esc(it.p.subject)} · ${esc(examName(it.p))} · ${esc(it.s.title||"")} ${it.label}${it.x.marks?" · "+it.x.marks+" marks":""}${it.p.sample?" · SAMPLE":""}</p>
     <div class="chips">${chips(it.x)}</div>
     <div class="row"><button class="btn small ${isSavedQ(it.x.id)?"saved":""}" data-act="bmQ" data-id="${it.x.id}" aria-pressed="${isSavedQ(it.x.id)}">${isSavedQ(it.x.id)?PAW+" Saved":"Bookmark"}</button>
@@ -898,7 +915,7 @@ function sheet(p, live){
     const x=u||q, it={p, q, x, s:null, parent:u?q:null, label:"Q"+q.no+(u?" ("+u.no+")":"")}, open=!live && lib.open===x.id, t=tagsOf(x);
     const total = x.marks;   // sirf wahi marks jo paper mein likhe hain
     return `<button type="button" class="ql ${u?"sub":""} ${lib.jump===x.id?"flash":""}" id="q-${x.id}" ${live?"disabled style='color:inherit'":`data-act="openPanel" data-id="${x.id}" aria-expanded="${open}"`}>
-        <b>${u?"("+esc(u.no)+")":"Q"+esc(q.no)+"."}</b><span class="txt">${esc(x.text)} ${!live&&isSavedQ(x.id)?PAW:""}</span><span class="mk">${total?"["+total+"]":""}</span></button>
+        <b>${u?"("+esc(u.no)+")":"Q"+esc(q.no)+"."}</b><span class="txt samx-math">${esc(x.text)} ${!live&&isSavedQ(x.id)?PAW:""}${diagramHTML(x)}</span><span class="mk">${total?"["+total+"]":""}</span></button>
       ${open?`<div class="panel"><div class="row"><button class="btn small ${isSavedQ(x.id)?"saved":""}" data-act="bmQ" data-id="${x.id}" aria-pressed="${isSavedQ(x.id)}">${isSavedQ(x.id)?PAW+" Saved":"Bookmark"}</button></div>
         <div><b>Topic:</b> ${t.topics.map(esc).join(", ")||L("not tagged","tag nahi hua")}</div>
         <div><b>Importance:</b> ${t.imp||L("not tagged","tag nahi hua")}</div>
@@ -907,10 +924,10 @@ function sheet(p, live){
         <div>${repeatText(it,pool)}</div><b>Collections</b>${colPicker(x.id)}</div>`:""}`;
   };
   return `<article class="sheet">
-    <header><h2>${esc(UNIVERSITIES[p.uni].name.toUpperCase())}</h2><div>${esc(p.course)}, Semester ${p.sem}</div><h3>${esc(p.subject||"Subject")}</h3>
+    <header><h2>${esc(UNIVERSITIES[p.uni].name.toUpperCase())}</h2><div>${esc(p.course)}${p.ocrDraft?" · branch unspecified":""}, Semester ${p.sem}</div><h3>${esc(p.subject||"Subject")}</h3>
       <div>${L("Examination","Examination")}: ${esc(examName(p))}${p.code?" · Paper code: "+esc(p.code):""}</div></header>
     <div class="meta"><span>Time: ${esc(p.duration||"-")}</span><span>Maximum marks: ${p.marks||"-"}</span></div>
-    ${p.instructions?`<div class="wrapany"><b>Instructions:</b> ${esc(p.instructions)}</div>`:""}
+    ${p.ocrDraft?`<p class="pyq-source">OCR draft · verify with original scan. ${p.sourceFile?"Source: "+esc(p.sourceFile):""}</p>`:""}${p.instructions?`<div class="wrapany"><b>Instructions:</b> ${esc(p.instructions)}</div>`:""}
     ${p.sections.map((s,i)=>`${s.title?`<div class="sec" id="sec-${i}">${esc(s.title)}</div>`:`<div id="sec-${i}"></div>`}
       ${s.questions.map(q=>`${q.or?'<div class="or">OR</div>':""}${line(q)}${q.subs.map(u=>line(q,u)).join("")}`).join("")}`).join("")}
   </article>`;
@@ -919,10 +936,10 @@ function sheet(p, live){
 /* ---------- screens ---------- */
 Object.assign(SCREENS, {
   pyq(){
-    const f=lib.f, list=published().filter(p=>(!f.course||program(p.course)===f.course) && (!f.branch||branchOf(p.course)===f.branch) && (!f.sem||p.sem==f.sem) && (!f.subject||p.subject===f.subject) && (!f.year||p.year==f.year)
+    const f=lib.f, list=published().filter(p=>(!f.course||program(p.course)===f.course) && (!f.branch||p.course==="B.Tech"||branchOf(p.course)===f.branch) && (!f.sem||p.sem==f.sem) && (!f.subject||p.subject===f.subject) && (!f.year||p.year==f.year)
       && (!f.uni||p.uni===f.uni) && (!f.text || low([p.subject,p.code,examName(p),p.course].join(" ")).includes(low(f.text))));
     list.sort((a,b)=> lib.sort==="az" ? a.subject.localeCompare(b.subject) : lib.sort==="old" ? a.year-b.year : b.year-a.year);
-    return `${head("PYQ Library")}${filterBar(["uni","course","branch","sem","subject","year"])}
+    return `${head("PYQ Library")}<section class="hero">${cat("happy")}<div class="grow"><h2>${L("Mochi’s question vault","Mochi ka question vault")}</h2><p>${published().length} ${L("papers","papers")} · ${items(published(),false).length} ${L("question groups","sawal groups")}</p><p class="muted">${L("Imported scans are OCR drafts; check equations and marks before relying on them.","OCR draft hai; equations aur marks original scan se milao.")}</p></div></section>${filterBar(["uni","course","branch","sem","subject","year"])}
       <label>Sort<select id="lib-sort">${option([["new",L("Newest first","Naye pehle")],["old",L("Oldest first","Purane pehle")],["az","Subject A-Z"]], lib.sort)}</select></label>
       <div id="results" class="stack">${list.length?list.map(paperCard).join(""):empty(L("No papers match.","Koi paper nahi mila."))}</div>`;
   },
@@ -980,7 +997,7 @@ Object.assign(SCREENS, {
   }
 });
 function paperCard(p){
-  return `<a class="card paper-card" href="#paper-${p.id}"><div class="row between"><h3 class="grow">${esc(p.subject)}</h3>${S.bm.papers.includes(p.id)?PAW:""}${p.sample?'<span class="tag">Sample</span>':""}</div>
+  return `<a class="card paper-card" href="#paper-${p.id}"><div class="row between"><h3 class="grow">${esc(p.subject)}</h3>${S.bm.papers.includes(p.id)?PAW:""}${p.sample?'<span class="tag">Sample</span>':""}${p.ocrDraft?'<span class="chip">OCR draft</span>':""}</div>
     <p>${esc(examName(p))}${p.code?" · "+esc(p.code):""}</p><p class="muted">${esc(p.course)} · Sem ${p.sem} · ${p.marks||"-"} marks · ${esc(p.duration||"-")} · ${items([p],false).length} questions</p></a>`;
 }
 function filterBar(keys){
@@ -999,7 +1016,7 @@ function filterBar(keys){
 function explorerResults(){
   const f=lib.f, pool=items(published(),false);
   const list=pool.filter(i=>{ const t=tagsOf(i.x), p=i.p;
-    return (!f.uni||p.uni===f.uni) && (!f.course||program(p.course)===f.course) && (!f.branch||branchOf(p.course)===f.branch) && (!f.sem||p.sem==f.sem) && (!f.subject||p.subject===f.subject) && (!f.year||p.year==f.year)
+    return (!f.uni||p.uni===f.uni) && (!f.course||program(p.course)===f.course) && (!f.branch||p.course==="B.Tech"||branchOf(p.course)===f.branch) && (!f.sem||p.sem==f.sem) && (!f.subject||p.subject===f.subject) && (!f.year||p.year==f.year)
       && (!f.topic||t.topics.includes(f.topic)) && (!f.imp||t.imp===f.imp) && (!f.type||t.types.includes(f.type)) && (!f.pattern||t.pattern.includes(f.pattern)) && (!f.saved||isSavedQ(i.x.id))
       && (!f.text || low([i.x.text, i.parent?.text, p.subject, p.year, ...t.topics].join(" ")).includes(low(f.text))); });
   return `<p class="muted">${list.length} ${L(list.length===1?"question":"questions","sawal")}</p>${list.slice(0,100).map(i=>qCard(i,pool)).join("")||empty(L("No questions match.","Koi sawal nahi mila."))}${list.length>100?`<p class="muted">${L("Showing the first 100. Use filters to narrow down.","Pehle 100 dikh rahe hain. Filter lagao.")}</p>`:""}`;
@@ -1490,20 +1507,22 @@ window.addEventListener("samx-sync", () => render());
   @media(prefers-reduced-motion:reduce){.sx-focus-island{transition:none}}
   `;
   const oldHome=SCREENS.home;
-  SCREENS.home=()=>oldHome().replace(/<a class="btn main" href="#timer">[^<]*<\/a>/,`<a class="sx-focus-island" href="#timer"><span>◷ ${S.timer.mode==='focus'?'Focus':'Break'}</span><span id="sx-focus-time" class="sx-focus-time">${fmt(remaining())}</span><span aria-hidden="true">›</span></a>`)+`<section class="card"><div class="row between"><h2>Datesheet</h2><a class="btn small" href="#datesheet">View datesheet</a></div><p class="muted">Exam schedule and original notice.</p>${dateRows(publicDates().rows.filter(matchesProfile).filter(x=>x.date>=today()).slice(0,2),false)}</section>`;
+  SCREENS.home=()=>oldHome().replace(/<a class="btn main" href="#timer">[^<]*<\/a>/,`<a class="sx-focus-island" href="#timer"><span>◷ ${S.timer.mode==='focus'?'Focus':'Break'}</span><span id="sx-focus-time" class="sx-focus-time">${fmt(remaining())}</span><span aria-hidden="true">›</span></a>`)+(()=>{const rows=publicDates().rows.filter(matchesProfile).filter(x=>x.date>=today()).slice(0,12);return rows.length?`<section class="card"><h2>Upcoming exams</h2>${dateRows(rows,false)}</section>`:'';})();
   setInterval(()=>{const el=document.getElementById('sx-focus-time');if(route==='home'&&el)el.textContent=fmt(remaining());},500);
   // Datesheet is a separate static library: owner edits locally, exports JSON, publishes via GitHub.
   const dateKey='samx-datesheet-v3';
   const blankDates=()=>({title:'Exam datesheet',pdf:'',rows:[]});
   const validDate=x=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x;};
   const safeLink=x=>{try{const u=new URL(String(x));return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
-  const cleanDates=x=>({title:String(x?.title||'Exam datesheet').slice(0,160),pdf:safeLink(x?.pdf),rows:(Array.isArray(x?.rows)?x.rows:[]).filter(r=>r&&validDate(String(r.date))&&String(r.subject||'').trim()).map(r=>({id:okId(r.id)?r.id:uid(),date:String(r.date),subject:String(r.subject).slice(0,180),time:String(r.time||'').slice(0,100),course:String(r.course||'all'),sem:Number(r.sem)||0,code:String(r.code||'').slice(0,80)})).sort((a,b)=>a.date.localeCompare(b.date))});
-  let sharedDates=blankDates(), localDates=null,dateEdit=null,dateMsg='';
+  const cleanDates=x=>({title:String(x?.title||'Exam datesheet').slice(0,160),pdf:safeLink(x?.pdf),rows:(Array.isArray(x?.rows)?x.rows:[]).filter(r=>r&&validDate(String(r.date))&&String(r.subject||'').trim()).map(r=>({id:okId(r.id)?r.id:uid(),date:String(r.date),subject:String(r.subject).slice(0,180),time:String(r.time||'').slice(0,100),course:String(r.course||'all'),sem:Number(r.sem)||0,code:String(r.code||'').slice(0,80),sub:String(r.sub||'').slice(0,20)})).sort((a,b)=>a.date.localeCompare(b.date))});
+  let sharedDates=cleanDates({title:'First-year exam datesheet',pdf:'',rows:[['2026-12-22','Maths 1','maths1'],['2026-12-28','Physics','physics'],['2026-12-31','Chemistry','chem'],['2027-01-04','PPS','pps'],['2027-01-07','BEEE','beee'],['2027-01-09','WT','wt'],['2027-01-12','English','english'],['2027-01-14','UHV','uhv'],['2027-01-16','IoT','iot']].map(([date,subject,sub],i)=>({id:'d'+i,date,subject,sub,course:'all',sem:1}))}), localDates=null,dateEdit=null,dateMsg='';
   try{const v=localStorage.getItem(dateKey);if(v)localDates=cleanDates(JSON.parse(v));}catch(e){}
   function publicDates(){return owner&&localDates?localDates:sharedDates;}
-  function matchesProfile(r){return S.profile&&(r.course==='all'||r.course===S.profile.course)&&(!r.sem||r.sem===Number(S.profile.sem));}
+  const SUBRX={maths1:/maths?[- ]?(i\b|1)/i,maths2:/maths?[- ]?(ii\b|2)/i,physics:/physics/i,chem:/chemistry/i,pps:/programming|\bpps\b/i,beee:/beee|basic electrical/i,wt:/workshop|\bwt\b/i,english:/english/i,uhv:/human values|\buhv\b/i,iot:/internet of things|\biot\b/i};
+  function mySubs(){const out=new Set();try{subjects().forEach(s=>{for(const k in SUBRX)if(SUBRX[k].test(s.name))out.add(k);});}catch(e){}return out;}
+  function matchesProfile(r){return S.profile&&(r.course==='all'||r.course===S.profile.course)&&(!r.sem||r.sem===Number(S.profile.sem))&&(!r.sub||mySubs().has(r.sub));}
   function writeDates(d){localDates=cleanDates(d);try{localStorage.setItem(dateKey,JSON.stringify(localDates));dateMsg='Saved on this device. Export to publish.';}catch(e){dateMsg='Browser storage failed. Export your datesheet before leaving.';}}
-  function dateRows(rows,editing){return rows.length?rows.map(r=>`<div class="sx-date-row"><div class="sx-date-day"><strong>${r.date.slice(8)}</strong>${esc(new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</div><div class="grow"><b>${esc(r.subject)}</b><div class="sx-date-meta">${[r.time,r.code,editing?(r.course==='all'?'All branches':r.course):'',editing&&r.sem?'Sem '+r.sem:''].filter(Boolean).map(esc).join(' · ')||'Time not specified'}</div></div>${editing?`<div class="stack" style="gap:4px"><button class="btn small" data-act="sxDateEdit" data-id="${r.id}">Edit</button><button class="btn small" data-act="sxDateDel" data-id="${r.id}">Remove</button></div>`:''}</div>`).join(''):'<p class="muted">No dates added for this view yet.</p>';}
+  function dateRows(rows,editing){return rows.length?rows.map(r=>`<div class="sx-date-row"><div class="sx-date-day"><strong>${r.date.slice(8)}</strong>${esc(new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</div><div class="grow"><b>${esc(r.subject)}</b><div class="sx-date-meta">${[r.time,r.code,editing?(r.course==='all'?'All branches':r.course):'',editing&&r.sem?'Sem '+r.sem:''].filter(Boolean).map(esc).join(' · ')||''}</div></div>${editing?`<div class="stack" style="gap:4px"><button class="btn small" data-act="sxDateEdit" data-id="${r.id}">Edit</button><button class="btn small" data-act="sxDateDel" data-id="${r.id}">Remove</button></div>`:''}</div>`).join(''):'<p class="muted">No dates added for this view yet.</p>';}
   let allDates=false;
   SCREENS.datesheet=()=>{const d=publicDates(),rows=allDates?d.rows:d.rows.filter(matchesProfile);const r=dateEdit||{id:'',subject:'',date:'',time:'',course:S.profile.course,sem:S.profile.sem,code:''};return `<div class="row between"><h1>Datesheet</h1><a class="btn small" href="#exams">Exam links</a></div><section class="card"><h2>${esc(d.title)}</h2><p class="muted">Check the original university notice for changes.</p>${d.pdf?`<a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener noreferrer">Open original notice / PDF</a>`:''}<div class="row"><button class="btn small" data-act="sxDateFilter" aria-pressed="${!allDates}" data-v="my">My semester</button><button class="btn small" data-act="sxDateFilter" aria-pressed="${allDates}" data-v="all">All exams</button></div>${dateRows(rows,false)}</section>${owner?`<section class="card"><h2>Datesheet editor</h2><p class="muted">Owner-only controls (local, not a login).</p>${dateMsg?`<p role="status">${esc(dateMsg)}</p>`:''}<label>Notice title<input id="sx-d-title" value="${esc(d.title)}"></label><label>Original PDF / notice URL (HTTPS)<input id="sx-d-pdf" type="url" value="${esc(d.pdf)}" placeholder="https://…"></label><button class="btn small" data-act="sxDateMeta">Save notice details</button><hr><h3>${r.id?'Edit exam':'Add exam'}</h3><label>Subject<input id="sx-d-sub" value="${esc(r.subject)}"></label><div class="two"><label>Date<input id="sx-d-date" type="date" value="${esc(r.date)}"></label><label>Time<input id="sx-d-time" value="${esc(r.time)}" placeholder="9:30 AM – 12:30 PM"></label><label>Course / branch<select id="sx-d-course">${option([['all','All branches'],...Object.keys(UNIVERSITIES.mdu.courses)],r.course)}</select></label><label>Semester<select id="sx-d-sem">${option([[0,'All semesters'],1,2,3,4,5,6,7,8],r.sem)}</select></label></div><label>Paper code (optional)<input id="sx-d-code" value="${esc(r.code)}"></label><div class="row"><button class="btn main" data-act="sxDateSave">${r.id?'Update exam':'+ Add exam'}</button>${r.id?'<button class="btn" data-act="sxDateCancel">Cancel</button>':''}</div>${dateRows(d.rows,true)}<button class="btn main" data-act="sxDateExport">Download datesheet.json</button><p class="muted">Push this file beside index.html to share the schedule with students.</p></section>`:''}`;};
   const oldExams=SCREENS.exams;SCREENS.exams=()=>`<section class="card"><div class="row between"><h2>Datesheet</h2><a class="btn main" href="#datesheet">Open</a></div><p class="muted">Published schedule, exam dates and original notice.</p></section>`+oldExams();
@@ -1558,5 +1577,15 @@ ping();
 <script>
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<script>
+(()=>{const root=document.documentElement, picker=document.getElementById("samx-layout");let layout="auto";try{layout=localStorage.getItem("samx-layout-v1")||"auto"}catch(e){}if(!["auto","mobile","desktop"].includes(layout))layout="auto";function apply(v){root.dataset.samxLayout=v;picker.value=v;try{localStorage.setItem("samx-layout-v1",v)}catch(e){}}apply(layout);picker.addEventListener("change",()=>apply(picker.value));})();
+</script>
+<script>
+window.samxTypeset=(()=>{let queue=Promise.resolve();return ()=>{if(!window.MathJax?.typesetPromise)return;queue=queue.catch(()=>{}).then(()=>{const nodes=[...document.querySelectorAll(".samx-math:not([data-math-done])")];nodes.forEach(n=>n.dataset.mathDone="1");if(nodes.length)return MathJax.typesetPromise(nodes).catch(()=>{});});};})();
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(".samx-math")||n.querySelector?.(".samx-math")))))window.samxTypeset();}).observe(document.getElementById("app"),{childList:true,subtree:true});
+window.samxTypeset();
+</script>
+<!-- samx-v2-upgrade -->
+<script src="samx-v2.js"></script>
 </body>
 </html>
