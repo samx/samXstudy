@@ -4,7 +4,7 @@ if(typeof SCREENS==='undefined'||typeof S==='undefined')return;
 const root=document.documentElement, E=esc, app=document.getElementById('app');
 const urls={notes:'https://samxnotes.vercel.app/#notes',papers:'https://samx-papers.vercel.app/#papers',community:'https://chat.whatsapp.com/HIvlEhAZtGO6A4ArlHyUxH'};
 let drawer,active='', opener=null;
-const tiles=[['📚','Notes','Subjects & PDFs',urls.notes],['📖','Syllabus','Tick every topic','#syllabus'],['❓','PYQ Library','Papers by subject','#pyq'],['🗂️','PYQ Studio','Build & practise','#pyq-studio'],['🗓️','Planner','Tasks & exams','#planner'],['⏱️','Focus Timer','Pomodoro + music','timer'],['📝','Datesheet','Your exam dates','#datesheet'],['💬','SamX Community','WhatsApp group',urls.community]];
+const tiles=[['📚','Notes','Subjects & PDFs',urls.notes],['📖','Syllabus','Tick every topic','#syllabus'],['❓','PYQ Library','Papers by subject',urls.papers],['🗂️','PYQ Studio','Build & practise',urls.papers],['🗓️','Planner','Tasks & exams','#planner'],['⏱️','Focus Timer','Pomodoro + music','timer'],['📝','Datesheet','Your exam dates','#datesheet'],['💬','SamX Community','WhatsApp group',urls.community]];
 const more=(k,label)=>`<button class="sw-more" type="button" data-sw-open="${k}" aria-label="${E(label)}">•••</button>`;
 const taskList=()=>S.tasks.filter(t=>t.due===today()||(!t.done&&t.due<today()));
 function exams(){const data=window.samxWinterDates?.()||[];return data.filter(r=>r.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)||a.subject.localeCompare(b.subject));}
