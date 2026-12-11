@@ -42,3 +42,7 @@ GitHub repo > Settings > Pages > branch `main`, folder `/ (root)`. Ya poora fold
 ## samX-Papers se PYQs (alag repo)
 Main app ke PYQ section me papers ab dono jagah se aate hain: is repo ka `library.json` aur `samx/samX-Papers` repo ka `library.json` (raw.githubusercontent.com se). Papers repo ki dates bhi Home ke "Upcoming exams" me aa jati hain (same subject ki purani built-in date replace ho jati hai).
 Naya paper: samX-Papers app ke Studio me banao > `library.json` download karo > samX-Papers repo me replace karke push karo. Main app apne aap utha leta hai (GitHub cache ke wajah se 5 minute lag sakte hain). URL badalna ho to `index.html` me `PAPERS_LIB_URL` dhundho.
+
+## Christmas theme (samx-xmas.css + samx-xmas.js)
+Sirf look aur chhote extras: home tiles, baraf (snow) aur snow caps, fonts (Fredoka, Nunito, Mountains of Christmas, JetBrains Mono), animations, "Made by SamX" logo, timer music (khud generate hota hai, koi copyright file nahi) aur dark mode me AMOLED timer. Theme hatana ho to `index.html` se in dono files ki line hata do. Animations "Settings > Animations off" se band hote hain.
+Naye PYQs: samX-Papers repo ka `library.json`. Is repo ka `library.json` abhi khaali hai.

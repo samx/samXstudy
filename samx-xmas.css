@@ -1,0 +1,92 @@
+/* SamX Study: Christmas theme layer. Is file me sirf look hai (colors, fonts, snow, tiles, animation). */
+:root{--f-head:'Fredoka','Nunito',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-fest:'Mountains of Christmas','Fredoka',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+ --t1:#d3f0e3;--t2:#e6defa;--t3:#fbdce6;--t4:#fff0c2;--t5:#d6eafa;--t6:#ffe2cf;--t7:#e3f2cc;--t8:#d9f1f5;--xred:#d8434f;--xgreen:#2f9d6a}
+:root[data-mode=dark]{--t1:#1f4a40;--t2:#3a3160;--t3:#5a2f45;--t4:#574a22;--t5:#223f5e;--t6:#5a3a28;--t7:#364d22;--t8:#1f4a52}
+body{font-family:var(--f-body)}
+h1,h2,h3,summary,.btn,#nav a,.brand{font-family:var(--f-head)}
+h1,h2{letter-spacing:-.01em}
+body:not(.lib){background:radial-gradient(900px 520px at 8% -8%,#ffdfe2 0,transparent 62%),radial-gradient(900px 520px at 100% 0,#d7f3e4 0,transparent 58%),radial-gradient(700px 500px at 50% 110%,#dcebff 0,transparent 60%),var(--bg)!important;background-attachment:fixed}
+:root[data-mode=dark] body:not(.lib){background:radial-gradient(900px 520px at 8% -8%,#4a1d2c 0,transparent 62%),radial-gradient(900px 520px at 100% 0,#123d33 0,transparent 58%),radial-gradient(700px 500px at 50% 110%,#16284a 0,transparent 60%),#0c1220!important;background-attachment:fixed}
+/* tiles + cards: halka rangeen gradient (community tile jaisa) */
+body:not(.lib) .card{background:linear-gradient(125deg,var(--card) 35%,var(--tc,var(--t2)) 135%);border-color:color-mix(in srgb,var(--tc,var(--t2)) 70%,var(--line))}
+body:not(.lib) .card:not(.full){position:relative}
+body:not(.lib) #app>.card:nth-of-type(8n+1){--tc:var(--t1)}body:not(.lib) #app>.card:nth-of-type(8n+2){--tc:var(--t2)}body:not(.lib) #app>.card:nth-of-type(8n+3){--tc:var(--t3)}body:not(.lib) #app>.card:nth-of-type(8n+4){--tc:var(--t4)}body:not(.lib) #app>.card:nth-of-type(8n+5){--tc:var(--t5)}body:not(.lib) #app>.card:nth-of-type(8n+6){--tc:var(--t6)}body:not(.lib) #app>.card:nth-of-type(8n+7){--tc:var(--t7)}body:not(.lib) #app>.card:nth-of-type(8n+8){--tc:var(--t8)}
+.xm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.xm-tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:132px;padding:16px 18px;border-radius:22px;text-decoration:none;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--tc) 75%,var(--line));background:linear-gradient(125deg,var(--card) 25%,var(--tc) 140%);box-shadow:var(--shadow);transition:transform .28s cubic-bezier(.2,.9,.3,1.3),box-shadow .28s}
+.xm-tile:hover,.xm-tile:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 34px #3a2f5a24}
+.xm-tile:active{transform:scale(.97)}
+.xm-tile .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--tc) 80%,#fff);box-shadow:inset 0 0 0 1.5px #fff8}
+.xm-tile b{font-family:var(--f-head);font-size:1.12rem;display:block;line-height:1.15}
+.xm-tile small{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.xm-tile .go{position:absolute;right:14px;top:14px;opacity:.45;transition:transform .25s,opacity .25s;font-weight:800}
+.xm-tile:hover .go{transform:translateX(4px);opacity:1}
+.xm-sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:6px 0 -6px}
+.xm-sec h2{margin:0;font-size:1.35rem}
+/* hero */
+.xm-hero{position:relative;overflow:hidden;border:1.5px solid #f1cfd6;background:linear-gradient(120deg,#fff3f3,#eefaf2 55%,#eaf3ff)!important;padding-top:28px}
+:root[data-mode=dark] .xm-hero{border-color:#5a3340;background:linear-gradient(120deg,#3b1d2a,#143b31 55%,#16284a)!important}
+.xm-hero h1{font-size:2.3rem}
+.xm-greet{display:block;font-family:var(--f-fest);font-weight:700;font-size:1.9rem;line-height:1;background:linear-gradient(90deg,var(--xred),var(--xgreen));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:4px}
+.xm-hero .cat{animation:xmfloat 4s ease-in-out infinite}
+.xm-lights{position:absolute;left:0;right:0;top:0;height:16px;pointer-events:none;border-top:2px solid #0002;
+ background:radial-gradient(circle,#ff5a5f 3.5px,transparent 4.5px) 0 4px/88px 14px,radial-gradient(circle,#ffd166 3.5px,transparent 4.5px) 22px 8px/88px 14px,radial-gradient(circle,#3ddc97 3.5px,transparent 4.5px) 44px 4px/88px 14px,radial-gradient(circle,#59a5ff 3.5px,transparent 4.5px) 66px 8px/88px 14px;animation:xmblink 2.4s ease-in-out infinite}
+.xm-chips{display:flex;flex-wrap:wrap;gap:10px}
+.xm-chips span{padding:6px 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-weight:800;font-size:.88rem;box-shadow:var(--shadow)}
+.xm-count{font-family:var(--f-mono);font-weight:700}
+/* snow cap: tabs/cards par jama baraf */
+.xm-capped::before,body:not(.lib) .card::before,.xm-tile::before,#nav::before,.xm-hero::before{content:"";position:absolute;left:16px;right:16px;top:-7px;height:13px;pointer-events:none;z-index:3;
+ background:radial-gradient(circle at 9px 8px,#fff 6px,transparent 6.6px) 0 0/24px 11px repeat-x,radial-gradient(circle at 20px 7px,#f4f9ff 4.5px,transparent 5px) 0 0/31px 11px repeat-x,linear-gradient(#fff,#fff) 0 7px/100% 4px no-repeat;border-radius:6px;filter:drop-shadow(0 1.5px 0 #7d9acb) drop-shadow(0 3px 2px #7d9acb44)}
+.xm-hero::before{top:14px;opacity:0}
+#nav{position:fixed}#nav::before{left:22px;right:22px;top:-8px}
+body.lib .card::before{content:none}
+#nav{backdrop-filter:blur(14px)}
+/* entry animation */
+@keyframes xmrise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes xmfloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes xmblink{0%,100%{filter:brightness(1.15)}50%{filter:brightness(.7)}}
+@keyframes xmshine{0%{background-position:0 50%}100%{background-position:200% 50%}}
+@keyframes xmray{0%,100%{opacity:.16}50%{opacity:.34}}
+html:not([data-samx-motion=off]) #app.xm-enter>*{animation:xmrise .55s cubic-bezier(.2,.8,.2,1) both}
+#app.xm-enter>*:nth-child(2){animation-delay:.05s}#app.xm-enter>*:nth-child(3){animation-delay:.1s}#app.xm-enter>*:nth-child(4){animation-delay:.15s}#app.xm-enter>*:nth-child(5){animation-delay:.2s}#app.xm-enter>*:nth-child(6){animation-delay:.25s}#app.xm-enter>*:nth-child(n+7){animation-delay:.3s}
+.btn{transition:transform .18s,box-shadow .18s,background .2s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.95)}
+.bar>i{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#xm-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+/* home grid: sab ek level, same size */
+body.r-home #app{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:stretch}
+body.r-home #app>*{grid-column:span 6;min-width:0;margin:0!important}
+body.r-home #app>.hero,body.r-home #app>.xm-tiles,body.r-home #app>.xm-chips,body.r-home #app>.xm-sec{grid-column:1/-1}
+body.r-home #app>.card{height:100%;justify-content:flex-start}
+@media(max-width:1000px){.xm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){body.r-home #app>*{grid-column:1/-1}.xm-tile{min-height:112px}}
+/* Made by SamX */
+.made{display:flex!important;justify-content:center;align-items:baseline;gap:8px;margin:34px 0 8px!important;color:var(--muted);font-weight:800}
+.xm-logo{position:relative;display:inline-flex;align-items:baseline;font-family:var(--f-head);font-weight:700;font-size:1.7rem;isolation:isolate;overflow:visible}
+.xm-sam{letter-spacing:.01em;background:linear-gradient(90deg,#d8434f,#8a5bd6 60%,#2f9d6a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xm-x{position:relative;font-style:italic;font-size:2.15rem;line-height:.8;margin-left:1px;color:#fff;background:linear-gradient(120deg,#ffd166,#ff5a8a,#8a5bd6,#59a5ff,#ffd166);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:xmshine 4s linear infinite;filter:drop-shadow(0 0 7px #ff5a8a77)}
+.xm-x::before{content:"";position:absolute;left:50%;top:50%;width:150px;height:2px;transform-origin:0 50%;transform:rotate(180deg) rotate(-45deg);z-index:-1;background:linear-gradient(90deg,#8a5bd699,transparent);animation:xmray 5s ease-in-out infinite}
+.xm-x::after{content:"";position:absolute;left:62%;top:40%;width:min(70vw,620px);height:1.5px;transform-origin:0 50%;transform:rotate(-45deg);z-index:-1;background:linear-gradient(90deg,#ff5a8a55,#59a5ff22 45%,transparent);filter:blur(.4px);animation:xmray 6s ease-in-out infinite;pointer-events:none}
+/* timer: bada clock, AMOLED */
+.timer .clock,.clock{font-family:var(--f-mono)!important;letter-spacing:-.04em}
+.timer.full .clock{font-size:clamp(6rem,min(31vw,44vh),26rem)!important;font-weight:700;line-height:1}
+.timer.full{gap:18px}
+html[data-amoled=on][data-mode=dark] .timer.full{background:#000!important;border:0}
+html[data-amoled=on][data-mode=dark] .timer.full .clock{color:#fff;text-shadow:0 0 38px #6dffb255}
+html[data-amoled=on][data-mode=dark] .timer.full .muted{color:#8a8a8a}
+.xm-ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.xm-ctl button{font-family:var(--f-head);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;cursor:pointer}
+.xm-ctl button[aria-pressed=true]{background:var(--pink);color:var(--pink-ink)}
+html[data-amoled=on][data-mode=dark] .xm-ctl button{background:#111;color:#ddd;border-color:#333}
+.xm-src{margin:-4px 0 8px;font-weight:800;font-size:.88rem;color:var(--muted)}
+.xm-src b{color:var(--xgreen)}
+#samx-top .brand{font-family:var(--f-fest);font-size:1.6rem;font-weight:700;background:linear-gradient(90deg,var(--xred),var(--xgreen));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.xm-hero .cat,.xm-lights,.xm-x,.xm-x::before,.xm-x::after{animation:none!important}#xm-snow{display:none}}
+html[data-samx-motion=off] .xm-hero .cat,html[data-samx-motion=off] .xm-lights,html[data-samx-motion=off] .xm-x{animation:none!important}html[data-samx-motion=off] #xm-snow{display:none}
+
+body.r-home #app>.xm-exams{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 14px;height:auto}
+body.r-home #app>.xm-exams>h2{grid-column:1/-1}
+
+.timer.full{position:fixed!important;inset:0!important;z-index:60!important}
+#app.xm-enter>.timer.full{animation:none!important}
+body:has(.timer.full) #nav,body:has(.timer.full) #samx-top{display:none!important}
+body:has(.timer.full) #xm-snow{z-index:70}
+.timer.full::before{content:none!important}
