@@ -80,7 +80,8 @@ function decorate(){
   else{const rows=t.querySelectorAll('.row');const last=rows[rows.length-1];if(last)last.insertAdjacentHTML('afterend',controls());}}
  pyqSource();footer();}
 const render1=render;
-render=function(){render1();applyAmoled();const a=$('#app');if(a){a.classList.remove('xm-enter');void a.offsetWidth;a.classList.add('xm-enter');}decorate();};
-applyAmoled();snow();
+let lastWinterRoute='';
+render=function(){render1();applyAmoled();const a=$('#app');if(a&&lastWinterRoute!==route){lastWinterRoute=route;a.classList.remove('xm-enter');void a.offsetWidth;a.classList.add('xm-enter');}decorate();};
+applyAmoled();
 if(typeof S!=='undefined'&&S.profile)render();else decorate();
 })();
