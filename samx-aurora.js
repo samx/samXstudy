@@ -1,0 +1,48 @@
+/* Aurora Winter: isolated approved dashboard artwork and original Study state.
+   The existing app remains the fallback and owns all data, routes and timer state. */
+(()=>{
+'use strict';
+const root=document.documentElement;
+const style=document.createElement('style');
+style.textContent='html[data-aurora-visible] body{overflow:hidden!important}#samx-aurora-frame{position:fixed!important;inset:0!important;display:none;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;margin:0!important;padding:0!important;background:#242b75;z-index:2147483000}html[data-aurora-visible] #samx-aurora-frame{display:block!important}';
+document.head.append(style);
+let frame=null,loaded=false,restore=new Map();
+const onHome=()=>!!S.profile&&route==='home';
+function visibility(show){
+ if(show){root.dataset.auroraVisible='1';for(const el of document.body.children){if(el===frame||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
+ else{delete root.dataset.auroraVisible;for(const [el,was] of restore)el.inert=was;restore.clear();}
+}
+function snapshot(){
+ const now=today(),p=S.profile||{},pr=S.profile?progress(subjects()):{ok:0,all:0,pct:0};
+ const tasks=(S.tasks||[]).filter(t=>t.due===now||(!t.done&&t.due<now)).map(t=>({id:t.id,name:t.title,tag:t.subject||'Task',done:!!t.done}));
+ const dates=[...(window.samxWinterDates?.()||[]).map(r=>({name:r.subject,date:r.date})),...(S.profile?myExams():[]).filter(r=>!r.sample).map(r=>({name:r.name,date:r.date}))];
+ const seen=new Set(),exams=dates.filter(r=>r.name&&r.date>=now).sort((a,b)=>a.date.localeCompare(b.date)).filter(r=>{const k=r.name.trim().toLowerCase()+'|'+r.date;if(seen.has(k))return false;seen.add(k);return true}).map(r=>{const d=daysTo(r.date);return {name:r.name,dateLabel:nice(r.date),days:d,countdown:d===0?'Today':d===1?'1 day left':d+' days left'}});
+ const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+ const week=['M','T','W','T','F','S','S'].map((label,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return {label,done:!!(S.stats[iso(d)]?.sessions)}});
+ return {profile:{name:p.name,course:p.course,sem:p.sem,college:p.college,year:p.year},tasks,exams,progress:pr,streak:streak(),week,subjects:S.profile?subjects().map(x=>({name:String(x.name),topics:(x.topics||[]).map(String)})):[],motion:root.dataset.samxMotion!=='off'&&root.dataset.sxGlobalMotion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches};
+}
+function navigate(raw){
+ const u=new URL(raw,location.href);
+ if(u.protocol!=='https:'&&u.origin!==location.origin)return;
+ if(u.origin===location.origin&&u.pathname===location.pathname){
+  const target=u.hash||'#home';
+  if(target==='#timer'){
+   const reveal=()=>requestAnimationFrame(()=>{const timer=document.querySelector('.wp-dashboard .wp-timer');timer?.scrollIntoView({block:'start',behavior:'auto'});timer?.querySelector('[data-act="startPause"]')?.focus({preventScroll:true});});
+   if(location.hash==='#planner')reveal();else{window.addEventListener('hashchange',reveal,{once:true});location.hash='planner';}
+  }else if(location.hash!==target){location.hash=target;}
+ }else location.assign(u.href);
+}
+window.samxAurora={
+ snapshot,navigate,
+ toggleTask(id,done){const t=S.tasks.find(x=>x.id===id);if(t){t.done=!!done;save();render();}},
+ ready(){loaded=true;visibility(onHome());}
+};
+function sync(){
+ if(!onHome()){visibility(false);return}
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html',location.href).href;document.body.append(frame);}
+ if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora fallback:',e);visibility(false);}}
+}
+const previous=render;render=function(){previous();sync();};
+new MutationObserver(()=>{if(onHome()&&loaded)try{frame.contentWindow.samxAuroraRefresh?.()}catch{}}).observe(root,{attributes:true,attributeFilter:['data-samx-motion','data-sx-global-motion']});
+sync();
+})();
