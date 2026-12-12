@@ -20,3 +20,15 @@ body.r-home::after{content:'';position:fixed;inset:auto 0 0;height:clamp(65px,10
 @media(max-width:899px){.sw-dates{height:200px}}@media(max-width:480px){.sw-dates{height:254px}.sw-next{grid-template-columns:minmax(0,1fr) auto}.sw-next .sw-head{grid-column:1/-1}.sw-next{height:104px;gap:3px}.sw-left{grid-template-rows:160px 104px}.sw-next-info{border:0;padding:0}.sw-profile-info b{font-size:.9rem}.sw-profile-tools .btn{padding:4px 7px;min-height:30px}}
 
 @media(min-width:900px){html:not([data-samx-layout=mobile]) .sw-date-grid{grid-template-columns:repeat(var(--sw-date-cols,6),minmax(0,1fr))}}
+
+/* Balanced datesheet preview. */
+body.r-home .sw-dates{height:auto!important;min-height:0;gap:12px}
+body.r-home .sw-date-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px}
+body.r-home .sw-date-cell{border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 80%,var(--t2));padding:9px 6px;min-height:72px;align-content:center}
+body.r-home .sw-date-cell b{overflow-wrap:anywhere}
+body.r-home .sw-date-more{display:none}
+body.r-home .sw-date-more.sw-more-desktop{display:inline-flex}
+@media(max-width:899px){body.r-home .sw-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.r-home .sw-date-cell:nth-child(n+5){display:none}body.r-home .sw-date-more{display:inline-flex}}
+html[data-samx-layout=mobile] body.r-home .sw-date-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[data-samx-layout=mobile] body.r-home .sw-date-cell:nth-child(n+5){display:none}
+html[data-samx-layout=mobile] body.r-home .sw-date-more{display:inline-flex}

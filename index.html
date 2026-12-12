@@ -1529,7 +1529,7 @@ window.addEventListener("samx-sync", () => render());
   @media(prefers-reduced-motion:reduce){.sx-focus-island{transition:none}}
   `;
   const oldHome=SCREENS.home;
-  SCREENS.home=()=>oldHome()+(()=>{const rows=publicDates().rows.filter(matchesProfile).filter(x=>x.date>=today()).slice(0,12);return rows.length?`<section class="card"><h2>Upcoming exams</h2>${dateRows(rows,false)}</section>`:'';})();
+  SCREENS.home=()=>oldHome()+(()=>{const rows=publicDates().rows.filter(matchesProfile).filter(x=>x.date>=today()).slice(0,12);return rows.length?`<section class="card"><h2>Upcoming exams</h2><div class="sx-date-items" data-sx-limit="dates">${dateRows(rows,false)}</div></section>`:'';})();
   setInterval(()=>{const el=document.getElementById('sx-focus-time');if(route==='home'&&el)el.textContent=fmt(remaining());},500);
   // Datesheet is a separate static library: owner edits locally, exports JSON, publishes via GitHub.
   const dateKey='samx-datesheet-v3';
@@ -1617,6 +1617,7 @@ window.samxTypeset();
 <script src="samx-xmas.js"></script>
 <script src="samx-winter.js"></script>
 <script src="samx-planner.js"></script>
+<script src="samx-page-limits.js"></script>
 <script defer src="samx-ecosystem.js"></script>
 </body>
 </html>

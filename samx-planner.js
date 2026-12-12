@@ -48,7 +48,7 @@ function taskList(){
 }
 function exams(){
  const rows=myExams().map(e=>'<div class="item"><span class="grow">'+esc(e.name)+'<br><span class="muted">'+nice(e.date)+'</span></span><button type="button" class="btn small" data-act="delExam" data-id="'+e.id+'" aria-label="Delete exam">'+icon('trash')+'</button></div>').join('');
- return '<section class="card wp-card wp-exams"><h2>'+icon('calendar')+'Exam dates</h2>'+(rows||'<p class="muted">No exams added yet.</p>')+'<form class="stack" data-form="exam"><div class="two"><label>Exam / subject<input id="e-name" name="name" required maxlength="60" placeholder="Enter subject"></label><label>Date<input id="e-date" type="date" name="date" required></label></div><button class="btn wp-outline">+ Add exam date</button></form></section>';
+ return '<section class="card wp-card wp-exams"><h2>'+icon('calendar')+'Exam dates</h2><a class="btn wp-outline" href="#datesheet">View full datesheet →</a>'+'<div class="wp-exam-items" data-sx-limit="dates">'+(rows||'<p class="muted">No exams added yet.</p>')+'</div>'+'<form class="stack" data-form="exam"><div class="two"><label>Exam / subject<input id="e-name" name="name" required maxlength="60" placeholder="Enter subject"></label><label>Date<input id="e-date" type="date" name="date" required></label></div><button class="btn wp-outline">+ Add exam date</button></form></section>';
 }
 SCREENS.planner=()=>{const p=timerParts();if(p.full)return p.full;return '<div class="wp-dashboard">'+hero('Planner','Plan • Focus • Study • Achieve')+taskHtml()+taskList()+exams()+p.timer+p.settings+'</div>'};
 SCREENS.timer=()=>{const p=timerParts();if(p.full)return p.full;return '<div class="wp-standalone">'+hero('Focus timer','One session at a time')+p.timer+p.settings+'</div>'};
