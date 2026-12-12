@@ -2,7 +2,7 @@
 /* Unified top navigation and Focus Studio. Existing study data remains untouched. */
 .sx-five-top{display:none}
 @media(min-width:901px){
-html:not([data-samx-layout=mobile]) .sx-five-top{display:flex!important;position:sticky;top:0;z-index:50;min-height:70px;align-items:center;gap:24px;padding:10px clamp(18px,3vw,48px);background:#151942;color:#f7f4ff;border-bottom:1px solid #57568e;font:800 15px Nunito,system-ui,sans-serif;box-sizing:border-box}
+html:not([data-samx-layout=mobile]) .sx-five-top{display:flex!important;position:relative;top:auto;z-index:50;min-height:70px;align-items:center;gap:24px;padding:10px clamp(18px,3vw,48px);background:#151942;color:#f7f4ff;border-bottom:1px solid #57568e;font:800 15px Nunito,system-ui,sans-serif;box-sizing:border-box}
 .sx-five-top a{color:inherit!important;text-decoration:none!important}
 .sx-five-brand{display:flex;align-items:center;gap:9px;font-size:21px;white-space:nowrap}
 .sx-five-brand img{width:39px;height:39px;object-fit:contain}
@@ -189,3 +189,6 @@ html[data-samx-app=notes][data-sx-reader-full] .reading .intro .sx-reader-intro-
 @media(max-width:900px){.ax-mobile-nav a,.ax-mobile-nav [data-sx-full-toggle]{flex:1;min-width:0;padding:5px 2px!important;font-size:9px!important}.ax-mobile-nav [data-sx-full-toggle]{display:grid!important;justify-items:center;gap:3px}.top-inner>[data-sx-full-toggle]{background:#eee5ff!important;color:#31215f!important;padding:6px 8px;font-size:11px}.top-inner>[data-sx-full-toggle] svg{width:18px;height:18px}}
 
 .sx-reading-back{display:none}html[data-sx-reader-full] .sx-reading-back{display:inline-flex;position:sticky;top:8px;z-index:45;align-items:center;min-height:40px;margin:0 0 8px;padding:8px 14px;border-radius:14px;color:#fff!important;background:#24205b;border:1px solid #c8b9ff;text-decoration:none;font-weight:800}
+
+/* Main headers scroll with the page, including the Notes reader. */
+html[data-samx-app] .sx-five-top,html[data-samx-app=notes] .reader-top,html[data-samx-app=notes] .sx-reading-back{position:relative!important;top:auto!important;inset-block-start:auto!important}
