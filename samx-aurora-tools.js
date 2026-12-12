@@ -100,8 +100,7 @@ function timer(){
  const content='<div class="sx-focus-studio"><section class="sx-focus-stage">'+scene()+'<div class="sx-focus-main"><span class="sx-focus-kicker">❄ Focus Timer 2.0</span><h2 class="sx-focus-heading">Deep Focus Studio</h2><p class="sx-focus-sub">Study · Focus · Create · Grow</p>'+ring+controls+'</div><div class="sx-focus-sound">'+soundUI()+'</div></section>'+tileRow+walls+settings+task+'</div>';
  return frame('timer','Focus Timer','Study at your own pace',content);
 }
-let lastZenTap=0;
-document.addEventListener('pointerup',e=>{if(!full||!e.target.closest('.sx-zen'))return;const n=Date.now();if(n-lastZenTap<340){lastZenTap=0;setFull(false)}else lastZenTap=n});
+document.addEventListener('samx-exit-immersive',()=>{if(full)setFull(false)});
 ACTIONS.auCustom=()=>{requestAnimationFrame(()=>{const d=document.querySelector('.wp-settings');if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:'auto'});d.querySelector('input')?.focus({preventScroll:true})}})};
 SCREENS.planner=()=>{try{return planner()}catch(e){console.error('Aurora planner fallback',e);return planner0()}};SCREENS.timer=()=>{try{return timer()}catch(e){console.error('Aurora focus fallback',e);return timer0()}};
 // Full screen is a view option, not a command to start the session.

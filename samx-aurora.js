@@ -9,7 +9,7 @@ document.head.append(style);
 let frame=null,loaded=false,restore=new Map();
 const onHome=()=>!!S.profile&&route==='home';
 function visibility(show){
- if(show){root.dataset.auroraVisible='1';for(const el of document.body.children){if(el===frame||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
+ if(show){root.dataset.auroraVisible='1';for(const el of document.body.children){if(el===frame||el.id==='sx-full-exit'||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
  else{delete root.dataset.auroraVisible;for(const [el,was] of restore)el.inert=was;restore.clear();}
 }
 function snapshot(){
@@ -38,7 +38,7 @@ window.samxAurora={
 };
 function sync(){
  if(!onHome()){visibility(false);return}
- if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=8',location.href).href;document.body.append(frame);}
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=9',location.href).href;document.body.append(frame);}
  if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora fallback:',e);visibility(false);}}
 }
 const previous=render;render=function(){previous();sync();};
