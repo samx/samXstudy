@@ -170,7 +170,7 @@ html[data-samx-layout="mobile"] body.r-home #app,html[data-samx-layout="mobile"]
 <link rel="stylesheet" href="samx-xmas.css">
 <link rel="stylesheet" href="samx-winter.css">
 <link rel="stylesheet" href="samx-ecosystem.css">
-<link rel="stylesheet" href="samx-planner.css"><link rel="stylesheet" href="samx-aurora-tools.css?v=3"><link rel="stylesheet" href="samx-master.css?v=4">
+<link rel="stylesheet" href="samx-planner.css"><link rel="stylesheet" href="samx-aurora-tools.css?v=3"><link rel="stylesheet" href="samx-master.css?v=6">
 </head>
 <body>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
@@ -677,7 +677,7 @@ document.addEventListener("submit", e=>{
     if(editId) Object.assign(S.tasks.find(x=>x.id===editId), data); else S.tasks.push({id:uid(), done:false, ...data});
     editId=null; filter="open";
   }
-  if(kind==="exam" && clean(d.name)) S.exams.push({id:uid(), name:clean(d.name), date:d.date, key:pkey()});
+  if(kind==="exam" && clean(d.name)) (S.exams||(S.exams=[])).push({id:uid(), name:clean(d.name), date:d.date, key:pkey()});
   if(kind==="topic"||kind==="subject"){
     const ex = S.extra[pkey()] || (S.extra[pkey()]={subjects:[], topics:{}});
     const all = subjects();
@@ -1614,11 +1614,11 @@ window.samxTypeset();
 </script>
 <!-- samx-v2-upgrade -->
 <script src="samx-v2.js"></script>
-<script src="samx-xmas.js"></script>
-<script src="samx-winter.js"></script>
+<script src="samx-xmas.js?v=6"></script>
+<script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=4"></script>
-<script src="samx-aurora-tools.js?v=3"></script>
+<script src="samx-aurora-tools.js?v=6"></script>
 <script src="samx-page-limits.js"></script>
 <script src="samx-aurora.js"></script>
 <script defer src="samx-ecosystem.js"></script>

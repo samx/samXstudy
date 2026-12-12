@@ -50,8 +50,8 @@ const Music=(()=>{let ctx,master,lp,tid,next=0,step=0,on=false;
   ding(){if(!ctx)return;const n=ctx.currentTime;bell(N(84),n,.12);bell(N(76),n+.25,.1);}};})();
 let musicOn=store.get('samx-music')!=='off', wasRunning=false;
 setInterval(()=>{const run=!!(typeof S!=='undefined'&&S.timer&&S.timer.end)&&S.timer.mode==='focus';
- if(run&&musicOn&&!Music.on){try{Music.start()}catch(e){}}
- if((!run||!musicOn)&&Music.on)Music.stop();
+ if(run&&musicOn&&!window.samxFocusMusic&&!Music.on){try{Music.start()}catch(e){}}
+ if((!run||!musicOn||window.samxFocusMusic)&&Music.on)Music.stop();
  if(wasRunning&&!run){try{Music.ding()}catch(e){}} wasRunning=run;},400);
 
 /* ---------- timer: music + AMOLED buttons ---------- */
@@ -75,7 +75,7 @@ function footer(){let m=$('.made');if(!m){const w=$('.wrap');if(!w)return;m=docu
 
 function decorate(){
  const t=$('.timer');
- if(t){const old=t.querySelector('.xm-ctl');if(old)old.remove();
+ if(t){const old=t.querySelector('.xm-ctl');if(old)old.remove();if(t.classList.contains('au-timer-card')){pyqSource();footer();return;}
   if(t.classList.contains('full'))t.insertAdjacentHTML('beforeend',controls());
   else{const rows=t.querySelectorAll('.row');const last=rows[rows.length-1];if(last)last.insertAdjacentHTML('afterend',controls());}}
  pyqSource();footer();}

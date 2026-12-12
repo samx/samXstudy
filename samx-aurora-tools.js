@@ -29,65 +29,70 @@ ACTIONS.auView=b=>{view=['day','week','month'].includes(b.dataset.v)?b.dataset.v
 ACTIONS.auMove=b=>{const n=Number(b.dataset.v);if(view==='week'||view==='day'){const d=new Date(selected+'T00:00:00');d.setDate(d.getDate()+(view==='day'?1:7)*n);selected=iso(d);month=new Date(d.getFullYear(),d.getMonth(),1)}else shiftMonth(n)};
 ACTIONS.auAdd=()=>{editId=null;requestAnimationFrame(()=>{const f=document.querySelector('.au-editor');if(f)f.open=true;const input=document.getElementById('t-title');input?.scrollIntoView({block:'center',behavior:'auto'});input?.focus({preventScroll:true})})};
 function examRows(xs){return xs.map((x,i)=>'<div class="au-exam"><span class="au-examicon tint-'+i%4+'">▤</span><div><b>'+E(x.name)+'</b><small>'+E(nice(x.date))+'</small></div><span class="au-pill tint-'+i%4+'">'+(daysTo(x.date)===0?'Today':daysTo(x.date)+'d left')+'</span></div>').join('')}
+
 function planner(){
- if(full)return timer0();
- const t=el();t.innerHTML=planner0();const task=t.content.querySelector('.wp-task'),list=t.content.querySelector('.wp-list'),exams=t.content.querySelector('.wp-exams');
- if(!task||!list||!exams)return planner0();
- const due=task.querySelector('#t-due');if(due&&!editId)due.value=selected;
- // HTML serialization does not preserve a changed input.value unless the attribute is set.
- if(due&&!editId)due.setAttribute('value',selected);
+ const edited=S.tasks.find(x=>x.id===editId);
+ const task={outerHTML:'<form class="wp-card wp-task" data-form="task"><label>Task<input id="t-title" name="title" required maxlength="100" value="'+E(edited?.title||'')+'" placeholder="What will you study?"></label><div class="wp-fields"><label>Subject<select name="subject"><option value="">General</option>'+subjects().map(s=>'<option '+(edited?.subject===s.name?'selected':'')+'>'+E(s.name)+'</option>').join('')+'</select></label><label>Date<input id="t-due" name="due" type="date" required value="'+E(edited?.due||selected)+'"></label><label>Sessions<input name="pomo" type="number" min="0" max="20" value="'+(edited?.pomo??1)+'"></label></div><div class="wp-submit"><button class="btn main">'+(edited?'Save changes':'＋ Add task')+'</button>'+(edited?'<button type="button" class="btn" data-act="cancelEdit">Cancel</button>':'')+'</div></form>'};
+ const list={outerHTML:'<section class="wp-card wp-list"><div class="wp-tabs">'+[['open','Pending'],['done','Done'],['all','All']].map(x=>'<button type="button" class="btn small" data-act="filter" data-v="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>').join('')+'</div><div data-sx-limit="tasks">'+(S.tasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>String(a.due).localeCompare(String(b.due))).map(t=>taskRow(t,true)).join('')||'<p class="au-empty">No tasks here.</p>')+'</div></section>'};
+ const exams={outerHTML:'<section class="wp-card wp-exams"><a class="btn wp-outline" href="#datesheet">View full datesheet →</a><div data-sx-limit="dates">'+myExams().filter(x=>!x.sample).map(x=>'<div class="item"><span class="grow">'+E(x.name)+' · '+E(nice(x.date))+'</span><button type="button" class="btn small" data-act="delExam" data-id="'+E(x.id)+'">×</button></div>').join('')+'</div><form class="stack" data-form="exam"><div class="two"><label>Exam<input id="e-name" name="name" required maxlength="60"></label><label>Date<input id="e-date" type="date" name="date" required></label></div><button class="btn wp-outline">＋ Add exam</button></form></section>'};
  const all=dates(),future=all.filter(x=>x.date>=today()),dayTasks=S.tasks.filter(x=>x.due===selected),dayExams=all.filter(x=>x.date===selected),done=dayTasks.filter(x=>x.done).length,pct=dayTasks.length?Math.round(done*100/dayTasks.length):0;
  const ym=month.getFullYear()+'-'+String(month.getMonth()+1).padStart(2,'0'),mt=S.tasks.filter(x=>x.due.startsWith(ym)),md=mt.filter(x=>x.done).length,mp=mt.length?Math.round(md*100/mt.length):0;
  const stats=todayStats();
  const content='<div class="au-planner"><div class="au-planner-toolbar"><div><h2>Your study plan</h2><small>Choose a date to view tasks and exams</small></div><button class="au-primary" type="button" data-act="auAdd">＋ Add Task</button></div><div class="au-plan-grid">'+calendar(all)+'<div class="au-plan-right"><section class="au-card"><div class="au-cardhead"><h2>☷ '+E(nice(selected))+'</h2><button type="button" data-act="auAdd">＋ Add task</button></div><div data-sx-limit="tasks">'+(dayTasks.length?dayTasks.map(x=>taskRow(x,true)).join(''):'<p class="au-empty">No tasks scheduled for this day.</p>')+'</div>'+(dayExams.length?'<h3>Exams on this date</h3>'+dayExams.map(x=>'<p class="au-exam">'+E(x.name)+'</p>').join(''):'')+'<div class="au-progress"><span>'+done+' / '+dayTasks.length+' tasks complete</span><b>'+pct+'%</b><div class="au-track"><i style="width:'+pct+'%"></i></div></div></section><section class="au-card"><div class="au-cardhead"><h2>▦ Upcoming exams</h2><a class="au-pill" href="#datesheet">View all →</a></div>'+ (future.length?examRows(future.slice(0,4)):'<p class="au-empty">No upcoming exams.</p>')+'</section></div></div><div class="au-plan-bottom"><section class="au-card"><h2>◉ This month progress</h2><div class="au-progress"><span>'+md+' / '+mt.length+' tasks complete</span><b>'+mp+'%</b><div class="au-track"><i style="width:'+mp+'%"></i></div></div></section><section class="au-card au-focus-shortcut"><div><h2>◷ Focus Timer</h2><p>'+stats.minutes+' focus minutes today</p><a class="au-primary" href="#timer">Open Focus →</a></div><span class="au-mini-mascot"></span></section></div><details class="au-card au-editor" '+(editId?'open':'')+'><summary>'+ (editId?'Edit task':'Add a task')+'</summary>'+task.outerHTML+'</details><details class="au-card au-alltasks"><summary>All tasks · '+S.tasks.length+'</summary>'+list.outerHTML+'</details><details class="au-card au-reminders"><summary>Datesheet & exam reminders</summary>'+exams.outerHTML+'</details></div>';
  return frame('planner','Study Planner','Plan · Organize · Track · Stay ahead',content);
 }
-let ambient=null,ambientKind='',ambientVolume=.35;
-try{ambientVolume=Math.max(0,Math.min(1,Number(localStorage.getItem('samx-aurora-volume')??.35)||0))}catch{}
-function stopAmbient(){if(ambient){try{ambient.source.stop();ambient.ctx.close()}catch{}ambient=null}ambientKind=''}
-function ambientUI(){
- return '<section class="au-glass au-sounds"><h2>♫ Ambient Sounds</h2><p>Optional background sound</p><div class="au-sound-grid">'+[['rain','☂','Rain'],['forest','♧','Forest'],['night','☾','Night'],['fire','♨','Fireplace']].map(a=>'<button type="button" data-au-sound="'+a[0]+'" aria-pressed="'+(ambientKind===a[0])+'"><span>'+a[1]+'</span>'+a[2]+'</button>').join('')+'</div><label>Volume <input type="range" min="0" max="100" value="'+Math.round(ambientVolume*100)+'" data-au-volume aria-label="Ambient sound volume"></label><small data-au-sound-status role="status">'+(ambientKind?'Playing '+ambientKind:'Choose a sound to play')+'</small></section>';
+
+const tracks=[['piano','🎹','Snow Piano'],['pads','✧','Aurora Ambient'],['lofi','♫','Cozy Lo-fi'],['drone','☾','Deep Calm']];
+let chosen='off',volume=.28,engine=null,unlocked=false,preview=false;
+try{chosen=localStorage.getItem('samx-focus-track-v2')||'off';volume=Math.min(1,Math.max(0,Number(localStorage.getItem('samx-focus-volume-v2')??.28)))}catch{}
+if(!tracks.some(x=>x[0]===chosen))chosen='off';if(!Number.isFinite(volume))volume=.28;
+function shutSound(){if(!engine)return;const o=engine;engine=null;clearInterval(o.interval);try{o.ctx.close().catch(()=>{})}catch{}}
+function soundUI(){return '<section class="au-glass au-sounds"><h2>♫ Focus Music</h2><p>Original gentle instrumentals · No lyrics</p><div class="au-sound-grid">'+tracks.map(a=>'<button type="button" data-au-sound="'+a[0]+'" aria-pressed="'+(chosen===a[0])+'"><span aria-hidden="true">'+a[1]+'</span>'+a[2]+'</button>').join('')+'</div><div class="au-music-actions"><button type="button" data-au-preview>'+(preview?'Stop preview':'Preview music')+'</button><button type="button" data-au-off>Silence</button></div><label>Volume <input type="range" min="0" max="100" value="'+Math.round(volume*100)+'" data-au-volume aria-label="Music volume"></label><small data-au-sound-status role="status">'+(chosen==='off'?'Music off':(engine?'Playing ':'Selected ')+tracks.find(x=>x[0]===chosen)[2])+'</small></section>'}
+function musicStatus(){document.querySelectorAll('[data-au-sound]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.auSound===chosen)));const s=document.querySelector('[data-au-sound-status]');if(s){const v=chosen==='off'?'Music off':(engine?'Playing ':'Selected ')+tracks.find(x=>x[0]===chosen)[2];if(s.textContent!==v)s.textContent=v}const p=document.querySelector('[data-au-preview]');if(p)p.textContent=preview?'Stop preview':'Preview music'}
+function beginSound(){
+ if(engine||chosen==='off'||!unlocked)return;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+ try{const ctx=new C(),master=ctx.createGain(),low=ctx.createBiquadFilter(),delay=ctx.createDelay(1),wet=ctx.createGain();
+ low.type='lowpass';low.frequency.value=chosen==='lofi'?1800:chosen==='drone'?650:2400;master.gain.value=volume*.44;master.connect(low);low.connect(ctx.destination);delay.delayTime.value=.32;wet.gain.value=.12;low.connect(delay);delay.connect(wet);wet.connect(ctx.destination);
+ const kind=chosen,chords=[[48,55,60,64],[45,52,57,64],[41,48,53,60],[43,50,55,62]],mel=[72,76,79,74,76,72,69,67,72,74,76,79,81,79,76,74];let pos=0,next=ctx.currentTime+.08;
+ function tone(note,at,dur,amp,type,attack){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(note-69)/12);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(amp,at+attack);g.gain.exponentialRampToValueAtTime(.0001,at+dur);o.connect(g);g.connect(master);o.start(at);o.stop(at+dur+.05)}
+ function phrase(at){const ch=chords[pos%4];if(kind==='piano'){ch.forEach((n,i)=>tone(n+12,at+i*.35,3.6,.065,'sine',.025));for(let i=0;i<3;i++)tone(mel[(pos*3+i)%mel.length],at+1.1+i*1.7,3.2,.075,'triangle',.018)}
+ else if(kind==='pads'||kind==='drone'){ch.forEach(n=>{tone(kind==='drone'?n-12:n,at,9,.045,'sine',2.4);if(kind==='pads')tone(n+12,at+.3,8.7,.026,'triangle',2.8)})}
+ else{ch.forEach((n,i)=>tone(n,at+i*.12,3.8,.045,'triangle',.06));for(let i=0;i<4;i++){tone(ch[0]-12,at+i*1.7,.75,.075,'sine',.02);if(i%2===0)tone(mel[(pos*2+i)%mel.length]-12,at+i*1.7+.6,1.7,.06,'sine',.03)}}pos++}
+ const span=kind==='pads'||kind==='drone'?7.8:6.8;
+ function schedule(){if(ctx.state==='closed')return;if(next<ctx.currentTime-.2)next=ctx.currentTime+.04;while(next<ctx.currentTime+1.5){phrase(next);next+=span}}
+ const current={ctx,master,interval:setInterval(schedule,400)};engine=current;schedule();ctx.resume().catch(()=>{if(engine===current){shutSound();unlocked=false;musicStatus()}});
+ }catch{shutSound();unlocked=false}
 }
-function updateAmbientUI(){document.querySelectorAll('[data-au-sound]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.auSound===ambientKind)));const s=document.querySelector('[data-au-sound-status]');if(s)s.textContent=ambientKind?'Playing '+ambientKind:'Choose a sound to play'}
-function startAmbient(kind){
- if(ambientKind===kind){stopAmbient();updateAmbientUI();return}
- stopAmbient();
- try{
- const music=document.querySelector('.xm-ctl [data-xm="music"][aria-pressed="true"]');if(music)music.click();
- const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Audio unavailable');
- const ctx=new C(),len=ctx.sampleRate*4,buf=ctx.createBuffer(1,len,ctx.sampleRate),data=buf.getChannelData(0);let last=0;
- for(let i=0;i<len;i++){const r=Math.random()*2-1;last=(last+.045*r)/1.045;data[i]=kind==='rain'?r*.28+last*1.1:kind==='fire'?last*1.5+(Math.random()<.001?r*.65:0):last*(kind==='night'?1.3:2.1);}
- const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=buf;source.loop=true;filter.type='lowpass';filter.frequency.value={rain:2600,forest:1050,night:380,fire:1300}[kind];gain.gain.value=ambientVolume*.45;source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);ambient={ctx,source,gain};ambientKind=kind;source.start();ctx.resume().catch(()=>{stopAmbient();updateAmbientUI()});
- }catch(e){stopAmbient();const s=document.querySelector('[data-au-sound-status]');if(s)s.textContent='Audio unavailable on this device.';return}
- updateAmbientUI();
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-au-sound]');if(b)startAmbient(b.dataset.auSound);else if(e.target.closest('[data-xm="music"]')&&ambientKind){stopAmbient();updateAmbientUI()}},true);
-document.addEventListener('input',e=>{if(!e.target.matches('[data-au-volume]'))return;ambientVolume=Number(e.target.value)/100;if(ambient)ambient.gain.gain.value=ambientVolume*.45;try{localStorage.setItem('samx-aurora-volume',String(ambientVolume))}catch{}});
+function syncMusic(){const want=chosen!=='off'&&(preview||!!S.timer.end&&S.timer.mode==='focus');if(want)beginSound();else shutSound();musicStatus()}
+function choose(k){if(k!=='off'&&!tracks.some(x=>x[0]===k))return;shutSound();chosen=k;unlocked=true;preview=false;try{localStorage.setItem('samx-focus-track-v2',k)}catch{}syncMusic()}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-au-sound],[data-au-off],[data-au-preview],[data-act="startPause"]');if(!b)return;if(b.dataset.auSound){choose(b.dataset.auSound);return}if(b.hasAttribute('data-au-off')){choose('off');return}if(b.hasAttribute('data-au-preview')){if(chosen==='off')choose('piano');unlocked=true;preview=!preview;syncMusic();return}unlocked=true;preview=false;queueMicrotask(syncMusic)},true);
+document.addEventListener('input',ev=>{if(!ev.target.matches('[data-au-volume]'))return;volume=Number(ev.target.value)/100;if(engine)engine.master.gain.setTargetAtTime(volume*.44,engine.ctx.currentTime,.08);try{localStorage.setItem('samx-focus-volume-v2',String(volume))}catch{}});
+function button(act,label,cls='',attrs=''){return '<button type="button" class="btn '+cls+'" data-act="'+act+'" '+attrs+'>'+label+'</button>'}
 function timer(){
- const t=el();t.innerHTML=timer0();
- const section=t.content.querySelector('.timer');if(!section)return timer0();
- const clock=section.querySelector('#clock');if(!clock)return timer0();
- const ring=document.createElement('div');ring.className='au-ring';ring.innerHTML='<div class="au-ring-inner"><span class="au-mode-label">'+(S.timer.mode==='focus'?'Focus Time':S.timer.mode==='short'?'Short Break':'Long Break')+'</span></div>';
- clock.replaceWith(ring);ring.firstElementChild.append(clock);ring.firstElementChild.insertAdjacentHTML('beforeend','<span class="au-round">Pomodoro '+((S.timer.count||0)%Math.max(1,S.prefs.rounds)+1)+' of '+S.prefs.rounds+'</span>');
- section.querySelectorAll('.cat').forEach(n=>n.remove());
- section.classList.add('au-timer-card');
- if(full){section.classList.add('au-full');section.insertAdjacentHTML('beforeend','<div class="au-full-scene" aria-hidden="true"></div>');return section.outerHTML;}
- const settings=t.content.querySelector('.wp-settings');const st=todayStats(),goals=S.tasks.filter(x=>!x.done&&x.pomo).slice(0,4);
- const scene=document.createElement('div');scene.className='au-timer-scene';scene.setAttribute('aria-hidden','true');ring.after(scene);
- const modes=section.querySelector('.wp-tabs');if(modes){const labels={focus:'Pomodoro',short:'Short Break',long:'Long Break'};modes.querySelectorAll('[data-act=mode]').forEach(b=>b.textContent=labels[b.dataset.v]||b.textContent);modes.insertAdjacentHTML('beforeend','<button type="button" class="btn small" data-act="auCustom">Custom</button>')}
- const content='<div class="au-focus-page"><div class="au-focus-grid"><div class="au-focus-center">'+section.outerHTML+(settings?settings.outerHTML:'')+'</div><aside class="au-focus-side"><section class="au-glass"><h2>◷ Today’s Focus</h2><div class="au-focus-stats"><div><b>'+st.sessions+' / '+S.prefs.rounds+'</b><small>Sessions</small></div><div><b>'+st.minutes+' min</b><small>Total focus</small></div></div></section><section class="au-card au-goals"><h2>☷ Focus Goals</h2>'+(goals.length?goals.map(x=>'<label class="au-goal"><input type="checkbox" data-act="toggleTask" data-id="'+E(x.id)+'"><span>'+E(x.title)+'</span><small>'+(x.pomoDone||0)+' / '+x.pomo+'</small></label>').join(''):'<p class="au-empty">No pending focus tasks.</p>')+'<a class="au-pill" href="#planner">＋ Add goal in Planner</a></section>'+ambientUI()+'</aside></div></div>';
+ const T=S.timer,st=todayStats(),goals=S.tasks.filter(x=>!x.done&&x.pomo).slice(0,4);
+ const modeLabel=T.mode==='focus'?'Focus Time':T.mode==='short'?'Short Break':'Long Break';
+ const modes='<div class="row wp-tabs">'+[['focus','Pomodoro'],['short','Short Break'],['long','Long Break']].map(x=>button('mode',x[1],'small','data-v="'+x[0]+'" aria-pressed="'+(T.mode===x[0])+'"')).join('')+button('auCustom','Custom','small')+'</div>';
+ const ring='<div class="au-ring"><div class="au-ring-inner"><span class="au-mode-label">'+modeLabel+'</span><div id="clock" class="clock">'+fmt(remaining())+'</div><span class="au-round">Round '+((T.count||0)%Math.max(1,S.prefs.rounds)+1)+' of '+S.prefs.rounds+'</span></div></div>';
+ const actions='<div class="row wp-timer-actions">'+button('resetTimer','↺','wp-icon-btn','aria-label="Reset timer"')+button('startPause',T.end?'Ⅱ Pause':'▶ Start','main')+button('skip','»','wp-icon-btn','aria-label="Skip session"')+button('full',full?'×':'⛶','wp-icon-btn','aria-label="'+(full?'Exit fullscreen':'Fullscreen')+'"')+'</div>';
+ const scene='<div class="au-timer-scene" aria-hidden="true"></div>';
+ const task=goals.length?'<label class="wp-task-select">Study task<select id="timer-task"><option value="">No task selected</option>'+S.tasks.filter(x=>!x.done&&x.pomo).map(x=>'<option value="'+E(x.id)+'" '+(T.task===x.id?'selected':'')+'>'+E(x.title)+'</option>').join('')+'</select></label>':'';
+ const settings='<details class="card wp-card wp-settings"><summary>Timer settings · minutes</summary><div class="two">'+[['focus','Focus'],['short','Short break'],['long','Long break'],['rounds','Rounds']].map(x=>'<label>'+x[1]+'<input type="number" min="1" max="'+(x[0]==='rounds'?10:180)+'" data-pref="'+x[0]+'" value="'+E(S.prefs[x[0]])+'" inputmode="numeric"></label>').join('')+'</div></details>';
+ if(full)return '<section class="card timer full au-full au-timer-card">'+ring+scene+actions+'<p class="muted">Take breaks when you need them.</p></section>';
+ const content='<div class="au-focus-page"><div class="au-focus-grid"><div class="au-focus-center"><section class="card timer wp-timer au-timer-card">'+modes+ring+scene+actions+task+'<p class="wp-slogan">One session at a time. Take breaks whenever needed.</p></section>'+settings+'</div><aside class="au-focus-side"><section class="au-glass"><h2>◷ Today’s Focus</h2><div class="au-focus-stats"><div><b>'+st.sessions+'</b><small>Sessions</small></div><div><b>'+st.minutes+' min</b><small>Total focus</small></div></div></section><section class="au-card au-goals"><h2>☷ Focus Goals</h2>'+(goals.length?goals.map(x=>'<label class="au-goal"><input type="checkbox" data-act="toggleTask" data-id="'+E(x.id)+'"><span>'+E(x.title)+'</span><small>'+(x.pomoDone||0)+' / '+x.pomo+'</small></label>').join(''):'<p class="au-empty">No pending focus tasks.</p>')+'<a class="au-pill" href="#planner">＋ Add goal in Planner</a></section>'+soundUI()+'</aside></div></div>';
  return frame('timer','Focus Timer','Stay focused · Study at your own pace',content);
 }
 ACTIONS.auCustom=()=>{requestAnimationFrame(()=>{const d=document.querySelector('.wp-settings');if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:'auto'});d.querySelector('input')?.focus({preventScroll:true})}})};
-SCREENS.planner=planner;SCREENS.timer=timer;
+SCREENS.planner=()=>{try{return planner()}catch(e){console.error('Aurora planner fallback',e);return planner0()}};SCREENS.timer=()=>{try{return timer()}catch(e){console.error('Aurora focus fallback',e);return timer0()}};
 // Full screen is a view option, not a command to start the session.
 ACTIONS.full=()=>setFull(!full);
 let lastRoute='';
 const expanded=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.au-editor,.au-alltasks,.au-reminders'))return;const k=['au-editor','au-alltasks','au-reminders'].find(x=>d.classList.contains(x));if(d.open)expanded.add(k);else expanded.delete(k)},true);
-const before=render;render=function(){before();if(route!==lastRoute){if(route!=='timer')stopAmbient();lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();};
+const before=render;render=function(){before();if(route!==lastRoute){if(route!=='timer')preview=false;lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();syncMusic();};
 function updateRing(){if(route!=='timer'&&!(full&&route==='planner'))return;const ring=document.querySelector('.au-ring');if(ring){const secs=Math.max(1,Number(S.prefs[S.timer.mode])*60);ring.style.setProperty('--au-angle',Math.max(0,Math.min(360,remaining()/secs*360))+'deg');ring.dataset.running=String(!!S.timer.end)}}
-setInterval(updateRing,500);
-window.addEventListener('pagehide',stopAmbient);
+setInterval(()=>{updateRing();syncMusic()},500);
+window.addEventListener('pagehide',shutSound);
+window.samxFocusMusic={unlock(){unlocked=true;preview=false;syncMusic()}};
 if(S.profile&&['planner','timer'].includes(route))render();
 })();
