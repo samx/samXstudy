@@ -85,10 +85,10 @@ const fullButton="<button type=\"button\" class=\"sx-full-nav\" data-sx-full-tog
 toplinks.insertAdjacentHTML('beforeend',fullButton);
 mobile.insertAdjacentHTML('beforeend',fullButton);
 document.addEventListener('click',e=>{if(e.target.closest('[data-sx-full-toggle]')){e.preventDefault();window.parent.samxFullscreen?.toggle()}});
-document.addEventListener('pointermove',e=>{if(e.clientY<35)window.parent.samxFullscreen?.show()},{passive:true});
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&e.clientY<45)window.parent.samxFullscreen?.show()},{passive:true});
-function syncFullButton(){const on=!!window.parent.document.fullscreenElement;document.querySelectorAll('[data-sx-full-toggle]').forEach(b=>b.setAttribute('aria-pressed',String(on)))}
-window.parent.document.addEventListener('fullscreenchange',syncFullButton);syncFullButton();
+
+function syncFullButton(){const api=window.parent.samxFullscreen;const available=!!api?.canEnter?.();document.querySelectorAll('[data-sx-full-toggle]').forEach(b=>{b.hidden=!available;b.style.setProperty('display',available?'':'none',available?'':'important');b.setAttribute('aria-pressed',String(!!api?.isActive?.()))})}
+window.samxSyncFullButton=syncFullButton;
+window.parent.document.addEventListener('fullscreenchange',syncFullButton);window.parent.addEventListener('resize',syncFullButton);window.parent.addEventListener('hashchange',syncFullButton);syncFullButton();
 window.samxAuroraRefresh=renderLive;
 function miniTick(){if(!bridge.timerStatus)return;const t=bridge.timerStatus();const m=document.getElementById('home-mini');m.hidden=!desktopMQ.matches;document.getElementById('mini-clock').textContent=t.clock;document.getElementById('mini-mode').textContent=(t.mode==='focus'?'Focus':'Break')+(t.running?' · Running':t.paused?' · Paused':' · Ready');const b=document.getElementById('mini-toggle');b.textContent=t.running?'Ⅱ':'▶';b.setAttribute('aria-label',t.running?'Pause timer':'Resume timer')}
 document.getElementById('mini-toggle').onclick=()=>{bridge.timerToggle?.();miniTick()};setInterval(miniTick,500);miniTick();
