@@ -136,8 +136,8 @@
 /* Home-derived shared chrome; isolated class names prevent legacy styles from leaking. */
 .ax-layout,.ax-layout *{box-sizing:border-box}
 .ax-layout{width:100%;max-width:2200px;min-height:100dvh;font-family:Nunito,system-ui,sans-serif;font-size:clamp(12px,1.02vw,17px);line-height:1.4}
-.ax-layout a{color:inherit;text-decoration:none}
-.ax-layout button,.ax-layout input{font:inherit}
+:is(.ax-side,.ax-top,.ax-hero,.ax-mobile-nav) a{color:inherit;text-decoration:none}
+:is(.ax-top,.ax-hero,.ax-mobile-nav) :is(button,input){font:inherit}
 .ax-side{position:sticky;top:0;align-self:start;height:100dvh;min-height:0;overflow:auto;padding-bottom:150px!important;color:white!important}
 .ax-side nav{margin:0!important;padding:0!important;width:auto!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important}
 .ax-navlink,.ax-toplink{color:white!important;font-weight:800}
@@ -209,3 +209,8 @@ html[data-ax-catalogue=off] #ax-notes-shell :is(.ax-side,.ax-top,.ax-hero,.ax-fo
 @media(max-width:600px){html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit){grid-template-columns:29px minmax(0,1fr) 19px;gap:5px;padding:9px!important;min-height:82px!important}html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit) .subject-icon{width:28px!important;height:32px!important;font-size:19px!important}html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.ax-note-arrow,.unit .arrow){width:19px;height:19px;font-size:12px}}
 html[data-samx-app=notes][data-ax-catalogue=on] #app .sx-preview-hidden{display:none!important}
 @media print{#ax-notes-shell :is(.ax-side,.ax-top,.ax-hero,.ax-footer,.ax-mobile-nav){display:none!important}}
+
+html[data-ax-catalogue=off] #ax-notes-shell .ax-layout{font:inherit;color:inherit;line-height:inherit}
+html[data-ax-catalogue=on] #app :is(.subject,.unit):hover{transform:translateY(-3px);box-shadow:inset 0 0 12px #fff9,0 0 12px #d5b2ff!important}
+html[data-ax-catalogue=on] #app :is(.subject,.unit){transition:transform .2s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){html[data-ax-catalogue=on] #app :is(.subject,.unit){transition:none!important}}
