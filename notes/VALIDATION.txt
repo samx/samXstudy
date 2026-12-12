@@ -1,0 +1,5 @@
+Current release checks:
+PASS: Node syntax, replacement catalogue counts (9 subjects / 36 units / 366 chapters), two identical current backups, local image references and required assets.
+PASS: Isolated Chromium fixture using actual application scripts and styles (storage and MathJax mocked, SVG design assets inlined, web fonts disabled): 1440px desktop home, nine uniform 180px subject tiles, 390px mobile home without horizontal overflow, chapter search and navigation, English/Hinglish toggles, Summary/Full mode, chapter completion, resume shortcut, dark-mode toggle, prior local cache ignored. Studio fixture exercised with owner flag set, editor and restore action present.
+Uploaded archive's validation report (not independently repeated in this release): 144 unit render combinations, 15 default visual outputs, 76 MathJax formula conversions, SVG XML checks.
+LIMIT: Real HTTP navigation was blocked by browser policy. Live deployment, external font loading, actual MathJax in-browser typesetting, all interactive control combinations, Studio publishing and printing were not end-to-end verified. No Git push performed. No academic line-by-line review.

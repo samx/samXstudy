@@ -1,0 +1,5 @@
+# Instructions for Claude / GitHub publishing
+
+Update only `samx/samXnotes` on main (or a review branch, if required). This ZIP is a root-level release: copy its contents into the existing repository root, including the full local MathJax vendor folder and SVG assets. Replace the previous published library and its backup/coverage files completely with the supplied new Shashi library. Do NOT concatenate old content, restore old notes from the old backups or overwrite the new theme with the old theme. Preserve unrelated repository and Vercel configuration. Do not modify `samXstudy` or `samX-Papers`.
+
+Run `node check-release.mjs` and preview locally. Verify the home, chapter search, English/Hinglish, Summary/Full, examples, equations, interactive visuals, Studio and responsive desktop/mobile layout. Check git diff and ensure no credentials or unrelated files are staged. Commit the intended changes, then push to the corresponding GitHub repo with authorized access. Confirm Vercel deployment only if verifiable. Report any blockers.

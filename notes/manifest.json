@@ -1,0 +1,17 @@
+{
+  "name": "SamX Notes",
+  "short_name": "SamX Notes",
+  "start_url": "./#notes",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3fd",
+  "theme_color": "#eee7fa",
+  "icons": [
+    {
+      "src": "samx-round-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
