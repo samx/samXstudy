@@ -88,7 +88,9 @@ SCREENS.planner=planner;SCREENS.timer=timer;
 // Full screen is a view option, not a command to start the session.
 ACTIONS.full=()=>setFull(!full);
 let lastRoute='';
-const before=render;render=function(){before();if(route!==lastRoute){if(route!=='timer')stopAmbient();lastRoute=route;}updateRing();};
+const expanded=new Set();
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.au-editor,.au-alltasks,.au-reminders'))return;const k=['au-editor','au-alltasks','au-reminders'].find(x=>d.classList.contains(x));if(d.open)expanded.add(k);else expanded.delete(k)},true);
+const before=render;render=function(){before();if(route!==lastRoute){if(route!=='timer')stopAmbient();lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();};
 function updateRing(){if(route!=='timer'&&!(full&&route==='planner'))return;const ring=document.querySelector('.au-ring');if(ring){const secs=Math.max(1,Number(S.prefs[S.timer.mode])*60);ring.style.setProperty('--au-angle',Math.max(0,Math.min(360,remaining()/secs*360))+'deg');ring.dataset.running=String(!!S.timer.end)}}
 setInterval(updateRing,500);
 window.addEventListener('pagehide',stopAmbient);
