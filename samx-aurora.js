@@ -26,10 +26,7 @@ function navigate(raw){
  if(u.protocol!=='https:'&&u.origin!==location.origin)return;
  if(u.origin===location.origin&&u.pathname===location.pathname){
   const target=u.hash||'#home';
-  if(target==='#timer'){
-   const reveal=()=>requestAnimationFrame(()=>{const timer=document.querySelector('.wp-dashboard .wp-timer');timer?.scrollIntoView({block:'start',behavior:'auto'});timer?.querySelector('[data-act="startPause"]')?.focus({preventScroll:true});});
-   if(location.hash==='#planner')reveal();else{window.addEventListener('hashchange',reveal,{once:true});location.hash='planner';}
-  }else if(location.hash!==target){location.hash=target;}
+  if(location.hash!==target){location.hash=target;}
  }else location.assign(u.href);
 }
 window.samxAurora={
