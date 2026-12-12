@@ -7,7 +7,7 @@ const style=document.createElement('style');
 style.textContent='html[data-aurora-visible] body{overflow:hidden!important}#samx-aurora-frame{position:fixed!important;inset:0!important;display:none;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;margin:0!important;padding:0!important;background:#242b75;z-index:2147483000}html[data-aurora-visible] #samx-aurora-frame{display:block!important}';
 document.head.append(style);
 let frame=null,loaded=false,restore=new Map();
-const onHome=()=>!!S.profile&&route==='home';
+const onHome=()=>!!S.profile&&route==='home'&&!location.hash.startsWith('#workspace/');
 function visibility(show){
  if(show){root.dataset.auroraVisible='1';for(const el of document.body.children){if(el===frame||el.id==='sx-full-exit'||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
  else{delete root.dataset.auroraVisible;for(const [el,was] of restore)el.inert=was;restore.clear();}
@@ -24,6 +24,7 @@ function snapshot(){
 function navigate(raw){
  const u=new URL(raw,location.href);
  if(u.protocol!=='https:'&&u.origin!==location.origin)return;
+ if(window.samxWorkspace?.navigate(u.href))return;
  if(u.origin===location.origin&&u.pathname===location.pathname){
   const target=u.hash||'#home';
   if(location.hash!==target){location.hash=target;}
@@ -38,7 +39,7 @@ window.samxAurora={
 };
 function sync(){
  if(!onHome()){visibility(false);return}
- if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=10',location.href).href;document.body.append(frame);}
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=11',location.href).href;document.body.append(frame);}
  if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora fallback:',e);visibility(false);}}
 }
 const previous=render;render=function(){previous();sync();};
