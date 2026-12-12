@@ -164,3 +164,8 @@ html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit) .subjec
 html[data-samx-app=notes] .reader-top .reader-name{display:none}
 html[data-samx-app=notes] .reader-top .toolbar{justify-content:flex-start!important}}
 @media print{html[data-samx-app=notes] .reader-top{display:none!important}}
+
+html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit).sx-preview-hidden{display:none!important}
+html[data-samx-app=notes] .reader-top .toolbar .tabs button{padding:8px 12px!important}
+html[data-samx-app=notes] .reading-layout .chapter{max-width:none!important}
+@media(max-width:900px){html[data-samx-app=notes] .reader-top .toolbar .tabs button{padding:7px 8px!important}}
