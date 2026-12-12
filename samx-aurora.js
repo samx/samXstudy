@@ -38,7 +38,7 @@ window.samxAurora={
 };
 function sync(){
  if(!onHome()){visibility(false);return}
- if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=9',location.href).href;document.body.append(frame);}
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=10',location.href).href;document.body.append(frame);}
  if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora fallback:',e);visibility(false);}}
 }
 const previous=render;render=function(){previous();sync();};

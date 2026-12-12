@@ -171,8 +171,8 @@ html[data-samx-layout="mobile"] body.r-home #app,html[data-samx-layout="mobile"]
 <link rel="stylesheet" href="samx-winter.css">
 <link rel="stylesheet" href="samx-ecosystem.css">
 <link rel="stylesheet" href="samx-planner.css"><link rel="stylesheet" href="samx-aurora-tools.css?v=3"><link rel="stylesheet" href="samx-master.css?v=6">
-<link rel="stylesheet" href="samx-focus-studio.css?v=4"></head>
-<body><header id="sx-five-top" class="sx-five-top"><a class="sx-five-brand" href="/#home"><img src="/samx-round-icon.svg" alt="">SamXstudy</a><nav aria-label="Main navigation"><a href="/#home" data-sx-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/notes/#notes" data-sx-nav="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h5q4 0 4 3v14q0-3-4-3H3zM21 4h-5q-4 0-4 3v14q0-3 4-3h5z"/></svg>Notes</a><a href="https://samx-papers.vercel.app/pyqs/#papers" data-sx-nav="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l5 5v13H5zM15 3v6h5M8 13h9M8 17h7"/></svg>Papers</a><a href="/#planner" data-sx-nav="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18M7 15h2M12 15h2M17 15h1"/></svg>Planner</a><a href="/#timer" data-sx-nav="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 1"/></svg>Focus</a></nav><a class="sx-five-clock" href="/#timer" aria-label="Open focus timer"><span aria-hidden="true">◷</span> <span data-sx-clock>25:00</span></a></header>
+<link rel="stylesheet" href="samx-focus-studio.css?v=5"></head>
+<body><header id="sx-five-top" class="sx-five-top"><a class="sx-five-brand" href="/#home"><img src="/samx-round-icon.svg" alt="">SamXstudy</a><nav aria-label="Main navigation"><a href="/#home" data-sx-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/notes/#notes" data-sx-nav="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h5q4 0 4 3v14q0-3-4-3H3zM21 4h-5q-4 0-4 3v14q0-3 4-3h5z"/></svg>Notes</a><a href="https://samx-papers.vercel.app/pyqs/#papers" data-sx-nav="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l5 5v13H5zM15 3v6h5M8 13h9M8 17h7"/></svg>Papers</a><a href="/#planner" data-sx-nav="planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18M7 15h2M12 15h2M17 15h1"/></svg>Planner</a><a href="/#timer" data-sx-nav="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 1"/></svg>Focus</a><button type="button" class="sx-full-nav" data-sx-full-toggle aria-label="Fullscreen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Fullscreen</span></button></nav><a class="sx-five-clock" href="/#timer" aria-label="Open focus timer"><span aria-hidden="true">◷</span> <span data-sx-clock>25:00</span></a></header>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
@@ -490,7 +490,7 @@ const SCREENS = {
       <div class="row">${[["focus","Focus"],["short","Short break"],["long","Long break"]].map(([k,l])=>`<button class="btn small" data-act="mode" data-v="${k}" aria-pressed="${T.mode===k}">${l}</button>`).join("")}</div>
       ${face}
       ${open.length?`<label style="width:100%;text-align:left">${L("Studying which task?","Kaunsa task padh rahe ho?")}<select id="timer-task"><option value="">${L("No task","Koi task nahi")}</option>${open.map(x=>`<option value="${x.id}" ${T.task===x.id?"selected":""}>${esc(x.title)} (${x.pomoDone||0}/${x.pomo})</option>`).join("")}</select></label>`:""}
-      <div class="row"><button class="btn main" data-act="startPause">${T.end?"Pause":"Start"}</button><button class="btn" data-act="resetTimer">Reset</button><button class="btn" data-act="skip">Skip</button><button class="btn" data-act="full">Full screen</button></div>
+      <div class="row"><button class="btn main" data-act="startPause">${T.end?"Pause":"Start"}</button><button class="btn" data-act="resetTimer">Reset</button><button class="btn" data-act="skip">Skip</button></div>
       <p class="muted">${L("Today","Aaj")}: ${st.sessions} ${L(st.sessions===1?"session":"sessions","session")} · ${st.minutes} ${L("focus minutes","minute focus")}</p></section>
     <section class="card"><h2>Timer time (minutes)</h2><div class="two">${field("focus","Focus")}${field("short","Short break")}${field("long","Long break")}${field("rounds",L("Focus rounds before long break","Long break kitne focus ke baad"))}</div></section>`;
   },
@@ -584,16 +584,7 @@ function tick(){
   document.title = T.end ? fmt(remaining())+" · SamX Study" : "SamX Study";
 }
 setInterval(tick, 500);
-function setFull(on){
-  full = on;
-  try{
-    const r = on ? (!document.fullscreenElement && (window.samxFullscreen ? window.samxFullscreen.enter() : document.documentElement.requestFullscreen?.())) : document.fullscreenElement && document.exitFullscreen();
-    r?.catch?.(()=>{});
-  }catch(e){}
-  render();
-}
-document.addEventListener("fullscreenchange", ()=>{ if(!document.fullscreenElement && full){ full=false; render(); } });
-document.addEventListener("keydown", e=>{ if(full && ["Escape","Enter"," "].includes(e.key)){ e.preventDefault(); setFull(false); } });
+function setFull(on){full=false;window.samxFullscreen?.toggle();}
 
 /* ---------- Clicks and forms ---------- */
 const ACTIONS = {
@@ -612,7 +603,7 @@ const ACTIONS = {
       T.end=Date.now()+remaining()*1000; T.left=null; } },
   resetTimer:()=>setMode(S.timer.mode),
   skip:()=>nextMode(false),
-  full:()=>{ if(!full && !S.timer.end) ACTIONS.startPause(); setFull(!full); },
+  full:()=>window.samxFullscreen?.toggle(),
   toggleTheme:()=>{ S.prefs.theme = document.documentElement.getAttribute("data-mode")==="dark" ? "light" : "dark"; applyLook(); },
   pref:el=>{ S.prefs[el.dataset.k]=el.dataset.v; applyLook(); },
   askReset:()=>{ askReset=true; },
@@ -1617,10 +1608,10 @@ window.samxTypeset();
 <script src="samx-xmas.js?v=6"></script>
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
-<script src="samx-master.js?v=4"></script>
-<script src="samx-aurora-tools.js?v=9"></script>
+<script src="samx-master.js?v=5"></script>
+<script src="samx-aurora-tools.js?v=10"></script>
 <script src="samx-page-limits.js"></script>
-<script src="samx-aurora.js?v=9"></script>
+<script src="samx-aurora.js?v=10"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=1"></script>
-<script src="/samx-fullscreen.js?v=2"></script></body>
+<script src="/samx-fullscreen.js?v=3"></script></body>
 </html>

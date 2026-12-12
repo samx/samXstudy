@@ -91,7 +91,7 @@ function timer(){
  const T=S.timer,label=T.mode==='focus'?'Focus':T.mode==='short'?'Short Break':'Long Break';
  if(full)return '<section class="sx-zen timer full" aria-label="Fullscreen focus timer. Double tap or press Escape to return.">'+scene()+'<div id="clock" class="sx-zen-number">'+fmt(remaining())+'</div></section>';
  const ring='<div class="au-ring"><div class="au-ring-inner"><span class="sx-mode">❄</span><div id="clock" class="clock">'+fmt(remaining())+'</div><span class="sx-mode">'+label+'</span></div></div>';
- const controls='<div class="sx-focus-controls">'+button('resetTimer','↺ Reset','','aria-label="Reset timer"')+button('startPause',T.end?'Ⅱ':'▶','main','aria-label="'+(T.end?'Pause':T.left!==null&&T.left!==undefined?'Resume':'Start')+' timer"')+button('skip','» Skip','','aria-label="Skip session"')+button('full','⛶ Zen Mode','','title="Fullscreen; Escape or double tap to return"')+'</div>';
+ const controls='<div class="sx-focus-controls">'+button('resetTimer','↺ Reset','','aria-label="Reset timer"')+button('startPause',T.end?'Ⅱ':'▶','main','aria-label="'+(T.end?'Pause':T.left!==null&&T.left!==undefined?'Resume':'Start')+' timer"')+button('skip','» Skip','','aria-label="Skip session"')+'</div>';
  const tileRow='<div class="sx-focus-tiles">'+tile('mode','◷','Focus',S.prefs.focus+' min','data-v="focus" aria-pressed="'+(T.mode==='focus')+'"','#c1a6ff')+tile('mode','☕','Short Break',S.prefs.short+' min','data-v="short" aria-pressed="'+(T.mode==='short')+'"','#9be3d9')+tile('mode','❄','Long Break',S.prefs.long+' min','data-v="long" aria-pressed="'+(T.mode==='long')+'"','#a4caff')+tile('sxCustom','☷','Custom','Set time','aria-expanded="'+customOpen+'"','#ffca93')+tile('sxWallToggle','▧','Wallpaper','Choose','aria-expanded="'+wallOpen+'"','#f1b3e5')+'</div>';
  const walls=wallOpen?'<section class="sx-focus-options"><h2>Choose Focus Wallpaper</h2><div class="sx-wall-grid">'+wallChoices.map(x=>'<button type="button" data-act="sxWall" data-v="'+x[0]+'" aria-pressed="'+(wall===x[0])+'">'+scene(x[0])+'<span>'+x[1]+'</span></button>').join('')+'</div></section>':'';
  const settings=customOpen?'<section class="sx-focus-options wp-settings"><h2>Custom timer</h2><div class="two">'+[['focus','Focus'],['short','Short break'],['long','Long break'],['rounds','Rounds']].map(x=>'<label>'+x[1]+'<input type="number" min="1" max="'+(x[0]==='rounds'?10:180)+'" data-pref="'+x[0]+'" value="'+E(S.prefs[x[0]])+'" inputmode="numeric"></label>').join('')+'</div></section>':'';
@@ -100,11 +100,11 @@ function timer(){
  const content='<div class="sx-focus-studio"><section class="sx-focus-stage">'+scene()+'<div class="sx-focus-main"><span class="sx-focus-kicker">❄ Focus Timer 2.0</span><h2 class="sx-focus-heading">Deep Focus Studio</h2><p class="sx-focus-sub">Study · Focus · Create · Grow</p>'+ring+controls+'</div><div class="sx-focus-sound">'+soundUI()+'</div></section>'+tileRow+walls+settings+task+'</div>';
  return frame('timer','Focus Timer','Study at your own pace',content);
 }
-document.addEventListener('samx-exit-immersive',()=>{if(full)setFull(false)});
+
 ACTIONS.auCustom=()=>{requestAnimationFrame(()=>{const d=document.querySelector('.wp-settings');if(d){d.open=true;d.scrollIntoView({block:'nearest',behavior:'auto'});d.querySelector('input')?.focus({preventScroll:true})}})};
 SCREENS.planner=()=>{try{return planner()}catch(e){console.error('Aurora planner fallback',e);return planner0()}};SCREENS.timer=()=>{try{return timer()}catch(e){console.error('Aurora focus fallback',e);return timer0()}};
 // Full screen is a view option, not a command to start the session.
-ACTIONS.full=()=>setFull(!full);
+ACTIONS.full=()=>window.samxFullscreen?.toggle();
 let lastRoute='';
 const expanded=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.au-editor,.au-alltasks,.au-reminders'))return;const k=['au-editor','au-alltasks','au-reminders'].find(x=>d.classList.contains(x));if(d.open)expanded.add(k);else expanded.delete(k)},true);

@@ -182,3 +182,8 @@ html[data-samx-app=notes] .reader-top .toolbar{align-items:center;justify-conten
 html[data-samx-app=notes] .reader-top .toolbar .btn{white-space:normal!important;min-height:42px}
 html[data-samx-app=notes][data-sx-reader-full] .reading .intro .sx-reader-intro-actions{display:none!important}
 @media(max-width:500px){html[data-samx-app=notes] .reading .intro .sx-reader-intro-actions{width:100%;max-width:none;gap:7px}html[data-samx-app=notes] .reading .intro .sx-reader-intro-actions .btn{font-size:12px!important;padding:8px!important}}
+
+/* Only the shared header button controls whole-site fullscreen. */
+.sx-five-top nav{gap:clamp(5px,1vw,16px)!important}.sx-five-top nav [data-sx-full-toggle]{color:#fff;min-width:0}.sx-five-top nav [data-sx-full-toggle][aria-pressed=true]{color:#371292!important}
+@media(min-width:901px){html[data-samx-app=notes] .top-inner>[data-sx-full-toggle]{display:none!important}}
+@media(max-width:900px){.ax-mobile-nav a,.ax-mobile-nav [data-sx-full-toggle]{flex:1;min-width:0;padding:5px 2px!important;font-size:9px!important}.ax-mobile-nav [data-sx-full-toggle]{display:grid!important;justify-items:center;gap:3px}.top-inner>[data-sx-full-toggle]{background:#eee5ff!important;color:#31215f!important;padding:6px 8px;font-size:11px}.top-inner>[data-sx-full-toggle] svg{width:18px;height:18px}}
