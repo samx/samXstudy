@@ -17,10 +17,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Download public-domain source pack and prepare curated playlists
         shell: bash
         run: |
           set -euo pipefail
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg || true
+          fi
           curl --fail --location --retry 3 https://raw.githubusercontent.com/btahir/open-lofi/main/catalog.json -o /tmp/samx-catalog.json
           curl --fail --location --retry 3 https://github.com/btahir/open-lofi/releases/download/v1.0.0/openlofi.zip -o /tmp/samx-source.zip
           python3 - <<'PY'
@@ -52,11 +56,16 @@ jobs:
                       with archive.open(entries[pathlib.Path(t['filename']).name.casefold()]) as src, original.open('wb') as out:
                           shutil.copyfileobj(src, out)
                       output = folder / f'track-{n:02d}.mp3'
+                      if shutil.which('ffmpeg'):
                       subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(original),'-map','0:a:0','-c:a','libmp3lame','-b:a','80k',str(output)],check=True)
+                  else:
+                      shutil.copyfile(original, output)
+                  if output.stat().st_size < 1024:
+                      raise ValueError(f'Invalid output {output}')
                       tracks.append({'title':t['title'],'src':f'{key}/{output.name}'})
                   playlists.append({'id':key,'name':name,'tracks':tracks})
           (dest/'playlists.json').write_text(json.dumps({'source':'https://github.com/btahir/open-lofi','license':'CC0-1.0','playback':{'shuffleWithoutReplacement':True,'crossfadeSeconds':6},'playlists':playlists},indent=2),encoding='utf-8')
-          (dest/'LICENSE-SOURCE.txt').write_text('Open Lo-Fi by btahir; creator-declared CC0-1.0. Pre-produced with Suno v5. Source: https://github.com/btahir/open-lofi . SamX re-encoded the full-length tracks for smaller file sizes. Tracks not individually auditioned.',encoding='utf-8')
+          (dest/'LICENSE-SOURCE.txt').write_text('Open Lo-Fi by btahir; creator-declared CC0-1.0. Pre-produced with Suno v5. Source: https://github.com/btahir/open-lofi . Full-length tracks; re-encoded when FFmpeg is available. Tracks not individually auditioned.',encoding='utf-8')
           PY
       - name: Publish prepared tracks
         shell: bash
