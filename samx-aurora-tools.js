@@ -4,12 +4,7 @@
 'use strict';
 const planner0=SCREENS.planner,timer0=SCREENS.timer,root=document.documentElement;
 const E=esc,el=()=>document.createElement('template');
-const navItems=[['⌂','Home','#home'],['▤','PYQs App','https://samx-papers.vercel.app/pyqs/#home'],['▷','Study','#home'],['▧','Papers','https://samx-papers.vercel.app/pyqs/#papers'],['▥','Notes','/notes/#notes'],['▱','Syllabus','#syllabus'],['▦','Planner','#planner'],['◷','Focus Timer','#timer'],['◉','SamX Channel','https://whatsapp.com/channel/0029VbA9omnIyPtKEhsYr62m'],['☆','Saved','/notes/#saved'],['⚙','Settings','#prefs']];
-const navLink=(item,page)=>'<a href="'+item[2]+'" '+(item[2]==='#'+page?'aria-current="page"':'')+'><span aria-hidden="true">'+item[0]+'</span>'+item[1]+'</a>';
-function frame(page,title,subtitle,body){
- const items=navItems.slice(0,9).map(x=>navLink(x,page)).join('');
- return '<div class="au-shell"><aside class="au-rail" aria-label="Study navigation"><strong>❄ Sam<span>X</span> Study</strong><small>Study · Prepare · Excel</small><nav>'+items+'<hr>'+navItems.slice(9).map(x=>navLink(x,page)).join('')+'</nav></aside><div class="au-main"><header class="au-top"><a class="au-brand-mobile" href="#home">❄ SamX Study</a><nav>'+[navItems[0],navItems[1],navItems[4],navItems[6],navItems[7]].map(x=>navLink(x,page)).join('')+'</nav><a class="au-top-avatar" aria-label="Profile" href="#setup"></a></header><header class="au-hero"><div class="au-avatar" aria-hidden="true"></div><div><h1>'+title+' ✧</h1><p>'+subtitle+'</p><span class="au-pill">❄ Winter · Study Season</span></div><a class="au-pill au-hero-action" href="'+(page==='timer'?'#planner':'#timer')+'">'+(page==='timer'?'← Planner':'◷ Focus Timer →')+'</a></header>'+body+(page==='planner'?'<div class="au-footer" role="img" aria-label="A little creation by SamX"></div>':'')+'</div></div>';
-}
+function frame(page,title,subtitle,body){return window.SamXMaster.frame(page,title+' ✧',subtitle,body,{tools:true,footer:page==='planner'})}
 let selected=today(),month=new Date(selected+'T00:00:00'),view='month';
 month.setDate(1);
 function shiftMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1)}
@@ -24,14 +19,14 @@ function dateButton(d,allDates){
 function calendar(allDates){
  const first=new Date(month),start=new Date(first);start.setDate(1-first.getDay());
  let ds=Array.from({length:42},(_,i)=>{let d=new Date(start);d.setDate(start.getDate()+i);return d});
- if(view==='week'){let d=new Date(selected+'T00:00:00');d.setDate(d.getDate()-d.getDay());ds=Array.from({length:7},(_,i)=>{let x=new Date(d);x.setDate(d.getDate()+i);return x});}
+ if(view==='day'){ds=[new Date(selected+'T00:00:00')];}else if(view==='week'){let d=new Date(selected+'T00:00:00');d.setDate(d.getDate()-d.getDay());ds=Array.from({length:7},(_,i)=>{let x=new Date(d);x.setDate(d.getDate()+i);return x});}
  const title=month.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
- return '<section class="au-card au-calendar"><div class="au-cardhead"><h2>▦ '+E(view==='week'?'Week of '+nice(iso(ds[0])):title)+'</h2><div class="au-controls"><button type="button" data-act="auMove" data-v="-1" aria-label="Previous '+view+'">‹</button><button type="button" data-act="auToday">Today</button><button type="button" data-act="auMove" data-v="1" aria-label="Next '+view+'">›</button></div></div><div class="au-segments"><button type="button" data-act="auView" data-v="week" aria-pressed="'+(view==='week')+'">Week</button><button type="button" data-act="auView" data-v="month" aria-pressed="'+(view==='month')+'">Month</button></div><div class="au-cal-grid">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span class="au-weekday">'+d+'</span>').join('')+ds.map(d=>dateButton(d,allDates)).join('')+'</div><div class="au-legend"><span><i class="taskdot"></i> Tasks</span><span><i class="examdot"></i> Exams</span></div></section>';
+ return '<section class="au-card au-calendar"><div class="au-cardhead"><h2>▦ '+E(view==='day'?nice(selected):view==='week'?'Week of '+nice(iso(ds[0])):title)+'</h2><div class="au-controls"><button type="button" data-act="auMove" data-v="-1" aria-label="Previous '+view+'">‹</button><button type="button" data-act="auToday">Today</button><button type="button" data-act="auMove" data-v="1" aria-label="Next '+view+'">›</button></div></div><div class="au-segments"><button type="button" data-act="auView" data-v="day" aria-pressed="'+(view==='day')+'">Day</button><button type="button" data-act="auView" data-v="week" aria-pressed="'+(view==='week')+'">Week</button><button type="button" data-act="auView" data-v="month" aria-pressed="'+(view==='month')+'">Month</button></div><div class="au-cal-grid '+(view==='day'?'au-single-day':'')+'">'+(view==='day'?[]:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']).map(d=>'<span class="au-weekday">'+d+'</span>').join('')+ds.map(d=>dateButton(d,allDates)).join('')+'</div><div class="au-legend"><span><i class="taskdot"></i> Tasks</span><span><i class="examdot"></i> Exams</span></div></section>';
 }
 ACTIONS.auDay=b=>{selected=b.dataset.v;month=new Date(selected+'T00:00:00');month.setDate(1)};
 ACTIONS.auToday=()=>{selected=today();month=new Date(selected+'T00:00:00');month.setDate(1)};
-ACTIONS.auView=b=>{view=b.dataset.v==='week'?'week':'month'};
-ACTIONS.auMove=b=>{const n=Number(b.dataset.v);if(view==='week'){const d=new Date(selected+'T00:00:00');d.setDate(d.getDate()+7*n);selected=iso(d);month=new Date(d.getFullYear(),d.getMonth(),1)}else shiftMonth(n)};
+ACTIONS.auView=b=>{view=['day','week','month'].includes(b.dataset.v)?b.dataset.v:'month'};
+ACTIONS.auMove=b=>{const n=Number(b.dataset.v);if(view==='week'||view==='day'){const d=new Date(selected+'T00:00:00');d.setDate(d.getDate()+(view==='day'?1:7)*n);selected=iso(d);month=new Date(d.getFullYear(),d.getMonth(),1)}else shiftMonth(n)};
 ACTIONS.auAdd=()=>{editId=null;requestAnimationFrame(()=>{const f=document.querySelector('.au-editor');if(f)f.open=true;const input=document.getElementById('t-title');input?.scrollIntoView({block:'center',behavior:'auto'});input?.focus({preventScroll:true})})};
 function examRows(xs){return xs.map((x,i)=>'<div class="au-exam"><span class="au-examicon tint-'+i%4+'">▤</span><div><b>'+E(x.name)+'</b><small>'+E(nice(x.date))+'</small></div><span class="au-pill tint-'+i%4+'">'+(daysTo(x.date)===0?'Today':daysTo(x.date)+'d left')+'</span></div>').join('')}
 function planner(){
