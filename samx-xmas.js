@@ -3,12 +3,12 @@
 'use strict';
 const root=document.documentElement, $=s=>document.querySelector(s);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const COMMUNITY='https://chat.whatsapp.com/HIvlEhAZtGO6A4ArlHyUxH';
+const COMMUNITY='https://whatsapp.com/channel/0029VbA9omnIyPtKEhsYr62m';
 
 /* ---------- home: sab tiles ek size, alag halke rang ---------- */
 const TILES=[['📚','Notes','Subjects & PDFs','#notes','--t1'],['📖','Syllabus','Tick every topic','#syllabus','--t2'],['❓','PYQ Library','Papers by subject','#pyq','--t3'],['🗂️','PYQ Studio','Build & practise','#pyq-studio','--t4'],
- ['🗓️','Planner','Tasks & exams','#planner','--t5'],['⏱️','Focus Timer','Pomodoro + music','#timer','--t6'],['📝','Datesheet','Your exam dates','#datesheet','--t7'],['💬','SamX Community','WhatsApp group',COMMUNITY,'--t8']];
-const tile=([i,t,s,h,c])=>`<a class="xm-tile" style="--tc:var(${c})" href="${h}" ${h.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}><span class="ic" aria-hidden="true">${i}</span><span><b>${t}</b><small>${s}</small></span><span class="go" aria-hidden="true">→</span></a>`;
+ ['🗓️','Planner','Tasks & exams','#planner','--t5'],['⏱️','Focus Timer','Pomodoro + music','#timer','--t6'],['📝','Datesheet','Your exam dates','#datesheet','--t7'],['💬','SamX Channel','WhatsApp channel',COMMUNITY,'--t8']];
+const tile=([i,t,s,h,c])=>`<a class="xm-tile" style="--tc:var(${c})" href="${h}" ${h===COMMUNITY?'target="_blank" rel="noopener noreferrer"':''}><span class="ic" aria-hidden="true">${i}</span><span><b>${t}</b><small>${s}</small></span><span class="go" aria-hidden="true">→</span></a>`;
 function festive(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),d=n.getDate();
  const xm=new Date(y,11,25),days=Math.ceil((xm-new Date(y,m,d))/864e5);
  if(m===11&&d<=26) return [d>=20?'Merry Christmas':'Christmas season','🎄 '+(days>0?days+' days to Christmas':days===0?'It’s Christmas today!':'Hope you had a lovely Christmas')];
