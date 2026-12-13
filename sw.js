@@ -1,5 +1,96 @@
-const CACHE = "samx-winter-focus-room-v34";
-const FILES = ["samx-focus-native.css","samx-syllabus-interactive.js","samx-workspace.js","samx-fullscreen.js","focus-girl-art.webp","focus-boy-art.webp","focus-winter-art.webp","samx-focus-studio.css","samx-five-nav.js","focus-girl.svg","focus-boy.svg","focus-cabin.svg","samx-master.js","samx-master.css","samx-aurora-tools.js","samx-aurora-tools.css","samx-aurora.js","samx-aurora.html","samx-page-limits.js","samx-planner.css","samx-planner.js","samx-planner-winter.svg","samx-creator-footer.webp","samx-winter.css","samx-winter.js","samx-snowcap.svg","samx-winter-landscape.svg","./","index.html","manifest.json","samx-round-icon.svg","icon-192.png","icon-512.png","library.json","samx-v2.css","samx-v2.js","samx-xmas.css","samx-xmas.js","samx-ecosystem.css","samx-ecosystem.js","samx-bed.svg","samx-penguin.svg","samx-settings.json"];
-self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting();});
-self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("samx-")&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
-self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin||new URL(e.request.url).pathname.startsWith("/focus-music/")||e.request.headers.has("range"))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok){try{await c.put(e.request,r.clone())}catch(_){}}return r;}catch(_){return await c.match(e.request,{ignoreSearch:true})||new Response("Offline resource unavailable",{status:503});}})());});
+/* SamX Study: network-first app shell; exact-URL offline fallback. */
+const CACHE = "samx-release-2026-12-13-01";
+const FILES = [
+  "samx-focus-native.css",
+  "samx-syllabus-interactive.js",
+  "samx-workspace.js",
+  "samx-fullscreen.js",
+  "focus-girl-art.webp",
+  "focus-boy-art.webp",
+  "focus-winter-art.webp",
+  "samx-focus-studio.css",
+  "samx-five-nav.js",
+  "focus-girl.svg",
+  "focus-boy.svg",
+  "focus-cabin.svg",
+  "samx-master.js",
+  "samx-master.css",
+  "samx-aurora-tools.js",
+  "samx-aurora-tools.css",
+  "samx-aurora.js",
+  "samx-aurora.html",
+  "samx-page-limits.js",
+  "samx-planner.css",
+  "samx-planner.js",
+  "samx-planner-winter.svg",
+  "samx-creator-footer.webp",
+  "samx-winter.css",
+  "samx-winter.js",
+  "samx-snowcap.svg",
+  "samx-winter-landscape.svg",
+  "./",
+  "index.html",
+  "manifest.json",
+  "samx-round-icon.svg",
+  "icon-192.png",
+  "icon-512.png",
+  "library.json",
+  "samx-v2.css",
+  "samx-v2.js",
+  "samx-xmas.css",
+  "samx-xmas.js",
+  "samx-ecosystem.css",
+  "samx-ecosystem.js",
+  "samx-bed.svg",
+  "samx-penguin.svg",
+  "samx-settings.json",
+  "icon-180.png",
+  "samx-aurora-tools.css?v=3",
+  "samx-master.css?v=6",
+  "samx-focus-studio.css?v=10",
+  "samx-focus-native.css?v=3",
+  "samx-xmas.js?v=6",
+  "samx-winter.js?v=6",
+  "samx-master.js?v=7",
+  "samx-aurora-tools.js?v=17",
+  "samx-aurora.js?v=13",
+  "samx-five-nav.js?v=1",
+  "samx-fullscreen.js?v=6",
+  "samx-workspace.js?v=2",
+  "samx-syllabus-interactive.js?v=1",
+  "samx-aurora.html?v=13"
+];
+self.addEventListener("install", event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map(path => new Request(new URL(path, self.registration.scope), {cache:"reload"})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith("samx-") && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== location.origin ||
+      url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
+  const fresh = request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      const response = await fetch(request, fresh ? {cache:"no-store"} : {});
+      if (response.ok && response.type !== "opaque") {
+        try { await cache.put(request, response.clone()); } catch (_) {}
+      }
+      return response;
+    } catch (_) {
+      return await cache.match(request) || new Response("Offline resource unavailable", {status:503});
+    }
+  })());
+});

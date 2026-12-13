@@ -1,48 +1,74 @@
 # SamX Study
 
-MDU students ke liye study planner. Koi build step nahi: files seedhe GitHub Pages ya Netlify par chalti hain.
+**A student-first study workspace for MDU learners.** A winter-themed, responsive web app and installable PWA that brings planning, revision, notes, past papers and focus sessions together.
 
-## Files ka naksha (kya kahan hai)
+[Open SamX Study](https://samxstudy.vercel.app) · [SamX Notes](https://samxstudy.vercel.app/notes/) · [SamX Papers](https://samx-papers.vercel.app/pyqs/) · [Report an issue](https://github.com/samx/samXstudy/issues)
 
-| File | Kaam |
-|---|---|
-| `index.html` | Sirf dhaancha. Isme kuch badalna nahi padta |
-| `css/app.css` | Poora design. Desktop pehle, phir chhoti screen ke liye `@media (max-width:899px)` |
-| `js/config.js` | Main settings: footer text ("Made by SamX"), Firebase config (login) |
-| `js/data/syllabus.js` | **Syllabus**: subjects aur kis branch/semester me kaun se subject |
-| `js/data/pyq-list.js` | **PYQ Drive papers** ki list |
-| `js/app.js` | App ka poora code (screens, planner, timer, PYQ library, syllabus edit) |
-| `js/sync.js` | Optional Google login + cloud sync |
-| `library.json` | Owner ke PYQs/syllabus share karne ki file (Manage screen se banti hai) |
-| `sw.js`, `manifest.json`, `icons/` | App install (PWA) aur offline. `sw.js` me `CACHE` ka number badhao jab bhi files badlo |
-| `tools/check.js` | Galti dhundhne wala checker |
+## What is included
 
-## Roz ke kaam
+| Module | Features |
+| --- | --- |
+| Home | Aurora Winter dashboard, tasks, progress, streaks and upcoming exams |
+| Profile & settings | Course/branch/semester, language, appearance, responsive layout and backups |
+| Syllabus | Subject/unit/topic checklists, progress and personal syllabus edits |
+| Notes | Integrated reader at `/notes/`, search, English/Hinglish, summaries, diagrams and study progress |
+| Papers | Companion SamX Papers library, subject-wise PYQs, external library sync and reader workspace |
+| Planner | Tasks, deadlines, exam dates and Pomodoro session planning |
+| Focus Timer | Focus/break sessions, winter artwork, music, fullscreen and responsive cards |
+| Workspace | Persistent navigation between Study, Notes and Papers; fullscreen coordination |
+| PWA | Installable app shell, offline fallback and network-first updates |
 
-**Naya PYQ add karna:** app kholo > PYQs > Drive tab > "Add Drive paper (owner tool)". Link, branch, semester, subject bharo, "Add line", phir "Copy all". GitHub me `js/data/pyq-list.js` kholo, lines `[ ]` ke andar paste karo, commit karo. User ko sirf apni branch aur semester ke papers dikhte hain. Branch "All branches" chuno to sabko dikhega.
+This is an independent student project, not an official university service. Academic material and dates should be cross-checked against MDU notices. No server or paid API is required for the core app. Optional Firebase sync is disabled unless explicitly configured.
 
-**Syllabus badalna:** `js/data/syllabus.js`. Subject = `["Naam", U("Unit 1|Unit 2|...")]`. Branch ka semester `branches` me jodo. User app me Syllabus > Edit syllabus se apne topics bhi badal sakta hai (wo sirf uske phone/browser me rehta hai).
+## Architecture
 
-**Naya course jodna:** `js/app.js` me `courses: {` dhundho aur ek line jodo, phir syllabus.js me uska mapping.
+The current production entry point is `index.html`: it contains the base application, core state and routes. Additional scripts and styles layer the current interface on top. No bundler or framework migration is required to deploy.
 
-**Error dhundhna:** `node tools/check.js`. Browser me F12 > Console me bhi laal error dikhta hai, usme file ka naam aur line number hota hai.
+| Path | Responsibility |
+| --- | --- |
+| `index.html` | Entry point, inline application, profile, state and hash routes |
+| `samx-aurora.html`, `samx-aurora.js` | Winter home dashboard and state bridge |
+| `samx-master.js`, `samx-master.css` | Main shared enhancements and visual system |
+| `samx-aurora-tools.*`, `samx-focus-native.css`, `samx-focus-studio.css` | Current focus experience and shared tools |
+| `samx-planner.*`, `samx-syllabus-interactive.js` | Planner and syllabus enhancements |
+| `samx-workspace.js`, `samx-fullscreen.js`, `samx-five-nav.js` | Navigation, embedded workspaces, fullscreen |
+| `samx-winter.*`, `samx-xmas.*`, `samx-v2.*`, `samx-ecosystem.*` | Existing theme and compatibility layers |
+| `notes/` | Integrated notes reader, content and assets |
+| `smart-pyq/` | Existing standalone PYQ utility |
+| `focus-music/`, `focus-wallpapers/` | Focus assets; retain source attribution |
+| `manifest.json`, `sw.js`, `vercel.json` | PWA and deployment/cache configuration |
+| `app.js`, `app.css`, `config.js`, `syllabus.js`, `pyq-list.js`, `sync.js` | Earlier extracted counterparts; production logic is inline in index.html. Audit before editing or deleting. |
+| `check.js`, `.github/workflows/`, `docs/` | Validation, automation and maintenance documentation |
 
-**Naya tool/screen jodna:** `js/app.js` me `SCREENS` object me nayi screen, `ICONS` me menu entry. Chhota hissa alag chahiye to `js/tools/xyz.js` banao aur `index.html` me `<script src="js/tools/xyz.js"></script>` `app.js` se pehle jodo.
+## Local development
 
-## Optional login (Firebase)
-1. console.firebase.google.com par project banao. Authentication > Google ON. Firestore Database banao.
-2. Firestore Rules: `match /users/{uid} { allow read, write: if request.auth.uid == uid; }`
-3. Project settings > Web app ka config copy karke `js/config.js` me `firebase: { ... }` me paste karo.
-4. Authorized domains me apni GitHub Pages / Netlify site add karo.
-Login ke baad Settings me "Cloud me save" aur "Cloud se lao" aate hain. Login na karo to sab kuch pehle jaisa browser me hi rehta hai.
+Prerequisites: Git, Node.js 22+ and Python 3 (or any local static server).
 
-## Deploy
-GitHub repo > Settings > Pages > branch `main`, folder `/ (root)`. Ya poora folder Netlify par drop karo.
+```bash
+git clone https://github.com/samx/samXstudy.git
+cd samXstudy
+node check.js
+node notes/check-release.mjs
+python -m http.server 8000
+```
 
-## samX-Papers se PYQs (alag repo)
-Main app ke PYQ section me papers ab dono jagah se aate hain: is repo ka `library.json` aur `samx/samX-Papers` repo ka `library.json` (raw.githubusercontent.com se). Papers repo ki dates bhi Home ke "Upcoming exams" me aa jati hain (same subject ki purani built-in date replace ho jati hai).
-Naya paper: samX-Papers app ke Studio me banao > `library.json` download karo > samX-Papers repo me replace karke push karo. Main app apne aap utha leta hai (GitHub cache ke wajah se 5 minute lag sakte hain). URL badalna ho to `index.html` me `PAPERS_LIB_URL` dhundho.
+Open `http://localhost:8000/`. Use a local HTTP server rather than double-clicking HTML so service workers and relative paths work correctly. External papers, audio and fonts may need internet access.
 
-## Christmas theme (samx-xmas.css + samx-xmas.js)
-Sirf look aur chhote extras: home tiles, baraf (snow) aur snow caps, fonts (Fredoka, Nunito, Mountains of Christmas, JetBrains Mono), animations, "Made by SamX" logo, timer music (khud generate hota hai, koi copyright file nahi) aur dark mode me AMOLED timer. Theme hatana ho to `index.html` se in dono files ki line hata do. Animations "Settings > Animations off" se band hote hain.
-Naye PYQs: samX-Papers repo ka `library.json`. Is repo ka `library.json` abhi khaali hai.
+## Content maintenance
+
+- **Notes:** update the reviewed catalogue under `notes/`; keep the two JSON backups in sync with `notes/content.js`. Run the notes release checker.
+- **PYQs:** publish companion papers and dates in the [SamX Papers repository](https://github.com/samx/samX-Papers), whose `library.json` is read by the main app. Preserve subject/year/semester metadata and source rights.
+- **Syllabus:** production syllabus data and course mapping are in `index.html`. Verify against the current university syllabus before publishing.
+- **Focus music:** preserve the existing music preparation workflow and source/license file; audio is not precached by the main service worker.
+
+## Deployment and updates
+
+Production is hosted on Vercel. A push to the connected production branch should trigger a new deployment if Git integration is enabled. `vercel.json` requests revalidation for HTML, JS, CSS and JSON; `sw.js` fetches app code from the network first and uses exact cached URLs offline. A running study session is not forcibly reloaded. Reopen or refresh after a new deployment becomes ready.
+
+When changing the app shell, bump the cache identifier and update the precache list in `sw.js` together with the changed asset URLs. Do not clear localStorage to fix a cache problem.
+
+## Project maintenance
+
+See [maintenance guide](docs/MAINTENANCE.md), [architecture notes](HANDOFF.md), [changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md). Use small, focused commits and validate mobile and desktop before promoting changes.
+
+Built and maintained as the SamX student study ecosystem.
