@@ -1,0 +1,43 @@
+/* Native Focus: reuse existing SamX section palette and card geometry. */
+html[data-samx-app=study] body.r-timer:has(.nf-timer){padding-inline:0!important;min-width:0!important}
+html[data-samx-app=study] body.r-timer:has(.nf-timer)>#nav{display:none!important}
+html[data-samx-app=study] body.r-timer:has(.nf-timer) #app{align-items:start}
+html[data-samx-app=study] body.r-timer #app>.nf-hero{min-height:135px;flex-wrap:nowrap}
+.nf-mascot{width:clamp(60px,9vw,105px);height:auto;flex:none;object-fit:contain}
+.nf-cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%}
+.nf-cardhead h2,.nf-presets h2,.nf-settings h2,.nf-custom h2{margin:0!important}
+.nf-timer{align-items:center;grid-row:span 2;gap:15px!important}
+.nf-timer svg,.nf-tile svg{width:22px;height:22px;flex:none}
+.nf-modebar{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;background:#ffffff65;padding:4px;border-radius:14px;width:100%}
+.nf-modebar>.btn{flex:1;min-width:0;padding:7px 4px!important;font-size:12px;min-height:38px!important}
+.nf-ring{--nf-progress:360deg;aspect-ratio:1;width:min(100%,250px);border-radius:50%;background:conic-gradient(#7847d2 var(--nf-progress),#ffffff85 0);padding:9px;display:grid;place-items:center;box-shadow:0 3px 15px #5b35952c;margin:8px auto}
+.nf-ring-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;border-radius:50%;background:linear-gradient(145deg,#fff,#eee5ff);color:var(--sx-ink,#201849)}
+.nf-ring-inner>svg{color:#8252d0;width:25px;height:25px}
+.nf-ring-inner>span{font-size:14px;font-weight:800}.nf-ring-inner>small{font-size:12px;color:#514575}
+.nf-clock{font:900 clamp(46px,6vw,65px)/1.06 Nunito,system-ui,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#25184d}
+.nf-controls{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.nf-controls .btn,.nf-fullbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.nf-controls .nf-round,.nf-fullbtn{width:42px;height:42px;padding:0!important;flex:none}
+.nf-controls .nf-start{min-width:112px;min-height:46px!important}
+.nf-preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-samx-app=study] body.r-timer #app .nf-tile{display:flex;align-items:center;gap:7px;min-height:64px;min-width:0;text-align:left;padding:8px!important;background:linear-gradient(135deg,#fff9,var(--nf-tone))!important;color:var(--sx-ink)!important;border:1px solid white!important;box-shadow:0 2px 6px #33246c25!important}
+.nf-tone-0{--nf-tone:#b28eff}.nf-tone-1{--nf-tone:#92c5ff}.nf-tone-2{--nf-tone:#ffc46f}.nf-tone-3{--nf-tone:#8ce0d4}
+.nf-tile[aria-pressed=true]{outline:2px solid #6936c3;outline-offset:-3px}
+.nf-tile-icon{font-size:22px;flex:none}.nf-tile>span:last-child{display:grid;gap:3px;min-width:0}.nf-tile b{font-size:13px;line-height:1.2}.nf-tile small{font-size:11px;line-height:1.15}
+.nf-sounds .sf-sound-head{display:flex;flex-wrap:wrap;align-items:center;gap:7px}.nf-sounds .sf-sound-head>div{flex:1;min-width:100px}
+.nf-sounds h2,.nf-sounds p{margin:0!important}.nf-sounds .sf-sound-head button{border:1px solid #b8a0ed;background:#f6f0ff;color:#302054;border-radius:12px;min-height:36px;padding:6px 9px;font-weight:800}
+.nf-sounds .sf-playlists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nf-sounds .sf-playlist{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;border:1px solid #fff;background:linear-gradient(135deg,#fff9,var(--sf-tint,#d8c4ff));color:#271b4b;padding:7px 3px;min-height:56px;min-width:0;text-align:center}
+.nf-sounds .sf-playlist b{font-size:11px;overflow-wrap:anywhere}.nf-sounds .sf-playlist>span{font-size:20px}
+.nf-sounds .sf-playlist[aria-pressed=true]{outline:2px solid #6936c3;outline-offset:-3px}
+.nf-sounds .sf-music-meta{display:grid;gap:6px;font-size:12px}.nf-sounds .sf-music-meta label{min-width:0}.nf-sounds .sf-music-meta input[type=range]{width:100%;padding:0!important;accent-color:#7847d2}.nf-sounds input[type=file]{width:100%}
+.nf-stats.sf-stats{display:grid!important;grid-template-columns:1fr;gap:8px!important}
+.nf-stats>.sf-card{border:1px solid #fff9;background:#ffffff70;border-radius:13px;padding:10px;display:grid;gap:7px}
+.nf-stats h2{font-size:16px;margin:0!important}.nf-stats .sf-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center}.nf-stats .sf-metrics>div{display:grid;gap:3px}.nf-stats .sf-metrics small{font-size:11px}
+.nf-stats .sf-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.nf-stats .sf-line>b{font-size:12px}.nf-stats .sf-progress{height:8px;background:#fff;border-radius:99px;overflow:hidden;flex:1}.nf-stats .sf-progress i{display:block;height:100%;background:#8453d6;border-radius:99px}
+.nf-stats .sf-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.nf-stats .sf-week-track{height:34px;background:#fff9;border-radius:5px;display:flex;align-items:flex-end;overflow:hidden}.nf-stats .sf-week-track i{width:100%;background:#8d5bdb}.nf-stats .sf-week small{font-size:10px}
+.nf-check{display:flex;align-items:center;flex-direction:row!important;gap:8px}.nf-check input{width:auto!important}
+html[data-samx-app=study] body.r-timer #app>.nf-full{position:fixed!important;inset:0!important;z-index:2147483500!important;max-width:none!important;max-height:none!important;width:100%!important;height:100dvh!important;overflow:auto;justify-content:center;border-radius:0!important;padding:calc(15px + env(safe-area-inset-top)) 16px calc(15px + env(safe-area-inset-bottom))!important;gap:12px!important;background:linear-gradient(145deg,#e9ddff,#b7a2f2)!important}
+.nf-full .nf-cardhead,.nf-full .nf-modebar{max-width:500px}.nf-full .nf-ring{width:min(65vw,43vh,360px)}html:has(.nf-full) body{overflow:hidden!important}
+@media(max-width:760px){.nf-timer{grid-row:auto;gap:10px!important}.nf-ring{width:min(205px,70vw);padding:7px;margin:4px auto}.nf-clock{font-size:48px}.nf-preset-grid{gap:6px}.nf-tile{min-height:54px!important}.nf-tile-icon{font-size:19px}.nf-sounds .sf-playlist{min-height:50px}.nf-mascot{width:60px}html[data-samx-app=study] body.r-timer #app>.nf-hero{min-height:95px!important}.nf-full .nf-ring{width:min(70vw,42vh,290px)}}
+@media(max-height:490px) and (orientation:landscape){.nf-full .nf-ring{width:min(35vh,190px);margin:0}.nf-full .nf-clock{font-size:35px}.nf-full .nf-ring-inner{gap:2px}.nf-full .nf-ring-inner>svg{display:none}.nf-full .nf-ring-inner>span,.nf-full .nf-ring-inner>small{font-size:10px}.nf-full .nf-controls .nf-start{min-height:36px!important}}
