@@ -192,3 +192,95 @@ html[data-samx-app=notes][data-sx-reader-full] .reading .intro .sx-reader-intro-
 
 /* Main headers scroll with the page, including the Notes reader. */
 html[data-samx-app] .sx-five-top,html[data-samx-app=notes] .reader-top,html[data-samx-app=notes] .sx-reading-back{position:relative!important;top:auto!important;inset-block-start:auto!important}
+
+
+/* SamX compact winter layout — shared with Notes; focus room uses home palette. */
+html[data-samx-app=study] body.r-timer .sf-room {
+ --sf-card:#eee5ff;--sf-ink:#251b4e;--sf-muted:#514571;--sf-line:#e6d9ff;
+ background:radial-gradient(ellipse at 12% 0%,#bda9fa55,transparent 45%),linear-gradient(155deg,#242969,#4c4cb3 56%,#8e7bde)!important;
+ border:1px solid #cfc0ff!important;box-shadow:0 8px 24px #20194b55!important;
+}
+html[data-samx-app=study] body.r-timer .sf-intro {background:linear-gradient(145deg,#e8dfff,#b28eff)!important;border:1px solid #fff!important;box-shadow:0 4px 15px #25205244}
+html[data-samx-app=study] body.r-timer .sf-intro-copy h1 {font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;color:#26194d!important}
+html[data-samx-app=study] body.r-timer .sf-intro-copy p {color:#473663!important}
+html[data-samx-app=study] body.r-timer .sf-card {
+ background:linear-gradient(135deg,#faf5ff,#d5c3ff)!important;color:#251b4e!important;border:1.5px solid #fff!important;box-shadow:inset 0 0 13px #ffffff88,0 4px 13px #20215e4d!important;
+}
+html[data-samx-app=study] body.r-timer .sf-stats .sf-card:nth-child(2) {background:linear-gradient(135deg,#edfaff,#92c5ff)!important}
+html[data-samx-app=study] body.r-timer .sf-stats .sf-card:nth-child(3) {background:linear-gradient(135deg,#e9fff6,#8ce0d4)!important}
+html[data-samx-app=study] body.r-timer .sf-card :is(h2,p,small,summary,label) {color:#352757!important}
+html[data-samx-app=study] body.r-timer .sf-card input:not([type=range]):not([type=checkbox]),html[data-samx-app=study] body.r-timer .sf-card select {background:#fff!important;color:#302350!important;min-width:0;max-width:100%}
+html[data-samx-app=study] body.r-timer .sf-timer {color:white!important}
+html[data-samx-app=study] body.r-timer .sf-timer .sf-session-label {color:#f4eeff!important}
+html[data-samx-app=study] body.r-timer .sf-ring.au-ring {background:conic-gradient(#e5cdff var(--au-angle,360deg),#6863ae 0)!important;box-shadow:0 0 20px #ba9aff66!important}
+html[data-samx-app=study] body.r-timer .sf-ring-inner {background:radial-gradient(ellipse,#4b3e91,#201d53)!important;color:white!important}
+html[data-samx-app=study] body.r-timer .sf-ring-inner .sf-clock {color:white!important}
+html[data-samx-app=study] body.r-timer .sf-controls .btn.main {background:linear-gradient(135deg,#b78aff,#7842e1)!important}
+html[data-samx-app=study] body.r-timer :is(.sf-presets button,.sf-playlist) {background:linear-gradient(135deg,color-mix(in srgb,var(--sf-tint,#b28eff) 38%,white),var(--sf-tint,#b28eff))!important;border:1.5px solid #fff!important;box-shadow:inset 0 0 10px #ffffff88,0 3px 12px #20215e55!important}
+html[data-samx-app=study] body.r-timer .sf-tint-0 {--sf-tint:#b28eff}
+html[data-samx-app=study] body.r-timer .sf-tint-1 {--sf-tint:#8ce0d4}
+html[data-samx-app=study] body.r-timer .sf-tint-2 {--sf-tint:#ffc46f}
+html[data-samx-app=study] body.r-timer .sf-tint-3 {--sf-tint:#92c5ff}
+html[data-samx-app=study] body.r-timer .sf-tint-4 {--sf-tint:#ee9fe9}
+html[data-samx-app=study] body.r-timer .sf-tint-5 {--sf-tint:#cbb2ff}
+html[data-samx-app=study] body.r-timer :is(.sf-presets button,.sf-playlist)[aria-pressed=true] {outline:2px solid #5326b1!important;outline-offset:-3px;box-shadow:0 0 12px #f5dfff!important}
+html[data-samx-app=study] body.r-timer .sf-card .sf-playlist b {color:#2c1e50!important}
+html[data-mode=dark][data-samx-app=study] body.r-timer .sf-room {background:linear-gradient(150deg,#171944,#302966 65%,#4b3d8b)!important}
+html[data-samx-app=study] body.r-syllabus #app>.sx-syl-tools {
+ display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:12px 14px!important;min-width:0;
+ background:linear-gradient(135deg,#f5efff,#c9b6ff)!important;border:1px solid white!important;border-radius:18px!important;color:#281b50!important;box-shadow:0 4px 12px #251b5d44;
+}
+.sx-syl-tools .sx-syl-search {width:100%;min-width:0;min-height:42px;padding:8px 12px;font:700 14px Nunito,system-ui,sans-serif}
+.sx-syl-filters {display:flex;gap:4px;flex-wrap:wrap}
+.sx-syl-filters button {min-height:42px;padding:6px 11px!important;font-size:12px!important}
+.sx-syl-tools .sx-syl-count {grid-column:1/-1;margin:0!important;font:700 12px Nunito,system-ui,sans-serif;color:#4b3b76!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card>summary .sx-syl-name {flex:1;min-width:0;overflow-wrap:anywhere;display:grid;gap:6px}
+.sx-syl-meter {height:5px;border-radius:8px;overflow:hidden;background:#fff9;display:block;width:100%;max-width:180px}
+.sx-syl-meter i {display:block;height:100%;background:linear-gradient(90deg,#8b56e5,#5529b7);border-radius:8px}
+html[data-samx-app=study] body.r-syllabus #app>details.card[data-syl-complete=true]>summary .sx-syl-meter i {background:#18785d}
+html[data-samx-app=study] body.r-syllabus #app>details.card[hidden],html[data-samx-app=study] body.r-syllabus #app>details.card [hidden],html[data-samx-app=study] body.r-syllabus #app>.sx-syl-tools[hidden] {display:none!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card[open] {grid-column:1/-1}
+html[data-samx-app=study] body.r-syllabus #app>details.card .item label {min-height:36px;align-items:center}
+html[data-samx-app=study] body.r-syllabus #app>details.card .item:has(input:checked) {background:#effaf171;border-radius:9px}
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+ [data-sx-full-toggle],body.r-timer [data-act=sfZen],body.r-timer [data-act=full]{display:none!important}
+ html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus)>.wrap {padding-inline:10px!important}
+ html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus) #app {gap:9px!important}
+ html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus) #app :is(.sx-section-hero,.hero) {min-height:94px!important;padding:12px!important;border-radius:17px!important;gap:8px!important}
+ html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus) #app>.card {padding:11px!important;border-radius:16px!important;gap:8px!important}
+ html[data-samx-app=study] body.r-syllabus #app>details.card>summary {min-height:43px!important;font-size:15px!important}
+ html[data-samx-app=study] body.r-syllabus #app>details.card .item {padding-block:5px!important}
+ html[data-samx-app=study] body.r-syllabus #app>details.card h3.uh {margin:8px 0 3px!important;padding:7px!important}
+ html[data-samx-app=study] body.r-syllabus #app>.sx-syl-tools {grid-template-columns:minmax(0,1fr);padding:9px!important}
+ html[data-samx-app=study] body.r-syllabus #app>.sx-syl-tools .sx-syl-filters button {flex:1}
+ html[data-samx-app=study] body.r-timer .sf-room {padding:10px!important;gap:9px!important;border-radius:18px!important}
+ html[data-samx-app=study] body.r-timer .sf-card {padding:10px!important;border-radius:14px!important;gap:7px!important}
+ html[data-samx-app=study] body.r-timer .sf-presets {gap:7px!important}
+ html[data-samx-app=study] body.r-timer .sf-presets button {min-height:49px!important;padding:6px 7px!important;gap:6px!important;border-radius:12px!important}
+ html[data-samx-app=study] body.r-timer .sf-presets button>span,html[data-samx-app=study] body.r-timer .sf-playlist>span {font-size:19px!important}
+ html[data-samx-app=study] body.r-timer .sf-playlists {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+ html[data-samx-app=study] body.r-timer .sf-playlist {min-height:56px!important;padding:6px 4px!important;border-radius:12px!important;gap:3px!important}
+ html[data-samx-app=study] body.r-timer .sf-playlist b {font-size:11px!important;overflow-wrap:anywhere}
+ html[data-samx-app=study] body.r-timer .sf-music-meta {gap:6px!important}
+ html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit) {min-height:105px!important;padding:9px!important;gap:4px!important;border-radius:15px!important}
+ html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit) .subject-icon {width:30px!important;height:30px!important}
+ html[data-samx-app=notes][data-ax-catalogue=on] #app :is(.subject,.unit) :is(h2,h3,b) {font-size:clamp(13px,3.7vw,16px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+}
+@media(max-width:570px){
+ html[data-samx-app=study] body.r-timer .sf-intro {flex-direction:row!important;align-items:center!important;gap:3px!important}
+ html[data-samx-app=study] body.r-timer .sf-intro-copy {flex:1;min-width:0;text-align:left!important;padding:10px!important}
+ html[data-samx-app=study] body.r-timer .sf-intro-copy h1 {font-size:23px!important}
+ html[data-samx-app=study] body.r-timer .sf-art {flex:0 0 38%;height:82px!important;min-height:82px!important;border-radius:0 15px 15px 0!important}
+ html[data-samx-app=study] body.r-timer .sf-ring.au-ring {width:min(208px,76vw)!important}
+ html[data-samx-app=study] body.r-timer .sf-clock {font-size:48px!important}
+ html[data-samx-app=study] body.r-timer .sf-controls .btn.main {width:52px!important;height:52px!important;min-height:52px!important}
+ html[data-samx-app=study] body.r-timer .sf-stats {grid-template-columns:1fr 1fr!important;gap:7px!important}
+ html[data-samx-app=study] body.r-timer .sf-stats>.sf-card:first-child {grid-column:1/-1}
+ html[data-samx-app=study] body.r-timer .sf-stats .sf-line {flex-wrap:wrap;gap:3px!important}
+ html[data-samx-app=study] body.r-timer .sf-stats h2 {font-size:13px!important}
+ html[data-samx-app=study] body.r-timer .sf-week {gap:2px!important}
+ html[data-samx-app=study] body.r-timer .sf-week-track {height:32px!important}
+ html[data-samx-app=study] body.r-timer .sf-week small {font-size:8px!important}
+}
+@media(max-width:350px){html[data-samx-app=study] body.r-timer .sf-stats {grid-template-columns:1fr!important}}
+@media(prefers-reduced-motion:no-preference){.sx-syl-meter i{transition:width .2s ease}}

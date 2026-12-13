@@ -6,9 +6,9 @@ const hide=document.createElement('style');hide.textContent='html body [data-sx-
 const send=(action,extra={})=>parent.postMessage({samxWorkspace:1,action,...extra},host);
 function apply(){const key=on?reader:'';if(lastApplied===key){refresh();return}lastApplied=key;root.toggleAttribute('data-sx-reader-full',on&&reader==='notes');root.toggleAttribute('data-sx-legacy-paper-full',on&&reader==='legacy');document.dispatchEvent(new CustomEvent('samx-fullscreen-mode',{detail:{mode:on?reader:'',previous:''}}));refresh()}
 function refresh(){for(const x of document.querySelectorAll('[data-sx-full-toggle]')){const v=String(on);if(x.getAttribute('aria-pressed')!==v)x.setAttribute('aria-pressed',v)}}
-function enter(next='site'){if(next==='site'){send('enter');return Promise.resolve(on)}reader=next;waiting=true;if(on)apply();send('enter',{reader:next});return Promise.resolve(on)}
+function enter(next='site'){if(!(matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && document.documentElement.dataset.samxLayout!=='mobile' && !navigator.userAgentData?.mobile))return Promise.resolve(false);if(next==='site'){send('enter');return Promise.resolve(on)}reader=next;waiting=true;if(on)apply();send('enter',{reader:next});return Promise.resolve(on)}
 function leave(which){if(reader!==which)return;reader='';waiting=false;apply()}
-function toggle(){send('toggle')}
+function toggle(){if(matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && document.documentElement.dataset.samxLayout!=='mobile' && !navigator.userAgentData?.mobile)send('toggle')}
 function exit(){send('exit')}
 function show(){}
 function receive(e){if(e.origin!==host||e.source!==parent||e.data?.samxWorkspace!==1)return;const d=e.data;if(d.action==='state'){on=!!d.on;if(!on){reader='';waiting=false}apply()}else if(d.action==='local-route'&&typeof d.hash==='string'&&d.hash.startsWith('#')){if(location.hash!==d.hash)location.hash=d.hash;else if(d.hash==='#papers'&&document.getElementById('dialog')?.open)window.dispatchEvent(new PopStateEvent('popstate'));} }
@@ -34,12 +34,14 @@ function browserFull(){
  return desktop.matches&&!standalone.matches&&screen.width>0&&screen.height>0&&Math.abs(innerHeight-screen.height)<=2&&Math.abs(innerWidth-screen.width)<=2;
 }
 function homeRoute(){return root.dataset.samxApp==='study'&&document.body.classList.contains('r-home')&&(!location.hash||location.hash==='#home')&&!root.hasAttribute('data-sx-workspace')}
-function canEnter(){return homeRoute()&&!used&&!pending&&!browserFull()}
+function desktopAllowed(){return matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && document.documentElement.dataset.samxLayout!=='mobile' && !navigator.userAgentData?.mobile}
+function canEnter(){return desktopAllowed()&&homeRoute()&&!used&&!pending&&!browserFull()}
 function refresh(){const available=canEnter();root.toggleAttribute('data-sx-home-full-available',available);for(const b of document.querySelectorAll('[data-sx-full-toggle]')){b.hidden=!available;b.setAttribute('aria-pressed',String(browserFull()))}const frame=document.getElementById('samx-aurora-frame');try{frame?.contentWindow?.samxSyncFullButton?.()}catch{}}
 function show(){} // No custom exit overlay; browser owns fullscreen UI.
 function apply(next){const previous=mode;mode=next;root.toggleAttribute('data-sx-reader-full',next==='notes');root.toggleAttribute('data-sx-legacy-paper-full',next==='legacy');document.dispatchEvent(new CustomEvent('samx-fullscreen-mode',{detail:{mode:next,previous}}));refresh()}
 function notice(){if(notified)return;notified=true;const t=document.createElement('div');t.setAttribute('role','status');t.textContent='Fullscreen unavailable in this browser. Normal view retained.';t.style.cssText='position:fixed;bottom:95px;left:50%;transform:translateX(-50%);z-index:2147483647;background:#231e50;color:white;padding:10px 15px;border-radius:14px;font:700 13px system-ui;max-width:90vw;text-align:center';document.body.append(t);setTimeout(()=>{t.remove();notified=false},3000)}
 function enter(next='site'){
+ if(!desktopAllowed())return Promise.resolve(false);
  if(pending)return Promise.resolve(false);
  if(document.fullscreenElement){if(next!=='site')apply(next);return Promise.resolve(true)}
  if(browserFull())return Promise.resolve(true);
@@ -56,5 +58,7 @@ document.addEventListener('click',e=>{if(e.target.closest?.('[data-sx-full-toggl
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&mode)apply('');else refresh()});
 addEventListener('hashchange',refresh);addEventListener('resize',refresh);addEventListener('pageshow',refresh);display.addEventListener?.('change',refresh);
 new MutationObserver(refresh).observe(document.body,{attributes:true,attributeFilter:['class']});
-window.samxFullscreen={enter,exit,toggle,leave,show,refresh,canEnter,mode:()=>mode,isActive:()=>browserFull()};refresh();
+new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-samx-layout']});
+desktop.addEventListener?.('change',refresh);
+window.samxFullscreen={enter,exit,toggle,leave,show,refresh,canEnter,desktopAllowed,mode:()=>mode,isActive:()=>browserFull()};refresh();
 })();
