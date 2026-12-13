@@ -16,3 +16,26 @@ jobs:
           node-version: '22'
       - run: node check.js
       - run: node notes/check-release.mjs
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Desktop and mobile browser smoke tests
+        run: |
+          python3 -m http.server 8000 > /tmp/samx-http.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          node tests/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: samx-browser-failure
+          path: smoke-*.png
+          if-no-files-found: ignore

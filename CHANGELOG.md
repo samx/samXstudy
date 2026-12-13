@@ -9,3 +9,9 @@
 - Added maintenance, contribution and release guidance.
 
 Earlier changes remain in Git history. This is a maintenance baseline, not a declaration that every feature has passed browser acceptance testing.
+
+## 2026-12-13 — stability and performance
+
+- Extracted repeated dashboard artwork without redesigning it.
+- Revalidate shell resources and precache the extracted assets.
+- Added desktop/mobile Chromium smoke checks and audit notes.

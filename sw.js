@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-13-01";
+const CACHE = "samx-release-2026-12-13-02";
 const FILES = [
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
@@ -53,12 +53,17 @@ const FILES = [
   "samx-winter.js?v=6",
   "samx-master.js?v=7",
   "samx-aurora-tools.js?v=17",
-  "samx-aurora.js?v=13",
+  "samx-aurora.js?v=14",
   "samx-five-nav.js?v=1",
   "samx-fullscreen.js?v=6",
   "samx-workspace.js?v=2",
   "samx-syllabus-interactive.js?v=1",
-  "samx-aurora.html?v=13"
+  "samx-aurora.html?v=14",
+  "assets/aurora/winter-landscape.webp",
+  "assets/aurora/sidebar-art.webp",
+  "assets/aurora/mascot.webp",
+  "assets/aurora/task-cat.webp",
+  "assets/aurora/footer-art.webp"
 ];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
@@ -84,7 +89,7 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request, fresh ? {cache:"no-store"} : {});
+      const response = await fetch(request, fresh ? {cache:"no-cache"} : {});
       if (response.ok && response.type !== "opaque") {
         try { await cache.put(request, response.clone()); } catch (_) {}
       }
