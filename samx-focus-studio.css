@@ -284,3 +284,17 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .item:has(input:chec
 }
 @media(max-width:350px){html[data-samx-app=study] body.r-timer .sf-stats {grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:no-preference){.sx-syl-meter i{transition:width .2s ease}}
+
+/* Keep compact rules last in the cascade, including planner cards. */
+@media(max-width:900px){
+html[data-samx-app=study] body.r-planner .au-card{padding:11px!important;border-radius:15px!important;gap:8px!important}
+html[data-samx-app=study] body.r-planner :is(.au-plan-grid,.au-plan-bottom,.au-plan-right){gap:9px!important}
+html[data-samx-app=study] body.r-planner .au-hero{min-height:110px!important;padding:13px!important}
+html[data-samx-app=study] body.r-planner .au-hero h1{font-size:25px!important}
+html[data-samx-app=study] body.r-planner .au-day{min-height:36px!important}
+html[data-samx-app=study] body.r-planner .au-card h2{font-size:17px!important}
+html[data-samx-app=study] body.r-timer .sf-music-meta>span{min-width:0!important;flex-basis:100%}
+html[data-samx-app=study] body.r-timer .sf-music-meta input[type=range]{max-width:100%}
+html[data-samx-app=study] body.r-timer .sf-stats>.sf-card{min-width:0}
+}
+html[data-samx-layout=mobile] [data-sx-full-toggle],html[data-samx-layout=mobile] body.r-timer [data-act=sfZen]{display:none!important}
