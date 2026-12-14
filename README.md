@@ -34,7 +34,6 @@ The current production entry point is `index.html`: it contains the base applica
 | `samx-workspace.js`, `samx-fullscreen.js`, `samx-five-nav.js` | Navigation, embedded workspaces, fullscreen |
 | `samx-winter.*`, `samx-xmas.*`, `samx-v2.*`, `samx-ecosystem.*` | Existing theme and compatibility layers |
 | `notes/` | Integrated notes reader, content and assets |
-| `smart-pyq/` | Existing standalone PYQ utility |
 | `focus-music/`, `focus-wallpapers/` | Focus assets; retain source attribution |
 | `manifest.json`, `sw.js`, `vercel.json` | PWA and deployment/cache configuration |
 | `app.js`, `app.css`, `config.js`, `syllabus.js`, `pyq-list.js`, `sync.js` | Earlier extracted counterparts; production logic is inline in index.html. Audit before editing or deleting. |
@@ -72,3 +71,5 @@ When changing the app shell, bump the cache identifier and update the precache l
 See [maintenance guide](docs/MAINTENANCE.md), [architecture notes](HANDOFF.md), [changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md). Use small, focused commits and validate mobile and desktop before promoting changes.
 
 Built and maintained as the SamX student study ecosystem.
+
+Legacy standalone PYQ Studio and unused cinematic focus stylesheet were removed. Old Study paper routes redirect to the Papers companion. Syllabus ratings are advisory; unverified OCR frequency evidence has been removed.

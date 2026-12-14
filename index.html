@@ -583,6 +583,7 @@ function render(){
 }
 function go(){
   let h = location.hash.slice(1);
+  if (/^(?:pyq(?:-|$)|paper(?:-|$))/i.test(h)) { location.replace('https://samx-papers.vercel.app/pyqs/'); return; }
   if(h.startsWith("paper-")){ if(lib.paper!==h.slice(6)){ lib.paper=h.slice(6); } h="paper"; }
   else { lib.open=null; lib.jump=null; }
   route = SCREENS[h] ? h : "home";
@@ -1680,5 +1681,5 @@ window.samxTypeset();
 <script src="samx-page-limits.js"></script>
 <script src="samx-aurora.js?v=14"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=1"></script>
-<script src="/samx-fullscreen.js?v=6"></script><script src="/samx-workspace.js?v=2"></script><script src="/samx-topic-priorities.js?v=1"></script><script src="/samx-syllabus-interactive.js?v=2"></script></body>
+<script src="/samx-fullscreen.js?v=6"></script><script src="/samx-workspace.js?v=2"></script><script src="/samx-topic-priorities.js?v=2"></script><script src="/samx-syllabus-interactive.js?v=3"></script></body>
 </html>
