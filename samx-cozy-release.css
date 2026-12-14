@@ -33,3 +33,7 @@ html[data-samx-app=notes] .reading-layout :is(h1,h2,h3){font-family:Fredoka,'Bal
 @media print{html body .ax-mobile-nav{display:none!important}}
 
 @media(max-width:900px){html[data-samx-app=notes][data-ax-catalogue=off] body:has(.reading-layout) #ax-notes-shell .ax-mobile-nav{display:flex!important}html[data-samx-app=notes][data-ax-catalogue=off] body:has(.reading-layout) #ax-notes-shell .ax-footer{display:block!important;margin:0!important}}
+
+html[data-samx-app],html[data-aurora-companion]{--sx-body:'Balsamiq Sans',system-ui,sans-serif!important;--sw-body:'Balsamiq Sans',system-ui,sans-serif!important;--aurora-body:'Balsamiq Sans',system-ui,sans-serif!important}
+html[data-samx-app] .ax-unit-count,html[data-samx-app] .sx-syl-unit .item label .grow{font-family:'Balsamiq Sans',system-ui,sans-serif!important}
+.sx-syl-tools>.sx-syl-analysis{border-radius:12px;padding:8px;background:#ffffff38}
