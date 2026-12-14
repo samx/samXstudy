@@ -9,7 +9,7 @@ document.head.append(style);
 let frame=null,loaded=false,restore=new Map();
 const onHome=()=>!!S.profile&&route==='home'&&!location.hash.startsWith('#workspace/');
 function visibility(show){
- if(show){root.dataset.auroraVisible='1';for(const el of document.body.children){if(el===frame||el.id==='sx-full-exit'||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
+ if(show){root.dataset.auroraVisible='1';delete root.dataset.sxHomeLoading;for(const el of document.body.children){if(el===frame||el.id==='sx-full-exit'||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;if(!restore.has(el))restore.set(el,el.inert);el.inert=true;}}
  else{delete root.dataset.auroraVisible;for(const [el,was] of restore)el.inert=was;restore.clear();}
 }
 function snapshot(){
@@ -38,9 +38,10 @@ window.samxAurora={
  ready(){loaded=true;visibility(onHome());}
 };
 function sync(){
- if(!onHome()){visibility(false);return}
- if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=14',location.href).href;document.body.append(frame);}
- if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora fallback:',e);visibility(false);}}
+ if(!onHome()){delete root.dataset.sxHomeLoading;visibility(false);return}
+ if(!loaded)root.dataset.sxHomeLoading='1';
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=15',location.href).href;document.body.append(frame);}
+ if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora dashboard unavailable:',e);visibility(false);root.dataset.sxHomeLoading='1';}}
 }
 const previous=render;render=function(){previous();sync();};
 new MutationObserver(()=>{if(onHome()&&loaded)try{frame.contentWindow.samxAuroraRefresh?.()}catch{}}).observe(root,{attributes:true,attributeFilter:['data-samx-motion','data-sx-global-motion']});

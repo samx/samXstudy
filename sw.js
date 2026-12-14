@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-03";
+const CACHE = "samx-release-2026-12-15-04";
 const FILES = [
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=2",
@@ -57,12 +57,12 @@ const FILES = [
   "samx-winter.js?v=6",
   "samx-master.js?v=7",
   "samx-aurora-tools.js?v=17",
-  "samx-aurora.js?v=14",
+  "samx-aurora.js?v=15",
   "samx-five-nav.js?v=1",
   "samx-fullscreen.js?v=6",
-  "samx-workspace.js?v=2",
+  "samx-workspace.js?v=3",
   "samx-syllabus-interactive.js?v=1",
-  "samx-aurora.html?v=14",
+  "samx-aurora.html?v=15",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
@@ -72,7 +72,7 @@ const FILES = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(FILES.map(path => new Request(new URL(path, self.registration.scope), {cache:"reload"})));
+    await Promise.allSettled(FILES.map(async path => { const request = new Request(new URL(path, self.registration.scope), {cache:"no-store"}); const response = await fetch(request); if (response.ok && !response.redirected) await cache.put(request, response); }));
     await self.skipWaiting();
   })());
 });
@@ -89,12 +89,13 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
+  if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect('https://samx-papers.vercel.app/pyqs/', 302)); return; }
   const fresh = request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const response = await fetch(request, fresh ? {cache:"no-cache"} : {});
-      if (response.ok && response.type !== "opaque") {
+      const response = await fetch(request, fresh ? {cache:"no-store"} : {});
+      if (response.ok && !response.redirected && response.type !== "opaque") {
         try { await cache.put(request, response.clone()); } catch (_) {}
       }
       return response;
