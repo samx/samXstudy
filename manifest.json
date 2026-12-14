@@ -3,9 +3,9 @@
   "short_name": "SamX Study",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "standalone",
-  "background_color": "#f7f3fd",
-  "theme_color": "#ffbdd6",
+  "display": "fullscreen",
+  "background_color": "#242b75",
+  "theme_color": "#242b75",
   "icons": [
     {
       "src": "samx-round-icon.svg",
@@ -13,5 +13,9 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "display_override": [
+    "fullscreen",
+    "standalone"
   ]
 }

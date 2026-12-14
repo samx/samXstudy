@@ -1,48 +1,35 @@
-/* Syllabus discovery layer; all edits and topic completion use existing app state. */
-(()=>{
-'use strict';
-let query='',filter='all',profileKey='',savedOpen=null;
+/* Source-based priorities, preserving existing checklist keys. */
+(()=>{'use strict';
+const data=window.SAMX_PRIORITY||{topics:[]},notes=window.SAMX_NOTE_INDEX||[];
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const stop=new Set(['a','an','the','of','and','in','for','to','with','on','introduction','fundamentals','basic','concept','concepts','principle','principles','types','applications']);
+const words=s=>[...new Set(norm(s).split(' ').filter(w=>w&&!stop.has(w)).map(w=>w.length>4&&w.endsWith('s')?w.slice(0,-1):w))];
+function score(a,b){const x=words(a),y=words(b);if(!x.length||!y.length)return 0;const n=x.filter(w=>y.includes(w)).length;return norm(a)===norm(b)?3:n===x.length?1+n/(100+y.length):n===y.length&&n>=2?.85+n/100:n>=2&&n/x.length>=.7&&n/y.length>=.5?.65+n/100:0}
+function best(q,items,name){const a=items.map((v,i)=>({v,i,s:score(q,name(v))})).filter(x=>x.s>=.67).sort((a,b)=>b.s-a.s);return a.length&&(!a[1]||a[0].s-a[1].s>.04)?a[0]:null}
+const sidFor=n=>Object.entries(SYL.subjects||{}).find(([,v])=>v[0]===n)?.[0]||notes.find(s=>norm(s.title)===norm(n))?.id||'';
+const unitFor=h=>{const m=h.match(/\bunit\s*(\d+)/i);return m?'u'+m[1]:''};
+const groups=(s,u)=>data.topics.filter(t=>t.subject_id===s&&t.unit_id===u);
+let query='',filter='all',profile='',savedOpen=null;const opened=new Map(),key='samx:syllabus-review-v1';let states={};try{states=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+const date=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function record(k,status){const old=states[k]||{},step=status==='revise'?Math.min((old.step??-1)+1,2):0,d=new Date();d.setDate(d.getDate()+[1,3,7][step]);states[k]={status,step,due:status==='revise'?date(d):null};try{localStorage.setItem(key,JSON.stringify(states))}catch{}}
+function stars(t){const e=el('span','sx-syl-stars','★'.repeat(t.stars)+'☆'.repeat(5-t.stars));e.setAttribute('aria-label',t.stars+' of 5 revision priority');return e}
+function link(s,u,q){const unit=notes.find(x=>x.id===s)?.units.find(x=>x.id===u);if(!unit)return null;const ch=best(q,unit.chapters,x=>x),a=el('a','sx-syl-note',ch?'Notes ↗':'Unit notes ↗');a.href='/notes/#read/'+encodeURIComponent(s)+'/'+encodeURIComponent(u)+(ch?'/'+ch.i:'');a.title=ch?'Open '+ch.v:'Open unit; exact chapter not matched';return a}
+function panel(s,u){const list=groups(s,u);if(!list.length)return null;const p=el('details','sx-syl-analysis');p.append(el('summary','','Exam priorities · '+list.length+' groups'));for(const t of list){const r=el('div','sx-syl-priority');r.dataset.stars=t.stars;r.dataset.search=t.topic;const m=el('div','sx-syl-meta');m.append(stars(t));if(t.kind!=='existing topic')m.append(el('span','sx-syl-mini','Supplemental · verify syllabus'));if(t.candidate_papers)m.append(el('span','sx-syl-mini',t.candidate_papers+' candidate PYQ files · unverified'));const a=link(s,u,t.topic);if(a)m.append(a);const dt=el('details');dt.append(el('summary','','Analysis details'),el('p','','Advisory revision priority, not an exam probability. Candidate H-Scheme files: '+t.candidate_h_papers+' (unverified). Zero does not establish absence.'));r.append(el('strong','',t.topic),m,dt);p.append(r)}return p}
 const cards=()=>[...document.querySelectorAll('#app>details[data-subject]')];
-function apply(){
- const box=document.querySelector('.sx-syl-tools');if(!box)return;
- const q=query.toLocaleLowerCase().trim(), active=!!q||filter!=='all';
- const list=cards();if(active&&!savedOpen)savedOpen=new Set(list.filter(d=>d.open).map(d=>d.dataset.subject));
- let visible=0,topics=0;
- for(const d of list){
-  const name=d.querySelector('.sx-syl-name')?.textContent.toLocaleLowerCase()||'';
-  const matchesName=!q||name.includes(q);let section='',heading=null,headingVisible=false,has=false;
-  const flush=()=>{if(heading)heading.hidden=active&&!headingVisible};
-  for(const child of [...d.children]){
-   if(child.matches('h3.uh')){flush();heading=child;section=child.textContent.toLocaleLowerCase();headingVisible=false;continue}
-   if(!child.matches('.item'))continue;
-   const cb=child.querySelector('input[data-act=topic]');if(!cb)continue;
-   const match=(!q||matchesName||section.includes(q)||child.textContent.toLocaleLowerCase().includes(q))&&(filter==='all'||(filter==='done'?cb.checked:!cb.checked));
-   child.hidden=active&&!match;if(match){has=true;headingVisible=true;topics++}
-  }
-  flush();d.hidden=active&&!(has||(filter==='all'&&matchesName));if(!d.hidden){visible++;if(active)d.open=true}
- }
- if(!active&&savedOpen){for(const d of list)d.open=savedOpen.has(d.dataset.subject);savedOpen=null}
- box.querySelector('.sx-syl-count').textContent=visible+' '+L('subjects','subjects')+' · '+topics+' '+L('topics shown','topics dikh rahe hain')+(visible===0?' · '+L('No matches','Koi match nahi'):'');
- for(const b of box.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.sylFilter===filter));
+function apply(){const tools=document.querySelector('.sx-syl-tools');if(!tools)return;const q=norm(query),active=!!q||filter!=='all',list=cards();if(active&&!savedOpen)savedOpen=new Set(list.filter(d=>d.open).map(d=>d.dataset.subject));let ns=0,nt=0;for(const d of list){let has=false;const name=norm(d.querySelector('.sx-syl-name')?.textContent);for(const u of d.querySelectorAll('.sx-syl-unit')){let yes=false;const nameMatch=!q||name.includes(q)||norm(u.querySelector('.uh')?.textContent).includes(q);for(const r of u.querySelectorAll('.item')){const cb=r.querySelector('input[data-act=topic]');if(!cb)continue;const st=states[cb.dataset.key],p=Number(r.dataset.stars||0);const m=(nameMatch||norm(r.dataset.topic).includes(q))&&(filter==='all'||filter==='done'&&cb.checked||filter==='pending'&&!cb.checked||filter==='important'&&p>=4||filter==='exam'&&p===5&&!cb.checked||filter==='revision'&&st?.status==='revise'&&st.due<=date(new Date()));r.hidden=!m;if(m){yes=true;nt++}}
+for(const r of u.querySelectorAll('.sx-syl-priority')){const p=Number(r.dataset.stars),m=(nameMatch||norm(r.dataset.search).includes(q))&&(filter==='all'||filter==='important'&&p>=4||filter==='exam'&&p===5);r.hidden=!m;if(m)yes=true}
+const panel=u.querySelector('.sx-syl-analysis');if(panel){panel.hidden=![...panel.querySelectorAll('.sx-syl-priority')].some(r=>!r.hidden);if(active&&!panel.hidden)panel.open=true}
+u.hidden=active&&!yes;if(!u.hidden)has=true}
+d.hidden=active&&!has;if(!d.hidden){ns++;if(active){d.open=true;const visible=[...d.querySelectorAll('.sx-syl-unit:not([hidden])')];if(!visible.some(x=>x.open)&&visible.length)visible[0].open=true}}}
+if(!active&&savedOpen){for(const d of list)d.open=savedOpen.has(d.dataset.subject);savedOpen=null}
+tools.querySelector('.sx-syl-count').textContent=ns+' subjects · '+nt+' topics shown';for(const b of tools.querySelectorAll('button[data-syl-filter]'))b.setAttribute('aria-pressed',String(b.dataset.sylFilter===filter))}
+function decorate(){if(route!=='syllabus'){savedOpen=null;return}const k=JSON.stringify([S.profile?.course,S.profile?.sem,S.profile?.year]);if(k!==profile){profile=k;query='';filter='all';savedOpen=null;opened.clear()}const list=cards();if(sylEdit||!list.length||document.querySelector('.sx-syl-tools'))return;const subs=subjects();for(const d of list){const sub=subs[Number(d.dataset.subject)],sum=d.querySelector(':scope>summary');if(!sub||!sum)continue;const sid=sidFor(sub.name),pr=progress([sub]),nm=el('span','sx-syl-name',sub.name),meter=el('span','sx-syl-meter'),fill=el('i');fill.style.width=pr.pct+'%';meter.append(fill);nm.append(meter);const old=[...sum.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(old)old.replaceWith(nm);d.dataset.sylComplete=String(pr.all>0&&pr.ok===pr.all);
+let u=null,body=null,uid='',mapped='',ix=0;function finish(){if(body&&mapped){const p=panel(sid,mapped);if(p)body.append(p)}}
+function create(h,unit){u=el('details','sx-syl-unit');u.dataset.unit=unit||'extra'+ix++;const su=el('summary');body=el('div','sx-syl-unit-content');h.before(u);su.append(h);u.append(su,body);u.open=(opened.get(d.dataset.subject)||'u1')===u.dataset.unit;const own=u;own.addEventListener('toggle',()=>{if(own.open){opened.set(d.dataset.subject,own.dataset.unit);for(const other of d.querySelectorAll('.sx-syl-unit'))if(other!==own)other.open=false}})}
+for(const child of [...d.children]){if(child.matches('h3.uh')){finish();uid=unitFor(child.textContent);const noteUnit=notes.find(s=>s.id===sid)?.units.find(x=>x.id===uid);mapped=sid==='physics'&&(!noteUnit||!score(child.textContent.replace(/^Unit\s*\d+:\s*/i,''),noteUnit.title))?'':uid;create(child,uid);continue}if(!child.matches('.item')||!child.querySelector('input[data-act=topic]'))continue;if(!body){const h=el('h3','uh','Topics');child.before(h);create(h,'general');u.open=true}body.append(child);const cb=child.querySelector('input[data-act=topic]'),topic=child.querySelector('label .grow')?.textContent.trim()||'';child.dataset.topic=topic;const t=best(topic,groups(sid,mapped),x=>x.topic)?.v,meta=el('div','sx-syl-meta');if(t){child.dataset.stars=t.stars;meta.append(stars(t))}const a=link(sid,mapped,topic);if(a)meta.append(a);const sel=el('select','sx-syl-state');sel.setAttribute('aria-label','Study status for '+topic);for(const [v,t] of [['pending','Not started'],['learning','Learning'],['revise','Needs revision'],['done','Completed']]){const o=el('option','',t);o.value=v;sel.append(o)}sel.value=cb.checked?'done':states[cb.dataset.key]?.status==='done'?'pending':states[cb.dataset.key]?.status||'pending';sel.addEventListener('change',()=>{record(cb.dataset.key,sel.value);const done=sel.value==='done';if(cb.checked!==done){cb.checked=done;cb.dispatchEvent(new Event('change',{bubbles:true}))}else render()});cb.addEventListener('change',()=>{if(cb.checked)record(cb.dataset.key,'done');else if(states[cb.dataset.key]?.status==='done')record(cb.dataset.key,'pending')});meta.append(sel);if(states[cb.dataset.key]?.status==='revise')meta.append(el('span','sx-syl-mini','Review: '+states[cb.dataset.key].due));child.append(meta)}finish();
+if(sid==='physics'&&sub.topics.some(t=>t.includes('Wave Optics'))){const warning=el('p','sx-syl-legend','The existing checklist has a different Physics outline. Correct H-Scheme Semiconductor Physics study priorities are shown below; your old checklist is retained.');d.append(warning);for(const n of notes.find(s=>s.id==='physics').units){if(n.id==='u1')continue;const h=el('h3','uh','H-Scheme '+n.title);d.append(h);create(h,'h-'+n.id);const p=panel(sid,n.id);if(p)body.append(p);}}
 }
-function decorate(){
- if(route!=='syllabus'){savedOpen=null;return}
- const key=JSON.stringify([S.profile?.course,S.profile?.sem,S.profile?.year]);if(key!==profileKey){profileKey=key;query='';filter='all';savedOpen=null}
- const list=cards();if(sylEdit||!list.length)return;
- const subjectsNow=subjects();
- for(const d of list){
-  const summary=d.querySelector('summary');const sub=subjectsNow[Number(d.dataset.subject)];if(!summary||!sub)continue;
-  const p=progress([sub]);const name=el('span','sx-syl-name',sub.name);const meter=el('span','sx-syl-meter');meter.setAttribute('aria-hidden','true');const fill=el('i');fill.style.width=p.pct+'%';meter.append(fill);name.append(meter);
-  const old=[...summary.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(old)old.replaceWith(name);else if(!summary.querySelector('.sx-syl-name'))summary.prepend(name);
-  d.dataset.sylComplete=String(p.all>0&&p.ok===p.all);
- }
- const tools=el('section','sx-syl-tools');tools.setAttribute('aria-label',L('Syllabus filters','Syllabus filters'));
- const search=el('input','sx-syl-search');search.type='search';search.placeholder=L('Search subjects, units or topics…','Subject, unit ya topic khojo…');search.setAttribute('aria-label',search.placeholder);search.value=query;
- const filters=el('div','sx-syl-filters');filters.setAttribute('role','group');filters.setAttribute('aria-label',L('Topic status','Topic status'));
- for(const [key,label] of [['all',L('All','Sab')],['pending',L('Pending','Baaki')],['done',L('Completed','Complete')]]){const b=el('button','btn small',label);b.type='button';b.dataset.sylFilter=key;b.addEventListener('click',()=>{filter=key;apply()});filters.append(b)}
- const count=el('p','sx-syl-count');count.setAttribute('aria-live','polite');tools.append(search,filters,count);list[0].before(tools);
- search.addEventListener('input',()=>{query=search.value;apply()});apply();
-}
-const prior=render;render=function(){prior();decorate()};decorate();
+const tools=el('section','sx-syl-tools'),search=el('input','sx-syl-search');search.type='search';search.placeholder='Search subjects, units or topics…';search.setAttribute('aria-label',search.placeholder);search.value=query;const fs=el('div','sx-syl-filters');fs.setAttribute('role','group');for(const [k,t] of [['all','All'],['pending','Pending'],['done','Completed'],['important','Important ★'],['exam','Exam mode'],['revision','Revision due']]){const b=el('button','btn small',t);b.type='button';b.dataset.sylFilter=k;b.addEventListener('click',()=>{filter=k;apply()});fs.append(b)}const count=el('p','sx-syl-count');count.setAttribute('aria-live','polite');tools.append(search,fs,count,el('p','sx-syl-legend','★★★★★ First revision · ★★★★ Important · ★★★ Foundation · ★★ Verify. Advisory ratings; candidate paper counts unverified. Unmatched topics remain unrated.'));list[0].before(tools);search.addEventListener('input',()=>{query=search.value;apply()});apply()}
+const previous=render;render=function(){previous();decorate()};decorate();
 })();

@@ -73,5 +73,3 @@ if(!ownerMode)document.addEventListener('click',e=>{
  window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:previous,newURL:location.href}));
 },false);
 
-/* Only opening a unit requests fullscreen; unsupported browsers keep normal reading. */
-(()=>{let last=location.hash;document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#read/"]');if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!e.isTrusted)return;window.samxFullscreen?.enter('notes')},true);window.addEventListener('hashchange',()=>{const next=location.hash;if(last.startsWith('#read/')&&!next.startsWith('#read/'))window.samxFullscreen?.leave('notes');last=next})})();

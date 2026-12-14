@@ -1,6 +1,10 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-13-02";
+const CACHE = "samx-release-2026-12-15-01";
 const FILES = [
+  "samx-cozy-release.css?v=1",
+  "samx-topic-priorities.js?v=1",
+  "samx-syllabus-interactive.js?v=2",
+  "notes/index.html",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
