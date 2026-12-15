@@ -58,6 +58,7 @@ async function run(label, viewport, mobile) {
     const home = page.frameLocator('#samx-aurora-frame');
     await home.locator('#greet').waitFor({state:'visible'});
     assert.match(await home.locator('#greet').innerText(), /Smoke Test/i);
+    if(!mobile){await home.locator('#mini-toggle svg').waitFor({state:'visible'});}
     const assets = await home.locator('img[src^="assets/aurora/"]').evaluateAll(async imgs => {
       await Promise.all(imgs.map(img => img.decode()));
       return imgs.every(img => img.naturalWidth > 0);
@@ -68,6 +69,7 @@ async function run(label, viewport, mobile) {
       await page.waitForFunction(h => document.body.classList.contains('r-'+h),hash);
       assert.ok((await page.locator('#app').innerText()).trim().length > 0,hash+' renders');
     }
+    if(!mobile){assert.ok(await page.locator('#sx-five-top [data-sx-nav="syllabus"]').isVisible());assert.ok(await page.locator('[data-sx-timer-toggle] svg').isVisible());}
     const start = page.locator('#app [data-act="startPause"]').first();
     await start.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mochi-study-v1')).timer.end > Date.now());
