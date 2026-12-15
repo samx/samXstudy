@@ -80,11 +80,12 @@ async function draw(s,item){
 function queue(s,item){if(session!==s||item.state!=='waiting'||item.queued)return;item.queued=true;s.queue.push(item);pump(s)}
 async function pump(s){if(s.busy)return;s.busy=true;try{while(session===s&&s.queue.length){const item=s.queue.shift();await draw(s,item);if(item.state==='failed')break}}finally{s.busy=false}}
 async function start(url,title){
- release();scroller.replaceChildren(status);scroller.scrollTop=0;status.hidden=false;status.setAttribute('role','status');status.textContent='Opening question paper…';
+ release();scroller.replaceChildren(status);scroller.scrollTop=0;status.hidden=false;status.setAttribute('role','status');status.textContent='';
  const s={url,title,task:null,pdf:null,renders:new Set(),observer:null,queue:[],busy:false,controller:new AbortController()};session=s;
  try{
-  const pdfjs=await getLibrary();if(session!==s)return;
-  s.task=pdfjs.getDocument({url,isEvalSupported:false,enableXfa:false,disableFontFace:false,cMapUrl:CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'standard_fonts/'});
+  const bytes=fetch(url,{cache:'force-cache',signal:s.controller.signal}).then(async r=>{if(!r.ok)throw Error('PDF unavailable');const size=Number(r.headers.get('content-length'));if(size>8*1024*1024){await r.body?.cancel();return null}const b=await r.arrayBuffer();return b.byteLength<=8*1024*1024?new Uint8Array(b):null}).catch(()=>null);
+  const [pdfjs,data]=await Promise.all([getLibrary(),bytes]);if(session!==s)return;
+  s.task=pdfjs.getDocument({...(data?{data}:{url}),isEvalSupported:false,enableXfa:false,disableFontFace:false,cMapUrl:CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'standard_fonts/'});
   s.pdf=await s.task.promise;if(session!==s)return;
   const first=await s.pdf.getPage(1);if(session!==s)return;const size=first.getViewport({scale:1});
   const pages=document.createElement('div');pages.className='sx-reader-pages';

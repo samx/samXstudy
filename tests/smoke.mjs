@@ -23,7 +23,7 @@ async function run(label, viewport, mobile) {
     window.__pdfFullscreenRequests=0;
     const native=Element.prototype.requestFullscreen;
     if(native)Element.prototype.requestFullscreen=function(options){
-      if(this===document.documentElement&&location.hash==='#pyq'){
+      if(this===document.documentElement&&location.hash.startsWith('#pyq')){
         window.__pdfFullscreenRequests++;
         if(mobile)return Promise.reject(new DOMException('Fullscreen blocked for fallback test','NotAllowedError'));
       }
@@ -99,6 +99,17 @@ async function run(label, viewport, mobile) {
     await overlay.waitFor({state:'hidden'});
     await page.waitForFunction(()=>!document.fullscreenElement);
     assert.ok(await page.locator('[data-pdf-action="open"]').isVisible(),'Returns to same paper list');
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash.endsWith('/maths-i'));
+    await page.locator('[data-pdf-action="year"][data-pdf-value="2025"]').waitFor({state:'visible'});
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#pyq');
+    await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
+    await page.evaluate(()=>location.hash='syllabus');
+    await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
+    await page.evaluate(()=>location.hash='pyq');
+    await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
+    assert.equal(await page.locator('[data-pdf-action="year"]').count(),0,'PYQ resets on entering');
     await page.goto(base + '/notes/#notes', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelector('#app')?.innerText.trim().length > 30);
     assert.deepEqual(pageErrors,[],'Unexpected page errors');

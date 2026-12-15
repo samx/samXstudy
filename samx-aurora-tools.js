@@ -79,7 +79,7 @@ document.addEventListener('fullscreenchange',()=>{if(zenNative&&!document.fullsc
 // All legacy quick-focus launchers open the same room; keep the running session intact.
 document.addEventListener('click',e=>{const launch=e.target.closest?.('[data-sw-open="timer"],[data-sw-focus]');if(!launch)return;e.preventDefault();e.stopImmediatePropagation();if(location.hash!=='#timer')location.hash='timer';else render()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&route==='timer'&&zen){closeZen();render()}});
-document.addEventListener('dblclick',e=>{if(route==='timer'&&zen&&e.target.closest?.('.nf-minimal')&&!e.target.closest('button')){closeZen();render()}});
+document.addEventListener('click',e=>{if(route==='timer'&&zen&&e.target.closest?.('.nf-full-clock')){closeZen();render()}});document.addEventListener('keydown',e=>{if(route==='timer'&&zen&&e.target.closest?.('.nf-full-clock')&&['Enter',' '].includes(e.key)){e.preventDefault();closeZen();render()}});
 let lastDesktop=focusDesktop();if(typeof addEventListener==='function')addEventListener('resize',()=>{const next=focusDesktop();if(next!==lastDesktop){lastDesktop=next;if(zen&&route==='timer')render()}});
 document.addEventListener('change',e=>{if(e.target.matches('[data-sf-goal]')){goal=Math.min(720,Math.max(15,Math.round(Number(e.target.value)||120)));try{localStorage.setItem('samx-focus-goal',String(goal))}catch{}render()}});
 function durationLabel(min){return min>=60?Math.floor(min/60)+'h '+min%60+'m':min+'m'}
@@ -92,12 +92,12 @@ function timer(){
  const ring='<div class="nf-ring"><div class="nf-ring-inner">'+nativeIcon('snow')+'<span>'+label+'</span><div id="clock" class="nf-clock">'+fmt(remaining())+'</div><small>'+(running?'Session running':T.left!=null?'Paused':'Ready to focus')+'</small></div></div>';
  const controls='<div class="nf-controls">'+button('resetTimer',nativeIcon('reset'),'nf-round','aria-label="Reset timer" title="Reset timer"')+button('startPause',nativeIcon(running?'pause':'play')+'<span>'+(running?'Pause':'Start')+'</span>','main nf-start','aria-label="'+(running?'Pause':'Start')+' timer"')+button('skip',nativeIcon('skip'),'nf-round','aria-label="Skip session" title="Skip session"')+'</div>';
  const modebar='<div class="nf-modebar" aria-label="Session type">'+modes.map(([k,n])=>button('nfMode',n,'small','data-v="'+k+'" aria-pressed="'+(T.mode===k)+'"')).join('')+'</div>';
- const face='<section class="card nf-timer'+(zen?' nf-full':'')+'"><div class="nf-cardhead"><h2 class="nf-heading">'+nativeIcon('timer')+' Focus session</h2>'+button('sfZen',nativeIcon(zen?'close':'full'),'small nf-fullbtn','aria-label="'+(zen?'Exit fullscreen':'Fullscreen')+'" title="'+(zen?'Exit fullscreen':'Fullscreen')+'"')+'</div>'+modebar+(zen?ring:'<div class="nf-timer-art">'+ring+'</div>')+controls+'</section>';
- if(zen&&focusDesktop()){
+ const face='<section class="card nf-timer'+(zen?' nf-full':'')+'"><div class="nf-cardhead"><h2 class="nf-heading">'+nativeIcon('timer')+' Focus session</h2>'+button('sfZen','Focus view','small nf-fullbtn','aria-label="Open distraction-free focus view"')+'</div>'+modebar+(zen?ring:'<div class="nf-timer-art">'+ring+'</div>')+controls+'</section>';
+ if(zen){
  const snow=Array.from({length:26},(_,i)=>'<i style="--x:'+((i*37.73)%100)+'%;--size:'+(2+i%4)+'px;--duration:'+(13+i%10)+'s;--delay:'+(-i*.91)+'s"></i>').join('');
- return '<section class="card nf-timer nf-full nf-minimal" aria-label="Fullscreen focus timer"><div class="nf-snow" aria-hidden="true">'+snow+'</div><div class="nf-full-brand"><img src="/samx-round-icon.svg" alt="SamX Study"></div><div id="clock" class="nf-full-clock">'+fmt(remaining())+'</div><button type="button" class="nf-full-exit" data-act="sfZen" aria-label="Exit fullscreen" title="Exit fullscreen (Esc)">'+nativeIcon('close')+'</button></section>';
+ return '<section class="card nf-timer nf-full nf-minimal" aria-label="Focus timer"><div id="clock" class="nf-full-clock" role="button" tabindex="0" aria-label="Exit focus view">'+fmt(remaining())+'</div></section>';
  }
- if(zen)return face;
+ 
  const tiles='<section class="card nf-presets"><h2 class="nf-heading">'+nativeIcon('star')+' Study modes</h2><div class="nf-preset-grid">'+[['pomodoro','timer','Pomodoro','25 + 5 min'],['deep','snow','Deep Focus','50 + 10 min'],['short','bolt','Short Focus','15 + 5 min'],['custom','settings','Custom','Set your time']].map(([k,icon,name,detail],i)=>'<button class="btn nf-tile nf-tone-'+i+'" type="button" data-act="'+(k==='custom'?'sxCustom':'sfPreset')+'" data-v="'+k+'" '+(k==='custom'?'aria-expanded="'+customOpen+'"':'aria-pressed="'+(activePreset===k&&S.prefs.focus===presets[k][0]&&S.prefs.short===presets[k][1])+'"')+'><span class="nf-tile-icon">'+nativeIcon(icon)+'</span><span><b>'+name+'</b><small>'+detail+'</small></span></button>').join('')+'</div></section>';
  const tasks=S.tasks.filter(x=>!x.done&&x.pomo);
  const taskPicker=tasks.length?'<label class="nf-task-picker">Study task<select id="timer-task"><option value="">No task selected</option>'+tasks.map(x=>'<option value="'+E(x.id)+'" '+(T.task===x.id?'selected':'')+'>'+E(x.title)+'</option>').join('')+'</select></label>':'';
@@ -115,7 +115,7 @@ ACTIONS.full=()=>route==='timer'?ACTIONS.sfZen():window.samxFullscreen?.toggle()
 let lastRoute='';
 const expanded=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.au-editor,.au-alltasks,.au-reminders'))return;const k=['au-editor','au-alltasks','au-reminders'].find(x=>d.classList.contains(x));if(d.open)expanded.add(k);else expanded.delete(k)},true);
-const before=render;render=function(){before();if(route!==lastRoute){if(route!=='timer'){preview=false;closeZen();}lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();syncMusic();};
+const before=render;render=function(){before();if(route!==lastRoute){expanded.clear();if(route!=='timer'){preview=false;closeZen();customOpen=false;}lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();syncMusic();};
 function updateRing(){if(route!=='timer')return;const ring=document.querySelector('.nf-ring');if(ring){const secs=Math.max(1,Number(S.prefs[S.timer.mode])*60);ring.style.setProperty('--nf-progress',Math.max(0,Math.min(360,remaining()/secs*360))+'deg');ring.dataset.running=String(!!S.timer.end)}}
 setInterval(()=>{updateRing();syncMusic()},500);
 window.addEventListener('pagehide',()=>{shutSound();for(const u of localUrls)URL.revokeObjectURL(u)});

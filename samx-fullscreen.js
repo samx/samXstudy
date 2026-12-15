@@ -1,6 +1,6 @@
 /* Companion pages delegate fullscreen to the persistent SamXstudy document. */
 (()=>{'use strict';if(window.parent===window||new URLSearchParams(location.search).get('samxEmbed')!=='1')return;
-const host='https://samxstudy.vercel.app',root=document.documentElement;
+const host=location.origin,root=document.documentElement;
 let on=false,reader='',waiting=false,lastApplied=null;
 const hide=document.createElement('style');hide.textContent='html body [data-sx-full-toggle]{display:none!important}';document.head.append(hide);
 const send=(action,extra={})=>parent.postMessage({samxWorkspace:1,action,...extra},host);
@@ -11,7 +11,7 @@ function leave(which){if(reader!==which)return;reader='';waiting=false;apply()}
 function toggle(){if(matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && document.documentElement.dataset.samxLayout!=='mobile' && !navigator.userAgentData?.mobile)send('toggle')}
 function exit(){send('exit')}
 function show(){}
-function receive(e){if(e.origin!==host||e.source!==parent||e.data?.samxWorkspace!==1)return;const d=e.data;if(d.action==='state'){on=!!d.on;if(!on){reader='';waiting=false}apply()}else if(d.action==='local-route'&&typeof d.hash==='string'&&d.hash.startsWith('#')){if(location.hash!==d.hash)location.hash=d.hash;else if(d.hash==='#papers'&&document.getElementById('dialog')?.open)window.dispatchEvent(new PopStateEvent('popstate'));} }
+function receive(e){if(e.origin!==host||e.source!==parent||e.data?.samxWorkspace!==1)return;const d=e.data;if(d.action==='state'){on=!!d.on;if(!on){reader='';waiting=false}apply()}else if(d.action==='local-route'&&typeof d.hash==='string'&&d.hash.startsWith('#')){if(location.hash!==d.hash||d.reset){const old=location.href;history.replaceState(history.state,'',d.hash);if(d.reset)window.SamXNotesReset?.();window.dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}));}} }
 addEventListener('message',receive);
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-sx-full-toggle]')){e.preventDefault();e.stopImmediatePropagation();return}const a=e.target.closest?.('a[href]');if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.target==='_blank'||a.hasAttribute('download')||a.hasAttribute('data-jump'))return;let u;try{u=new URL(a.href,location.href)}catch{return}const study=u.origin===host&&(u.pathname==='/'||u.pathname==='/index.html'||u.pathname==='/notes/'||u.pathname==='/notes/index.html'),papers=u.origin==='https://samx-papers.vercel.app'&&(u.pathname==='/'||u.pathname==='/index.html'||u.pathname==='/pyqs/'||u.pathname==='/pyqs/index.html');if(!(study||papers)||u.origin===location.origin&&u.pathname===location.pathname)return;e.preventDefault();e.stopImmediatePropagation();send('navigate',{url:u.href})},true);
 const app=document.getElementById('app');if(app)new MutationObserver(refresh).observe(app,{childList:true});refresh();
@@ -35,7 +35,7 @@ function browserFull(){
 }
 function homeRoute(){return root.dataset.samxApp==='study'&&document.body.classList.contains('r-home')&&(!location.hash||location.hash==='#home')&&!root.hasAttribute('data-sx-workspace')}
 function desktopAllowed(){return matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches && document.documentElement.dataset.samxLayout!=='mobile' && !navigator.userAgentData?.mobile}
-function canEnter(){return desktopAllowed()&&homeRoute()&&!used&&!pending&&!browserFull()}
+function canEnter(){return desktopAllowed()&&homeRoute()&&!pending&&!browserFull()}
 function refresh(){const available=canEnter();root.toggleAttribute('data-sx-home-full-available',available);for(const b of document.querySelectorAll('[data-sx-full-toggle]')){b.hidden=!available;b.setAttribute('aria-pressed',String(browserFull()))}const frame=document.getElementById('samx-aurora-frame');try{frame?.contentWindow?.samxSyncFullButton?.()}catch{}}
 function show(){} // No custom exit overlay; browser owns fullscreen UI.
 function apply(next){const previous=mode;mode=next;root.toggleAttribute('data-sx-reader-full',next==='notes');root.toggleAttribute('data-sx-legacy-paper-full',next==='legacy');document.dispatchEvent(new CustomEvent('samx-fullscreen-mode',{detail:{mode:next,previous}}));refresh()}

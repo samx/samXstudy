@@ -1,0 +1,21 @@
+/* Shared Aurora winter surfaces, stable section layout and zero forced transitions. */
+html[data-samx-app] #app.enter{animation:none!important}
+html[data-samx-app] .sx-syl-unit[open]>.sx-syl-unit-content{animation:none!important}
+html[data-samx-app=study] body.r-syllabus #app{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start!important;max-width:100%}
+html[data-samx-app=study] body.r-syllabus #app>details.card{grid-column:1/-1!important;width:100%;min-width:0;align-self:start}
+html[data-samx-app=study] body.r-syllabus #app>details.card>summary{min-height:54px}
+html[data-samx-app=study] body:not(.r-home) #app :is(.card,.sx-pdf-list,.sx-pdf-banner,.sx-syl-tools,.nf-tile,.sf-card,.au-panel){border-radius:18px}
+html[data-samx-app=study] body:not(.r-home) #app :is(.sx-section-hero,.sx-pdf-banner,.nf-hero){background:linear-gradient(120deg,var(--sx-t2,#e6defa),var(--sx-t5,#d6eafa))!important;color:var(--sx-ink,#2b2345)!important}
+html[data-samx-app=study] body:not(.r-home) #app :is(.sx-section-hero,.sx-pdf-banner,.nf-hero) :is(h1,p,.muted,.sx-section-kicker){color:var(--sx-ink,#2b2345)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+1),html[data-samx-app=notes] .grid>.subject:nth-child(4n+1){background:var(--sx-t2,#e6defa)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+2),html[data-samx-app=notes] .grid>.subject:nth-child(4n+2){background:var(--sx-t1,#d3f0e3)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+3),html[data-samx-app=notes] .grid>.subject:nth-child(4n+3){background:var(--sx-t3,#fbdce6)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+4),html[data-samx-app=notes] .grid>.subject:nth-child(4n+4){background:var(--sx-t5,#d6eafa)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card,html[data-samx-app=notes] .grid>.subject{color:var(--sx-ink,#2b2345)!important}
+html[data-samx-app=study] body.r-timer #app>.nf-minimal{display:grid!important;place-items:center!important;padding:0!important;background:linear-gradient(145deg,#242b7555,#181c5888),url('/focus-winter-art.webp') center/cover no-repeat!important}
+.nf-minimal .nf-full-clock{font-size:clamp(64px,20vw,260px);letter-spacing:-.045em;cursor:pointer}
+html[data-samx-app=study] body.r-timer .nf-fullbtn{width:auto!important;padding:6px 12px!important;min-height:42px}
+html[data-samx-app=study] body:not(.r-home) [data-sx-full-toggle]{display:none!important}
+html[data-samx-app=study] .sx-reader-status:empty{display:none}
+html[data-samx-app] #app,html[data-samx-app] .wrap{min-width:0}
+@media(max-width:900px),(hover:none) and (pointer:coarse){html[data-samx-app=study] .layout-controls{display:none!important}html[data-samx-app] body{min-width:0!important}html[data-samx-app=study] body.r-syllabus #app{grid-template-columns:minmax(0,1fr)!important}}

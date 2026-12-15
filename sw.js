@@ -1,23 +1,27 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-pdf-edge-to-edge-05";
+const CACHE = "samx-release-2026-12-16-fast-navigation-06";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
   "samx-install.css?v=1",
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
-  "samx-compact-sections.js?v=2",
-  "notes/app.js?v=course-scope-12",
+  "samx-compact-sections.js?v=3",
+  "notes/app.js?v=course-scope-13",
   "samx-library-scope.js?v=1",
   "samx-library-polish.css?v=4",
-  "samx-pdf-viewer.js?v=3",
+  "samx-pdf-viewer.js?v=4",
   "syllabus.js?v=1",
   "notes/samx-preview-limits.js?v=2",
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=2",
-  "samx-syllabus-interactive.js?v=5",
+  "samx-syllabus-interactive.js?v=6",
   "notes/index.html",
+  "notes/content.js?v=20261216-1",
+  "notes/visuals.js?v=20261216-1",
+  "samx-unified-polish.css?v=1",
+  "samx-syllabus-interactive.js?v=6",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
@@ -69,11 +73,11 @@ const FILES = [
   "samx-xmas.js?v=6",
   "samx-winter.js?v=6",
   "samx-master.js?v=7",
-  "samx-aurora-tools.js?v=17",
-  "samx-aurora.js?v=15",
-  "samx-five-nav.js?v=1",
-  "samx-fullscreen.js?v=6",
-  "samx-workspace.js?v=3",
+  "samx-aurora-tools.js?v=18",
+  "samx-aurora.js?v=16",
+  "samx-five-nav.js?v=2",
+  "samx-fullscreen.js?v=7",
+  "samx-workspace.js?v=4",
   "samx-syllabus-interactive.js?v=1",
   "samx-aurora.html?v=15",
   "assets/aurora/winter-landscape.webp",
@@ -106,6 +110,10 @@ self.addEventListener("fetch", event => {
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
+    // Only explicitly versioned shell assets may be served cache-first; HTML stays network-first.
+    if(url.searchParams.has('v')&&['script','style'].includes(request.destination)){
+      const cached=await cache.match(request);if(cached)return cached;
+    }
     try {
       const response = await fetch(request, fresh ? {cache:"no-store"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {
