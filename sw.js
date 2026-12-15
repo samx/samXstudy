@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-section-navigation-23";
+const CACHE = "samx-release-2026-12-16-layout-contract-24";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -7,8 +7,8 @@ const FILES = [
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
   "samx-compact-sections.js?v=6",
-  "notes/app.js?v=course-scope-19",
-  "samx-library-scope.js?v=3",
+  "notes/app.js?v=course-scope-20",
+  "samx-library-scope.js?v=4",
   "samx-library-polish.css?v=4",
   "samx-pdf-viewer.js?v=4",
   "syllabus.js?v=1",
@@ -16,12 +16,12 @@ const FILES = [
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=3",
-  "samx-syllabus-interactive.js?v=17",
+  "samx-syllabus-interactive.js?v=18",
   "notes/index.html",
   "notes/content.js?v=20261216-1",
   "notes/visuals.js?v=20261216-1",
-  "samx-unified-polish.css?v=12",
-  "samx-syllabus-interactive.js?v=17",
+  "samx-unified-polish.css?v=13",
+  "samx-syllabus-interactive.js?v=18",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
@@ -73,13 +73,13 @@ const FILES = [
   "samx-xmas.js?v=6",
   "samx-winter.js?v=6",
   "samx-master.js?v=7",
-  "samx-aurora-tools.js?v=28",
-  "samx-aurora.js?v=20",
+  "samx-aurora-tools.js?v=29",
+  "samx-aurora.js?v=21",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
   "samx-workspace.js?v=6",
   "samx-syllabus-interactive.js?v=1",
-  "samx-aurora.html?v=18",
+  "samx-aurora.html?v=19",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
@@ -110,10 +110,7 @@ self.addEventListener("fetch", event => {
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    // Only explicitly versioned shell assets may be served cache-first; HTML stays network-first.
-    if(url.searchParams.has('v')&&['script','style'].includes(request.destination)){
-      const cached=await cache.match(request);if(cached)return cached;
-    }
+    // Online code is always fetched fresh; the exact cached URL is only an offline fallback.
     try {
       const response = await fetch(request, fresh ? {cache:"no-store"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {
