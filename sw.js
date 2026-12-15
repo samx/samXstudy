@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-wordmark-01";
+const CACHE = "samx-release-2026-12-15-frosted-wordmark-02";
 const FILES = [
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
@@ -96,7 +96,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
   if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect('https://samx-papers.vercel.app/pyqs/', 302)); return; }
-  const fresh = request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
+  const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
