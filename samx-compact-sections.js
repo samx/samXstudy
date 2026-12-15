@@ -1,17 +1,8 @@
-/* Preserve disclosure choices across timer/Planner renders; never touches Home. */
-(()=>{'use strict';
-const app=document.getElementById('app');if(!app)return;
-const remembered=new Map();
-const focus=[];
-function fold(n,label,key){if(!n||n.parentElement?.classList.contains('sx-secondary-fold'))return;const d=document.createElement('details');d.className='sx-secondary-fold';d.dataset.sxFold=key;d.open=remembered.get(key)===true;const summary=document.createElement('summary');summary.textContent=label;n.before(d);d.append(summary,n)}
-let previousRoute='';
-function compact(){
- if(route!==previousRoute){remembered.clear();previousRoute=route;}
- if(route==='home'||route==='setup')return;
- if(route==='timer'){for(const [selector,label,key] of focus){const n=app.querySelector(selector);if(!n||n.parentElement?.classList.contains('sx-secondary-fold'))continue;const d=document.createElement('details');d.className='sx-secondary-fold';d.dataset.sxFold=key;d.open=remembered.get(key)===true;const s=document.createElement('summary');s.textContent=label;n.before(d);d.append(s,n);}}
- if(route==='prefs'){const cards=[...app.querySelectorAll(':scope>section.card')];for(const [i,n] of cards.entries()){const label=n.querySelector('h2')?.textContent?.trim();if(label)fold(n,label==='Language'?'Language, theme & font size':label,'prefs-'+i)}}
- if(route==='planner'){for(const [selector,key] of [['.au-editor','planner-editor'],['.au-alltasks','planner-tasks'],['.au-reminders','planner-exams']]){const d=app.querySelector(selector);if(!d)continue;d.dataset.sxFold=key;if(!d.open&&remembered.has(key)&&!(key==='planner-editor'&&editId))d.open=remembered.get(key);}}
-}
-app.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('details[data-sx-fold]')&&d.isConnected)remembered.set(d.dataset.sxFold,d.open)},true);
-const previous=render;render=function(){previous();compact()};compact();
+/* Settings use fixed links and subpages instead of expanding cards. */
+(()=>{'use strict';const original=SCREENS.prefs;
+SCREENS.prefs=()=>{const raw=original();const box=document.createElement('div');box.innerHTML=raw;const cards=[...box.querySelectorAll(':scope>section.card')];if(!cards.length)return raw;
+const match=location.hash.match(/^#prefs\/(\d+)$/);
+if(match){const card=cards[Number(match[1])];return card?'<a class="btn sx-page-back" href="#prefs">← Settings</a>'+card.outerHTML:raw;}
+const grid=document.createElement('div');grid.className='sx-prefs-grid';cards.forEach((card,i)=>{const label=card.querySelector('h2')?.textContent?.trim()||'Settings';const a=document.createElement('a');a.className='sx-pdf-row sx-syl-page-tile';a.href='#prefs/'+i;const icon=document.createElement('span');icon.className='sx-pdf-icon';icon.textContent='⚙';const name=document.createElement('strong');name.className='grow';name.textContent=label;const arrow=document.createElement('span');arrow.textContent='›';a.append(icon,name,arrow);grid.append(a);card.remove()});box.append(grid);return box.innerHTML};
+if(route==='prefs')render();
 })();
