@@ -1663,7 +1663,7 @@ window.addEventListener("samx-sync", () => render());
     parsePath();
     const semester=Number(S.profile?.sem)||1;
     const profileKey=window.SamXLibraryScope.key(S.profile);
-    if(profileKey!==lastProfile){lastProfile=profileKey;scope='my';chosenYear=null;chosenSubject=null;selected=null;expanded=false;}
+    if(profileKey!==lastProfile){lastProfile=profileKey;selected=null;expanded=false;}
     const visible=rows.filter(p=>scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL));
     const slugs=[...new Set(visible.map(p=>p.slug))].sort((a,b)=>label({slug:a}).localeCompare(label({slug:b})));
     const subjectPapers=visible.filter(p=>p.slug===chosenSubject);
@@ -1780,7 +1780,7 @@ window.samxTypeset();
 <script src="samx-page-limits.js?v=2"></script>
 <script src="samx-aurora.js?v=16"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=2"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=4"></script><script src="/samx-topic-priorities.js?v=2"></script><script src="/samx-syllabus-interactive.js?v=6"></script><script src="/samx-compact-sections.js?v=3"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=2"></script><script src="/samx-syllabus-interactive.js?v=6"></script><script src="/samx-compact-sections.js?v=3"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>

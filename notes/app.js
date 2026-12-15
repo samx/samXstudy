@@ -87,9 +87,9 @@ if('ResizeObserver'in window){const updateOffsets=()=>{const top=document.queryS
 function syncMochiUp(){const b=app.querySelector('.mochi-up');if(b)b.hidden=window.scrollY<350;}
 window.addEventListener('storage',e=>{if(e.key!=='mochi-study-v1')return;const before=lastScopeKey;syncCourseScope();if(before!==lastScopeKey&&/^#(?:home|notes)?$/.test(location.hash||'#'))render();});
 window.SamXNotesReset=()=>{filter=window.SamXLibraryScope.profile()?'my':'all';query='';openChapterId=null};
-function syncSharedTheme(){try{const p=JSON.parse(localStorage.getItem('mochi-study-v1')||'{}').prefs;const v=p?.theme;document.documentElement.dataset.theme=v==='dark'||v==='light'?v:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}}
-syncSharedTheme();window.addEventListener('storage',e=>{if(e.key==='mochi-study-v1')syncSharedTheme()});
-window.addEventListener('scroll',syncMochiUp,{passive:true});window.addEventListener('hashchange',()=>{render();syncMochiUp()});render();syncMochiUp();loadAcademicNotes();
+function syncSharedTheme(){try{const p=JSON.parse(localStorage.getItem('mochi-study-v1')||'{}').prefs;const v=p?.theme;document.documentElement.dataset.theme=v==='dark'||v==='light'?v:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.samxLayout=matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches||navigator.userAgentData?.mobile===true?'mobile':'auto'}catch{}}
+syncSharedTheme();addEventListener('resize',syncSharedTheme,{passive:true});window.addEventListener('storage',e=>{if(e.key==='mochi-study-v1')syncSharedTheme()});
+window.addEventListener('scroll',syncMochiUp,{passive:true});window.addEventListener('hashchange',()=>{render();syncMochiUp()});render();syncMochiUp();if(window.parent!==window&&new URLSearchParams(location.search).get('samxEmbed')==='1')parent.postMessage({samxWorkspace:1,action:'ready'},location.origin);loadAcademicNotes();
 
 if(!ownerMode)document.addEventListener('click',e=>{
  if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
