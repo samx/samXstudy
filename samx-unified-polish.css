@@ -290,3 +290,8 @@ html[data-samx-app=study] body.r-timer #app>.sx-simple-music h1{color:#fff!impor
 .sx-simple-music-row:focus-visible{outline:2px solid #fff!important;outline-offset:2px}
 .sx-simple-music [data-au-sound-status]{font-size:12px;min-height:1.25em;color:#fff}
 @media(max-width:680px){html[data-samx-app=study] body.r-timer #app .nf-timer-main{grid-template-columns:1fr}html[data-samx-app=study] body.r-timer #app .nf-combined .nf-preset-grid{grid-template-columns:1fr!important}html[data-samx-app=study] body.r-timer #app .nf-combined .nf-tile{min-height:74px!important}}
+
+/* Explicit layout precedence for the consolidated session and compact music list. */
+html[data-samx-app=study] body.r-timer #app .nf-column>.nf-timer.nf-combined:not(.nf-full){display:flex!important;flex-direction:column!important;align-items:stretch!important}
+html[data-samx-app=study] body.r-timer #app .nf-combined .nf-preset-grid .nf-tile:last-child{grid-column:auto!important;background:linear-gradient(145deg,#f1f9ff,#acd2f0)!important}
+html[data-samx-app=study] body.r-timer:has(.sx-simple-music)>.sx-home-brand-link{display:none!important}
