@@ -166,7 +166,7 @@ const SCREENS = {
     const colleges = u.colleges.map(x=>[x,x]);
     const names = Object.keys(u.courses), program = k => k.split(" ")[0];
     const programs = [...new Set(names.map(program))], branches = names.filter(k=>program(k)===program(draft.course) && k.includes(" "));
-    return `${themeBtn()}<div class="hero">${cat("happy")}<div class="grow"><h1>SamX Study</h1><p>${L("Hi! Choose your study details first.","Hi! Pehle apni padhai ki details chuno.")}</p></div></div>
+    return `${themeBtn()}<div class="hero">${cat("happy")}<div class="grow"><h1><img class="sx-wordmark" src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147" style="display:inline-block!important;width:6.4em!important;height:1.58em!important;max-width:100%;object-fit:contain;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.40))"></h1><p>${L("Hi! Choose your study details first.","Hi! Pehle apni padhai ki details chuno.")}</p></div></div>
     <div class="row"><span class="muted">Language</span>${[["en","English"],["hi","Hinglish"]].map(([v,l])=>`<button type="button" class="btn small" data-act="pref" data-k="lang" data-v="${v}" aria-pressed="${S.prefs.lang===v}">${l}</button>`).join("")}</div>
     <form class="card" data-form="setup">
       <label>${L("Your name","Tumhara naam")}<input id="s-name" data-draft="name" value="${esc(draft.name||"")}" maxlength="30"></label>
