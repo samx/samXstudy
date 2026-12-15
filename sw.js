@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-home-focus-polish-18";
+const CACHE = "samx-release-2026-12-16-home-focus-polish-19";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -20,7 +20,7 @@ const FILES = [
   "notes/index.html",
   "notes/content.js?v=20261216-1",
   "notes/visuals.js?v=20261216-1",
-  "samx-unified-polish.css?v=7",
+  "samx-unified-polish.css?v=8",
   "samx-syllabus-interactive.js?v=14",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
