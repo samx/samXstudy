@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const app=document.getElementById('app');if(!app)return;
 const remembered=new Map();
-const focus=[['.nf-presets','Study modes','focus-modes'],['.nf-sounds','Focus music','focus-music'],['.nf-stats','Progress & statistics','focus-stats']];
+const focus=[['.nf-sounds','Focus music','focus-music']];
 function fold(n,label,key){if(!n||n.parentElement?.classList.contains('sx-secondary-fold'))return;const d=document.createElement('details');d.className='sx-secondary-fold';d.dataset.sxFold=key;d.open=remembered.get(key)===true;const summary=document.createElement('summary');summary.textContent=label;n.before(d);d.append(summary,n)}
 let previousRoute='';
 function compact(){

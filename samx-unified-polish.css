@@ -112,3 +112,42 @@ html[data-samx-app=study] body.r-timer #app>.nf-minimal{background:linear-gradie
 html[data-samx-app=study] body.r-syllabus #app>section.card{background:linear-gradient(145deg,#f3efff,#d4ccfa)!important;box-shadow:inset 0 0 11px white,0 3px 10px #34267d40!important;border:1.5px solid #fff9!important}
 @media(max-width:680px){html[data-samx-app=notes] #app :is(.grid,.unit-list){grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=notes] #app :is(.subject,.unit){min-height:76px!important;padding:10px 12px!important}html[data-samx-app=notes] .reading-layout .chapter{padding:10px 12px!important}html[data-samx-app=study] body.r-timer #app .nf-timer-art{min-height:190px}}
 @media(prefers-reduced-motion:reduce){.sx-mini-toggle{transition:none!important}}
+
+/* Compact high-contrast winter tiles, shared with home. */
+html[data-samx-app=study] body:is(.r-syllabus,.r-pyq,.r-timer),html[data-samx-app=notes] body{background:radial-gradient(ellipse at 53% 43%,#7653c555,transparent 47%),linear-gradient(180deg,#171d60 0%,#3844a9 30%,#615ed4 58%,#8f7ff0 79%,#9786f7 100%) fixed!important}
+html[data-samx-app=study] body:is(.r-syllabus,.r-pyq) #app :is(.sx-section-hero,.sx-pdf-banner){min-height:clamp(100px,9vw,145px)!important;padding:14px 20px!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:not([open]),html[data-samx-app=study] body.r-pyq .sx-pdf-row,html[data-samx-app=notes] #app :is(.subject,.unit){min-height:76px!important;padding:10px 14px!important;border-radius:17px!important;color:#211344!important;box-shadow:inset 0 0 12px #fff9,0 3px 10px #17194d70,0 0 8px #c8bcff55!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card>summary{min-height:42px!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card .bar{height:7px!important;margin:5px 0 0!important;background:#ffffff80!important;box-shadow:inset 0 1px 3px #32225d22}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+1),html[data-samx-app=study] body.r-pyq .sx-pdf-row:nth-child(4n+1),html[data-samx-app=notes] #app :is(.subject,.unit):nth-child(4n+1){background:linear-gradient(145deg,#f1eaff,#c4b0ef)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+2),html[data-samx-app=study] body.r-pyq .sx-pdf-row:nth-child(4n+2),html[data-samx-app=notes] #app :is(.subject,.unit):nth-child(4n+2){background:linear-gradient(145deg,#ecfff6,#a7dfc9)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+3),html[data-samx-app=study] body.r-pyq .sx-pdf-row:nth-child(4n+3),html[data-samx-app=notes] #app :is(.subject,.unit):nth-child(4n+3){background:linear-gradient(145deg,#fff0f5,#edb8d5)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.card:nth-of-type(4n+4),html[data-samx-app=study] body.r-pyq .sx-pdf-row:nth-child(4n+4),html[data-samx-app=notes] #app :is(.subject,.unit):nth-child(4n+4){background:linear-gradient(145deg,#eff8ff,#acd2f0)!important}
+html[data-samx-app=study] body.r-syllabus #app>details.sx-add-subject{background:linear-gradient(145deg,#f2fff9,#b6e8d7)!important;cursor:pointer}
+html[data-samx-app=study] body.r-syllabus #app>details.sx-add-subject>summary::before{display:none!important}
+html[data-samx-app=study] body.r-syllabus #app>details.sx-add-subject>summary::after{display:none!important}
+.sx-add-subject form{margin:12px 0 0!important;gap:8px;flex-wrap:wrap}.sx-add-subject input{flex:1 1 145px;min-width:0}
+.sx-syl-icon,.sx-pdf-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:12px!important}
+.sx-syl-icon svg{width:29px;height:29px;filter:drop-shadow(0 2px 1px #29205c30)}
+.sx-syl-icon[data-subject-icon=chem],.sx-syl-icon[data-subject-icon=wt],.sx-add-icon{color:#137861!important;background:linear-gradient(145deg,#fff,#b8e6d3)!important}
+.sx-syl-icon[data-subject-icon=beee]{color:#ad5c00!important;background:linear-gradient(145deg,#fff8e9,#ffd494)!important}
+.sx-syl-icon[data-subject-icon=physics],.sx-syl-icon[data-subject-icon=iot]{color:#215e9f!important;background:linear-gradient(145deg,#fff,#c0e0fa)!important}
+.sx-syl-icon[data-subject-icon=uhv]{color:#b54278!important;background:linear-gradient(145deg,#fff,#f6cee2)!important}
+html[data-samx-app=study] body.r-syllabus #app>section.sx-syllabus-progress{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:wrap;gap:10px!important;padding:10px 16px!important;min-height:48px!important;color:#211344!important}
+.sx-syllabus-progress>b{font-family:Fredoka,system-ui,sans-serif}.sx-syllabus-progress>strong{color:#592bb2}.sx-syllabus-progress>.bar{flex:1 1 100px;min-width:65px;height:10px!important}.sx-syllabus-progress>small{color:#44385e}
+html[data-samx-app=study] body.r-timer #app>.nf-hero{min-height:96px!important;padding:12px 20px!important}.nf-hero .nf-mascot{width:70px;aspect-ratio:1;object-fit:contain;border-radius:50%}
+html[data-samx-app=study] body.r-timer #app .nf-workspace{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px!important;align-items:start!important}
+html[data-samx-app=study] body.r-timer #app .nf-column{gap:10px!important}
+html[data-samx-app=study] body.r-timer #app .nf-column>.nf-timer{padding:14px!important;gap:10px!important;background:linear-gradient(145deg,#f2eaff,#c8b7ef)!important}
+html[data-samx-app=study] body.r-timer #app .nf-timer-art{min-height:0!important;padding:16px 10px!important;border-radius:15px!important;background:linear-gradient(180deg,#18336a33,#13295777),url('/assets/aurora/winter-landscape.webp') center/cover no-repeat!important}
+.nf-timer-art .nf-ring{width:min(100%,224px)!important;background:conic-gradient(#c4a5ff var(--nf-progress),#8a9ecf99 0)!important;box-shadow:0 0 24px #c4a9ff9c,0 4px 14px #121e4d88!important}
+.nf-timer-art .nf-ring-inner{background:linear-gradient(145deg,#fff,#e2d7ff)!important;box-shadow:inset 0 0 12px white}.nf-clock{color:#25164f!important}
+html[data-samx-app=study] body.r-timer #app .nf-modebar .btn[aria-pressed=true]{background:linear-gradient(145deg,#8658dc,#5830b3)!important;color:#fff!important}
+html[data-samx-app=study] body.r-timer #app .nf-controls .nf-start{min-width:138px;min-height:48px!important;border-radius:99px!important}
+html[data-samx-app=study] body.r-timer #app .nf-controls .nf-round{border-radius:50%!important}
+html[data-samx-app=study] body.r-timer #app .nf-presets{background:linear-gradient(145deg,#f4efff,#d0c4f2)!important;padding:12px!important}
+html[data-samx-app=study] body.r-timer #app .nf-tile{min-height:62px!important;border-radius:14px!important;color:#25164f!important}
+.nf-daily{background:linear-gradient(145deg,#f1fff8,#afe3d1)!important;padding:12px!important;color:#173f37!important}
+.nf-daily-values{display:flex;gap:10px;flex-wrap:wrap}.nf-daily-values>span{flex:1;min-width:100px;display:grid;gap:3px;font-size:12px}.nf-daily-values b{font:600 24px Fredoka,system-ui,sans-serif}
+@media(max-width:900px),(hover:none) and (pointer:coarse){html[data-samx-app=study] body.r-timer #app .nf-workspace{grid-template-columns:minmax(0,1fr)!important}.nf-timer-art .nf-ring{width:min(190px,65vw)!important}}
+@media(max-width:680px){html[data-samx-app=study] body.r-syllabus #app>details.card:not([open]),html[data-samx-app=study] body.r-pyq .sx-pdf-row,html[data-samx-app=notes] #app :is(.subject,.unit){min-height:68px!important;padding:8px 11px!important}}

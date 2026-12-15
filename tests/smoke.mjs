@@ -70,6 +70,7 @@ async function run(label, viewport, mobile) {
       assert.ok((await page.locator('#app').innerText()).trim().length > 0,hash+' renders');
     }
     if(!mobile){assert.ok(await page.locator('#sx-five-top [data-sx-nav="syllabus"]').isVisible());assert.ok(await page.locator('[data-sx-timer-toggle] svg').isVisible());}
+    await page.locator('.nf-presets .nf-tile').first().waitFor({state:'visible'});
     const start = page.locator('#app [data-act="startPause"]').first();
     await start.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mochi-study-v1')).timer.end > Date.now());
@@ -109,7 +110,10 @@ async function run(label, viewport, mobile) {
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
     await page.evaluate(()=>location.hash='syllabus');
     await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
+    const subjectCount=await page.locator('#app>details[data-subject]').count();
+    assert.equal(await page.locator('#app>.sx-add-subject').count(),subjectCount===0||subjectCount%2===1?1:0,'Only odd or empty syllabus gets Add Subject tile');
     const syllabusCard=page.locator('#app>details[data-subject]').first();
+    assert.ok((await syllabusCard.boundingBox()).height<110,'Compact closed subject tile');
     await syllabusCard.locator('summary').first().click();
     await syllabusCard.locator('.sx-syl-unit>summary').first().click();
     assert.equal(await page.locator('.sx-syl-tools,.sx-syl-state,.sx-syl-analysis').count(),0,'No extra syllabus filters or dropdowns');
