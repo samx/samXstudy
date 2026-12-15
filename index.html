@@ -271,8 +271,21 @@ html[data-samx-app=study] body.r-syllabus #app :is(.sx-syl-page-grid,.sx-topic-p
 @media(max-width:420px){html[data-samx-app=study] body.r-syllabus #app .sx-topic-page{padding:10px 12px!important}html[data-samx-app=study] body.r-syllabus #app .sx-topic-row{gap:6px}html[data-samx-app=study] body.r-syllabus #app .sx-topic-row>label{gap:8px}html[data-samx-app=study] body.r-syllabus #app .sx-syl-note{padding:5px 8px!important}}
 @media(prefers-reduced-motion:reduce){html[data-samx-app=study] body.r-syllabus #app :is(.sx-syl-page-grid,.sx-topic-page,.sx-syl-page-tile,.sx-group-check,.sx-syl-note,.sx-compact-meter i){animation:none!important;transition:none!important}}
 </style>
-</head>
-<body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><header id="sx-five-top" class="sx-five-top"><a class="sx-five-brand" href="/#home"><img src="/samx-round-icon.svg" alt=""><img class="sx-wordmark" src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147" style="display:inline-block!important;width:6.4em!important;height:1.58em!important;max-width:100%;object-fit:contain;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.40))"></a><nav aria-label="Main navigation"><a href="/#home" data-sx-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>Home</a><a href="/#syllabus" data-sx-nav="syllabus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Syllabus</a><a href="/#pyq" data-sx-nav="papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l5 5v13H5zM15 3v6h5M8 13h9M8 17h7"/></svg>PYQ</a><a href="/#timer" data-sx-nav="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 1"/></svg>Focus</a></nav><div class="sx-five-clock sx-mini-timer"><a href="/#timer" aria-label="Open focus timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6M12 9v5l3 1"/></svg><span class="sx-mini-text"><small data-sx-timer-mode>Focus · Ready</small><b data-sx-clock>25:00</b></span></a><button type="button" class="sx-mini-toggle" data-sx-timer-toggle aria-label="Start timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.8a1.5 1.5 0 0 0-2.3 1.3v11.8A1.5 1.5 0 0 0 8 19.2l10-5.9a1.5 1.5 0 0 0 0-2.6z" fill="currentColor" stroke="none"/></svg></button></div></header>
+<style id="sx-clean-app-header">
+html[data-samx-app] body>#sx-five-top{display:none!important}
+html[data-samx-app] body>.sx-home-brand-link{display:flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin:10px clamp(12px,2.2vw,30px) 0;padding:0;background:none!important;border:0!important;box-shadow:none!important;text-decoration:none;position:relative;z-index:1}
+.sx-home-brand-link img:first-child{width:30px;height:30px;object-fit:contain}
+.sx-home-brand-link img:last-child{width:110px;height:auto;object-fit:contain}
+html[data-samx-app] body>.sx-home-brand-link:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:5px}
+html[data-samx-app=study] body.r-home>.sx-home-brand-link,html[data-samx-app=study] body.r-setup>.sx-home-brand-link,html[data-samx-app] body:has(.sx-zen)>.sx-home-brand-link,html[data-sx-reader-full] body>.sx-home-brand-link,html.sx-reader-active body>.sx-home-brand-link{display:none!important}
+@media print{html[data-samx-app] body>.sx-home-brand-link{display:none!important}}
+</style><style id="sx-readable-syllabus-banner">
+html[data-samx-app=study] body.r-syllabus #app .sx-section-hero{background:linear-gradient(90deg,rgba(10,28,68,.92),rgba(15,42,86,.78) 43%,rgba(15,42,86,.12) 80%),url('/assets/aurora/winter-landscape.webp') center/cover no-repeat!important}
+html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow h1{color:#fff!important;text-shadow:0 2px 5px #091b42!important;font-weight:600!important}
+html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow p{color:#f5f8ff!important;text-shadow:0 1px 4px #091b42!important;font-weight:700!important;font-size:clamp(.85rem,1.35vw,1.05rem)!important;line-height:1.4}
+html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow .sx-library-wordmark,html[data-samx-app=study] body.r-pyq #app .sx-pdf-banner .grow .sx-library-wordmark{display:none!important}
+</style></head>
+<body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="SamX Study — Home"><img src="/samx-round-icon.svg" alt=""><img src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147"></a>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
@@ -1713,7 +1726,7 @@ window.addEventListener("samx-sync", () => render());
   }
   const url=p=>base+'/public/pyqs/'+encodeURIComponent(p.name);
   const label=p=>subjectsBySlug[p.slug]||p.slug.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
-  const variant=p=>p.variant==='original'?'Original PDF':'Themed PDF · '+p.variant.replace(/-/g,' ');
+  const variant=p=>p.variant==='original'?'Original PDF':p.variant.replace(/-/g,' ');
   const btn=(action,text,value='')=>'<button type="button" class="btn small" data-pdf-action="'+action+'" data-pdf-value="'+esc(value)+'">'+text+'</button>';
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6m-6 4h6"/></svg>';
   let lastPath="";
@@ -1741,12 +1754,12 @@ window.addEventListener("samx-sync", () => render());
     else if(chosenSubject===null){
       body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<a class="sx-pdf-row sx-balance-add" href="#syllabus/add"><span class="sx-pdf-icon">＋</span><span class="grow"><strong>Add Subject</strong><small>Customize syllabus · PDFs not created</small></span><span>›</span></a>':'')+'</div>'+more(slugs);
     }else if(chosenYear===null){
-      body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><p class="muted">Choose an exam year</p><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' PDF files',icon)).join('')+'</div>'+more(ys);
+      body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' PDF files',icon)).join('')+'</div>'+more(ys);
     }else{
       const papers=subjectPapers.filter(p=>p.year===chosenYear);
       body=btn('years','← All years')+'<h2>'+esc(label({slug:chosenSubject}))+' · '+chosenYear+'</h2><div class="sx-pdf-grid sx-pdf-docs">'+limit(papers).map(p=>row('open',p.name,months[p.month]+' '+p.year+(p.code==='unknown'?'':' · '+p.code),variant(p)+(scope==='all'?' · Sem '+p.sem:''),icon)).join('')+'</div>'+more(papers);
     }
-    return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · Semester '+semester):'All available courses & semesters')+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div><p class="muted sx-pdf-footnote">Themed study copies · older schemes may differ.</p></section>';
+    return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · Semester '+semester):'All available courses & semesters')+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div></section>';
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('[data-pdf-action]');if(!b||route!=='pyq')return;
@@ -1841,7 +1854,7 @@ window.samxTypeset();
 <script src="samx-page-limits.js?v=2"></script>
 <script src="samx-aurora.js?v=18"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=13"></script><script src="/samx-compact-sections.js?v=5"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=14"></script><script src="/samx-compact-sections.js?v=5"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>
