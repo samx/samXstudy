@@ -231,7 +231,7 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .done{text-decoratio
 @media(max-width:760px){html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)}}
 html[data-samx-app=study][data-samx-layout=mobile] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app,html[data-samx-app=study][data-samx-layout=mobile] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:400px){html[data-samx-app=study] body.r-syllabus #app>details.card>summary{font-size:1rem;gap:6px}html[data-samx-app=study] body.r-syllabus #app>details.card>summary::before{width:28px;height:28px;flex-basis:28px;background-size:22px}html[data-samx-app=study] body.r-setup #app .two{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=6">
+</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=7">
 <style id="sx-syllabus-depth">
 /* Scoped to the syllabus; same soft pastel palette as the home/library surfaces. */
 html[data-samx-app=study] body.r-syllabus #app .sx-syl-page-grid{gap:16px!important}
@@ -277,7 +277,7 @@ html[data-samx-app] body>.sx-home-brand-link{display:flex;align-items:center;gap
 .sx-home-brand-link img:first-child{width:30px;height:30px;object-fit:contain}
 .sx-home-brand-link img:last-child{width:110px;height:auto;object-fit:contain}
 html[data-samx-app] body>.sx-home-brand-link:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:5px}
-html[data-samx-app=study] body.r-home>.sx-home-brand-link,html[data-samx-app=study] body.r-setup>.sx-home-brand-link,html[data-samx-app] body:has(.sx-zen)>.sx-home-brand-link,html[data-sx-reader-full] body>.sx-home-brand-link,html.sx-reader-active body>.sx-home-brand-link{display:none!important}
+html[data-samx-app=study] body.r-home>.sx-home-brand-link,html[data-samx-app=study] body.r-setup>.sx-home-brand-link,html[data-samx-app] body:has(.sx-zen)>.sx-home-brand-link,html[data-samx-app] body:has(.nf-minimal)>.sx-home-brand-link,html[data-sx-reader-full] body>.sx-home-brand-link,html.sx-reader-active body>.sx-home-brand-link{display:none!important}
 @media print{html[data-samx-app] body>.sx-home-brand-link{display:none!important}}
 </style><style id="sx-readable-syllabus-banner">
 html[data-samx-app=study] body.r-syllabus #app .sx-section-hero{background:linear-gradient(90deg,rgba(10,28,68,.92),rgba(15,42,86,.78) 43%,rgba(15,42,86,.12) 80%),url('/assets/aurora/winter-landscape.webp') center/cover no-repeat!important}
@@ -1752,7 +1752,7 @@ window.addEventListener("samx-sync", () => render());
     else if(!loaded||loading)body='<p role="status" class="muted">Loading question papers…</p>';
     else if(!visible.length)body='<p class="muted">'+(scope==='my'&&!mapped.length?'No verified syllabus mapping is available for this course and semester.':'No matching PDFs have been published yet.')+'</p>'+(scope==='my'?btn('scope','Browse all available papers','all'):'');
     else if(chosenSubject===null){
-      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<a class="sx-pdf-row sx-balance-add" href="#syllabus/add"><span class="sx-pdf-icon">＋</span><span class="grow"><strong>Add Subject</strong><small>Customize syllabus · PDFs not created</small></span><span>›</span></a>':'')+'</div>'+more(slugs);
+      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<button type="button" class="sx-pdf-row sx-balance-add" data-pdf-action="scope" data-pdf-value="'+(scope==='my'?'all':'my')+'"><span class="sx-pdf-icon">⋯</span><span class="grow"><strong>More</strong><small>'+(scope==='my'?'All available papers':'My course papers')+'</small></span><span>›</span></button>':'')+'</div>'+more(slugs);
     }else if(chosenYear===null){
       body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' PDF files',icon)).join('')+'</div>'+more(ys);
     }else{
@@ -1850,9 +1850,9 @@ window.samxTypeset();
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="samx-aurora-tools.js?v=23"></script>
+<script src="samx-aurora-tools.js?v=24"></script>
 <script src="samx-page-limits.js?v=2"></script>
-<script src="samx-aurora.js?v=18"></script>
+<script src="samx-aurora.js?v=19"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
 <script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=14"></script><script src="/samx-compact-sections.js?v=5"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
