@@ -69,8 +69,18 @@ async function run(label, viewport, mobile) {
       await page.waitForFunction(h => document.body.classList.contains('r-'+h),hash);
       assert.ok((await page.locator('#app').innerText()).trim().length > 0,hash+' renders');
     }
-    if(!mobile){assert.ok(await page.locator('#sx-five-top [data-sx-nav="syllabus"]').isVisible());assert.ok(await page.locator('[data-sx-timer-toggle] svg').isVisible());}
+    if(!mobile){assert.equal(await page.locator('#sx-five-top nav [data-sx-nav]').count(),4);assert.ok(await page.locator('#sx-five-top [data-sx-nav="syllabus"]').isVisible());assert.ok(await page.locator('[data-sx-timer-toggle] svg').isVisible());}
     await page.locator('.nf-presets .nf-tile').first().waitFor({state:'visible'});
+    await page.locator('[data-act="sxMusic"]').click();
+    await page.waitForFunction(()=>location.hash==='#timer/music');
+    await page.locator('[data-au-sound="midnight-focus"]').click();
+    await page.waitForFunction(()=>location.hash==='#timer/music/midnight-focus');
+    await page.locator('[data-au-track]').first().waitFor({state:'visible'});
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#timer/music');
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#timer');
+
     const start = page.locator('#app [data-act="startPause"]').first();
     await start.click();
     await page.waitForFunction(() => JSON.parse(localStorage.getItem('mochi-study-v1')).timer.end > Date.now());
@@ -126,6 +136,7 @@ async function run(label, viewport, mobile) {
     await page.evaluate(()=>window.samxWorkspace.navigate('/notes/#notes'));
     const notes=page.frameLocator('#sx-workspace iframe');
     await notes.locator('.subject').first().waitFor({state:'visible'});
+    assert.equal(await notes.locator('.sx-preview-more').count(),0,'Notes show full library without More');
     await notes.locator('.subject').first().click();
     await page.waitForFunction(()=>decodeURIComponent(location.hash).includes('#subject/'));
     await notes.locator('.unit[href]').first().click();

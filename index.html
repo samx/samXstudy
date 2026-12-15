@@ -1679,7 +1679,7 @@ window.addEventListener("samx-sync", () => render());
     else if(!loaded||loading)body='<p role="status" class="muted">Loading question papers…</p>';
     else if(!visible.length)body='<p class="muted">'+(scope==='my'&&!mapped.length?'No verified syllabus mapping is available for this course and semester.':'No matching PDFs have been published yet.')+'</p>'+(scope==='my'?btn('scope','Browse all available papers','all'):'');
     else if(chosenSubject===null){
-      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<a class="sx-pdf-row sx-balance-add" href="#syllabus/add"><span class="sx-pdf-icon">＋</span><span class="grow"><strong>Add Subject</strong><small>Customize your syllabus</small></span><span>›</span></a>':'')+'</div>'+more(slugs);
+      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<a class="sx-pdf-row sx-balance-add" href="#syllabus/add"><span class="sx-pdf-icon">＋</span><span class="grow"><strong>Add Subject</strong><small>Customize syllabus · PDFs not created</small></span><span>›</span></a>':'')+'</div>'+more(slugs);
     }else if(chosenYear===null){
       body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><p class="muted">Choose an exam year</p><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' PDF files',icon)).join('')+'</div>'+more(ys);
     }else{
@@ -1777,11 +1777,11 @@ window.samxTypeset();
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="samx-aurora-tools.js?v=21"></script>
+<script src="samx-aurora-tools.js?v=22"></script>
 <script src="samx-page-limits.js?v=2"></script>
 <script src="samx-aurora.js?v=18"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=2"></script><script src="/samx-syllabus-interactive.js?v=9"></script><script src="/samx-compact-sections.js?v=5"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=2"></script><script src="/samx-syllabus-interactive.js?v=10"></script><script src="/samx-compact-sections.js?v=5"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>

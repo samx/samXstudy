@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-clickable-library-11";
+const CACHE = "samx-release-2026-12-16-clickable-library-12";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -7,7 +7,7 @@ const FILES = [
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
   "samx-compact-sections.js?v=5",
-  "notes/app.js?v=course-scope-15",
+  "notes/app.js?v=course-scope-16",
   "samx-library-scope.js?v=1",
   "samx-library-polish.css?v=4",
   "samx-pdf-viewer.js?v=4",
@@ -16,12 +16,12 @@ const FILES = [
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=2",
-  "samx-syllabus-interactive.js?v=9",
+  "samx-syllabus-interactive.js?v=10",
   "notes/index.html",
   "notes/content.js?v=20261216-1",
   "notes/visuals.js?v=20261216-1",
   "samx-unified-polish.css?v=5",
-  "samx-syllabus-interactive.js?v=9",
+  "samx-syllabus-interactive.js?v=10",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
@@ -73,7 +73,7 @@ const FILES = [
   "samx-xmas.js?v=6",
   "samx-winter.js?v=6",
   "samx-master.js?v=7",
-  "samx-aurora-tools.js?v=21",
+  "samx-aurora-tools.js?v=22",
   "samx-aurora.js?v=18",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
