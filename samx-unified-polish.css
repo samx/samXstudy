@@ -364,3 +364,5 @@ html[data-samx-app=notes] #app:not([data-sx-chapter]) .chapter{min-height:76px!i
 html[data-samx-app=notes] #app:not([data-sx-chapter]) .chapter .sx-chapter-fold>summary::after{content:'›';margin-left:auto;font-size:22px}
 @media print{html[data-samx-app=notes] #app[data-sx-chapter] .chapter:not(.sx-chapter-current){display:block!important}}
 @media(max-width:680px){html[data-samx-app=study] #app .sx-prefs-grid,html[data-samx-app=study] #app .sx-planner-links{grid-template-columns:minmax(0,1fr)!important}}
+
+html[data-samx-app] body :where(*):not(input):not(textarea):not([contenteditable=true]):not([contenteditable=true] *){user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
