@@ -939,13 +939,15 @@ function fromPapersRepo(o){
   }catch(e){ return null; }}).filter(Boolean);
   return {papers, dates:Array.isArray(o&&o.dates)?o.dates:[]};
 }
+async function sxAcademicRead(key){const url=new URL('https://utdhcnorhewzrhpvnnma.supabase.co/rest/v1/academic_content');url.searchParams.set('select','payload');url.searchParams.set('key','eq.'+key);const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5000);try{const r=await fetch(url,{headers:{apikey:'sb_publishable_aAV6GPum1YYUoaxm1b-pTw_m6dxT-16'},cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('Content unavailable');const rows=await r.json();return Array.isArray(rows)&&rows.length===1?rows[0].payload:null;}finally{clearTimeout(timer)}}
+async function sxContentOrFile(key,path,validate){let data=await sxAcademicRead(key).catch(()=>null);if(data&&validate(data))return data;return fetch(path,{cache:'no-store'}).then(r=>r.ok?r.json():null)}
 function loadShared(){
   if(!location.protocol.startsWith("http") || !document.querySelector('link[rel="manifest"]')) return;
   lib.loading=true;
-  const own=fetch("library.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(o=>{
+  const own=sxContentOrFile('study_library','library.json',o=>Array.isArray(o.papers)&&o.syllabus&&typeof o.syllabus==='object'&&!Array.isArray(o.syllabus)).then(o=>{
     if(o){ const c=cleanLib(o); lib.shared={papers:c.papers.filter(p=>p.status==="published"), syllabus:c.syllabus}; }
   }).catch(()=>{ lib.msg=L("The shared library could not be loaded.","Shared library load nahi ho payi."); });
-  const remote=fetch(PAPERS_LIB_URL,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const remote=sxContentOrFile('papers',PAPERS_LIB_URL,o=>o.version==='visual-source-v1'&&Array.isArray(o.papers)).catch(()=>null);
   Promise.all([own,remote]).then(([,r])=>{
     if(!r){ lib.remote={ok:false}; return; } const c=fromPapersRepo(r), ids=new Set(lib.shared.papers.map(p=>p.id)); lib.remote={ok:true,n:c.papers.length,d:c.dates.length};
     lib.shared.papers.push(...c.papers.filter(p=>!ids.has(p.id)));
@@ -1614,7 +1616,7 @@ window.addEventListener("samx-sync", () => render());
   ACTIONS.sxDateCancel=dateGuard(()=>{dateEdit=null;});
   ACTIONS.sxDateDel=dateGuard(el=>{if(confirm('Remove this exam?')){const d=publicDates();writeDates({...d,rows:d.rows.filter(x=>x.id!==el.dataset.id)});if(dateEdit?.id===el.dataset.id)dateEdit=null;}});
   ACTIONS.sxDateExport=dateGuard(()=>{const blob=new Blob([JSON.stringify(publicDates(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='datesheet.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
-  if(location.protocol.startsWith('http'))fetch('datesheet.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){sharedDates=cleanDates(d);if(winterRemoteDates.length)window.samxRemoteDates(winterRemoteDates);if(['home','datesheet'].includes(route))render();}}).catch(()=>{});
+  if(location.protocol.startsWith('http'))sxContentOrFile('datesheet','datesheet.json',o=>Array.isArray(o.rows)).then(d=>{if(d){sharedDates=cleanDates(d);if(winterRemoteDates.length)window.samxRemoteDates(winterRemoteDates);if(['home','datesheet'].includes(route))render();}}).catch(()=>{});
 })();
 loadShared();
 window.addEventListener("hashchange", go);
@@ -1631,7 +1633,7 @@ applyLook(); go(); tick();
 /* SamX Study: optional login + cloud sync (Firebase). Login zaruri nahi.
    Jab tak js/config.js me firebase null hai, Settings me login card "coming soon" dikhata hai.
    Setup README.md me likha hai. */
-const FIREBASE_CONFIG = (window.SAMX_CONFIG || {}).firebase || null;
+const FIREBASE_CONFIG = null; // Student cloud sync intentionally disabled.
 const api = window.SamxSync = { enabled:false, user:null };
 const ping = () => window.dispatchEvent(new Event("samx-sync"));
 if (FIREBASE_CONFIG) {
