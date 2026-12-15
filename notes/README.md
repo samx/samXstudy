@@ -6,6 +6,6 @@ The reader provides subject/unit/chapter browsing, English/Hinglish explanations
 
 ## Edit and validate
 
-Update `content.js` and matching `content-backup.json` / `samx-notes-backup.json` after reviewing academic content. Run `node notes/check-release.mjs` from the main repository root. Run a local static server at the repository root and open `/notes/`. Verify direct access and embedded navigation from Study.
+Update `content.js` and matching `content-backup.json` after reviewing academic content. Run `node notes/check-release.mjs` from the main repository root. Run a local static server at the repository root and open `/notes/`. Verify direct access and embedded navigation from Study.
 
 Owner Studio flags are not authentication. Local edits may take precedence over published data; export them before changing the catalogue or storage schema. Preserve source attribution and local MathJax license. The 471-topic release migrates exact-title chapter matches and unit bookmarks; old unmatched chapter records remain in legacy browser storage. Supabase academic_content notes_* payloads must carry the same edition. Content is independent revision material; verify against official university sources.

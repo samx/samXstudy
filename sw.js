@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-bilingual-471-v1";
+const CACHE = "samx-release-2026-12-16-cleanup-v1";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -12,7 +12,6 @@ const FILES = [
   "samx-library-polish.css?v=4",
   "samx-pdf-viewer.js?v=4",
   "syllabus.js?v=1",
-  "notes/samx-preview-limits.js?v=3",
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=4",
@@ -22,7 +21,6 @@ const FILES = [
   "notes/content.js?v=bilingual-471-v1",
   "notes/visuals.js?v=20261216-1",
   "samx-unified-polish.css?v=14",
-  "samx-syllabus-interactive.js?v=18",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
