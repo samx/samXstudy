@@ -31,5 +31,11 @@ test("service worker precache paths", () => {
   if (!match) throw Error("Missing FILES manifest");
   for (const item of JSON.parse(match[1])) exists(item.split("?")[0]);
 });
+test("shared course library scope",()=>{
+ const sandbox={window:{}};vm.runInNewContext(read("syllabus.js"),sandbox);vm.runInNewContext(read("samx-library-scope.js"),sandbox);
+ const {SamXLibraryScope:a,SYLLABUS:s}=sandbox.window;const ds={course:"B.Tech CSE (Data Science)",sem:1},core={course:"B.Tech CST",sem:1},bca={course:"BCA",sem:1};
+ const check=(value,expected)=>{if(value!==expected)throw Error("Scope mismatch")};
+ check(a.paperMatches({slug:"chemistry",sem:1},ds,s),true);check(a.paperMatches({slug:"chemistry",sem:1},core,s),false);check(a.paperMatches({slug:"maths-i",sem:1},bca,s),false);check(a.paperMatches({slug:"maths-i",sem:2},core,s),false);check(a.noteMatches({id:"physics",semester:1},core,s),true);check(a.noteMatches({id:"physics",semester:1},ds,s),false);
+});
 console.log(failures ? failures + " checks failed." : "All static checks passed.");
 process.exitCode = failures ? 1 : 0;

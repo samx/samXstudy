@@ -1,0 +1,25 @@
+/* Shared responsive library surfaces. Keep the existing Fredoka/Balsamiq theme and palette. */
+html[data-samx-app] :is(.sx-pdf-shell,.sx-pdf-list,.sx-pdf-grid,.sx-pdf-reader,.sx-pdf-controls){min-width:0;max-width:100%}
+html[data-samx-app=study] body.r-pyq #app{display:block!important;min-width:0;width:100%}
+html[data-samx-app=study] body.r-pyq .wrap{max-width:1220px!important;width:100%;min-width:0}
+.sx-pdf-shell{width:100%;max-width:1100px!important;margin:0 auto;display:grid;gap:clamp(12px,2vw,22px);color:var(--sx-ink,var(--ink))}
+.sx-pdf-banner{display:flex;align-items:center;gap:16px;padding:clamp(18px,3vw,30px);border:1px solid var(--sx-line,var(--line));border-radius:24px;background:linear-gradient(125deg,var(--sx-t2,var(--lav)),var(--sx-t5,var(--mint)));box-shadow:var(--sx-shadow);overflow:hidden}
+.sx-pdf-banner h1{font-size:clamp(1.6rem,3vw,2.5rem);margin:5px 0}.sx-pdf-banner p{color:var(--sx-muted,var(--muted));overflow-wrap:anywhere}.sx-pdf-banner img{width:clamp(56px,8vw,94px);height:auto;flex:none}
+.sx-pdf-eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--sx-muted,var(--muted))}
+.sx-pdf-controls{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sx-pdf-shell .btn{min-height:44px;max-width:100%;white-space:normal;text-align:center;background:var(--sx-surface,var(--card));color:var(--sx-ink,var(--ink));border-color:var(--sx-line,var(--line))}
+.sx-pdf-shell .btn[aria-pressed=true],.sx-pdf-shell .btn.main{background:var(--sx-t2,var(--lav));border-color:var(--sx-accent,var(--accent));color:var(--sx-ink,var(--ink))}
+.sx-pdf-list,.sx-pdf-reader{display:grid;gap:12px;padding:clamp(12px,2vw,20px);background:var(--sx-surface,var(--card));border:1px solid var(--sx-line,var(--line));border-radius:22px;box-shadow:var(--sx-shadow)}
+.sx-pdf-list>.btn{justify-self:start}.sx-pdf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sx-pdf-row{width:100%;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--sx-line,var(--line));border-radius:16px;background:var(--sx-surface,var(--card));color:var(--sx-ink,var(--ink));padding:14px;font:inherit;cursor:pointer;min-height:78px;box-shadow:0 3px 10px #5140780a}
+.sx-pdf-row:hover,.sx-pdf-row:focus-visible{background:var(--sx-t2,var(--lav))}.sx-pdf-row strong{display:block;overflow-wrap:anywhere;line-height:1.25}.sx-pdf-row small{display:block;color:var(--sx-muted,var(--muted));font-size:.78rem;margin-top:5px;overflow-wrap:anywhere}
+.sx-pdf-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:13px;background:var(--sx-t2,var(--lav));color:var(--sx-accent,var(--accent));font-size:1.55rem}
+.sx-pdf-row:nth-child(4n+2) .sx-pdf-icon{background:var(--sx-t1,var(--mint))}.sx-pdf-row:nth-child(4n+3) .sx-pdf-icon{background:var(--sx-t3,var(--pink))}.sx-pdf-row:nth-child(4n+4) .sx-pdf-icon{background:var(--sx-t5,var(--lav))}
+.sx-pdf-reader iframe{width:100%;height:72vh;height:72dvh;min-height:320px;display:block;border:1px solid var(--sx-line,var(--line));border-radius:12px;background:white}
+.sx-pdf-reader:fullscreen{width:100%;height:100%;max-width:none;border-radius:0;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:auto;background:var(--sx-surface,var(--card));color:var(--sx-ink,var(--ink))}
+.sx-pdf-reader:fullscreen iframe{height:100%;min-height:0}.sx-pdf-reader:fullscreen p:last-child{display:none}.sx-pdf-footnote{font-size:.78rem;line-height:1.5}
+html[data-samx-app=notes] :is(.filters,.grid,.subject,.ax-note-copy,.reading-layout){min-width:0}html[data-samx-app=notes] .subject :is(h3,small){overflow-wrap:anywhere}
+html[data-samx-app] .sx-five-top nav a{min-width:0}html[data-samx-app] .sx-five-top{max-width:100%}
+@media(max-width:680px){.sx-pdf-grid{grid-template-columns:minmax(0,1fr)}.sx-pdf-banner{border-radius:18px}.sx-pdf-row{min-height:72px;padding:12px}.sx-pdf-reader iframe{height:60dvh;min-height:280px}.sx-pdf-reader .row{flex-wrap:wrap}.sx-pdf-controls .row{flex-wrap:wrap}html[data-samx-app=notes] .filters{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:8px}html[data-samx-app=notes] .filters>*{width:100%;min-width:0}}
+html[data-samx-layout=mobile] .sx-pdf-grid{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){.sx-pdf-shell *{transition:none!important;animation:none!important}}

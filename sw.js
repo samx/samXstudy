@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-native-pdf-01";
+const CACHE = "samx-release-2026-12-15-course-library-02";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -7,7 +7,10 @@ const FILES = [
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
   "samx-compact-sections.js?v=2",
-  "notes/app.js?v=aurora-master-11",
+  "notes/app.js?v=course-scope-12",
+  "samx-library-scope.js?v=1",
+  "samx-library-polish.css?v=1",
+  "syllabus.js?v=1",
   "notes/samx-preview-limits.js?v=2",
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
