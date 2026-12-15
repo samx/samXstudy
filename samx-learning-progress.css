@@ -1,0 +1,8 @@
+/* Syllabus completion and contextual AI controls. */
+html[data-samx-app=study] #app .sx-topic-row:is(.sx-topic-complete,.sx-notes-complete){border:1px solid #65c7a6!important;border-radius:14px!important;background:linear-gradient(145deg,#e6fff0,#c7ebdf)!important;box-shadow:inset 0 0 10px #fff9,0 0 12px #48d5a65c,0 3px 0 #6db99988!important;color:#174b3d!important;transition:box-shadow .24s,background .24s}
+html[data-samx-app=study] #app .sx-topic-row:is(.sx-topic-complete,.sx-notes-complete) .sx-topic-title{color:#174b3d!important}
+html[data-samx-app=study] #app .sx-syl-ai{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:5px 10px;border:1px solid #c1a9e9;border-radius:10px;background:linear-gradient(145deg,#faf2ff,#e2d5f7);color:#5c3b9a;font:700 12px Nunito,sans-serif;text-decoration:none;box-shadow:inset 0 1px 3px #fff,0 2px 3px #39235322;transition:transform .16s}
+html[data-samx-app=study] #app .sx-syl-ai:hover{transform:translateY(-2px)}
+html[data-samx-app=study] #app .sx-note-done-label{color:#167b59;font-weight:900}
+html[data-samx-app=study] #app .sx-syl-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html[data-samx-app=study] #app .sx-syl-ai,html[data-samx-app=study] #app .sx-topic-row{transition:none!important}}

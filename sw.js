@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-reader-2";
+const CACHE = "samx-release-2026-12-16-reader-3";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -7,9 +7,11 @@ const FILES = [
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
   "samx-compact-sections.js?v=6",
-  "notes/app.js?v=reader-2",
-  "notes/rich-notes.js?v=reader-2",
-  "notes/reader.css?v=reader-2",
+  "notes/app.js?v=reader-3",
+  "notes/rich-notes.js?v=reader-3",
+  "notes/reader.css?v=reader-3",
+  "samx-learn-ai.js?v=1",
+  "samx-learning-progress.css?v=1",
   "samx-library-scope.js?v=4",
   "samx-library-polish.css?v=4",
   "samx-pdf-viewer.js?v=4",
@@ -18,13 +20,13 @@ const FILES = [
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=4",
-  "samx-syllabus-interactive.js?v=18",
+  "samx-syllabus-interactive.js?v=19",
   "notes/index.html",
   "notes/style.css?v=bilingual-471-v1",
   "notes/content.js?v=bilingual-471-v1",
-  "notes/visuals.js?v=reader-2",
+  "notes/visuals.js?v=reader-3",
   "samx-unified-polish.css?v=14",
-  "samx-syllabus-interactive.js?v=18",
+  "samx-syllabus-interactive.js?v=19",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
