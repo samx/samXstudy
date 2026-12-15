@@ -231,7 +231,7 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .done{text-decoratio
 @media(max-width:760px){html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)}}
 html[data-samx-app=study][data-samx-layout=mobile] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app,html[data-samx-app=study][data-samx-layout=mobile] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:400px){html[data-samx-app=study] body.r-syllabus #app>details.card>summary{font-size:1rem;gap:6px}html[data-samx-app=study] body.r-syllabus #app>details.card>summary::before{width:28px;height:28px;flex-basis:28px;background-size:22px}html[data-samx-app=study] body.r-setup #app .two{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=11">
+</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=12">
 <style id="sx-syllabus-depth">
 /* Scoped to the syllabus; same soft pastel palette as the home/library surfaces. */
 html[data-samx-app=study] body.r-syllabus #app .sx-syl-page-grid{gap:16px!important}
@@ -764,7 +764,7 @@ const ACTIONS = {
   pref:el=>{ S.prefs[el.dataset.k]=el.dataset.v; applyLook(); },
   askReset:()=>{ askReset=true; },
   noReset:()=>{ askReset=false; },
-  doReset:()=>{ try{localStorage.removeItem(KEY);}catch(e){} S=structuredClone(DEFAULTS); askReset=false; applyLook(); location.hash="setup"; }
+  doReset:()=>{ try{localStorage.removeItem(KEY);}catch(e){} S=structuredClone(DEFAULTS); askReset=false; applyLook(); window.sxSectionGo("#setup"); }
 };
 document.addEventListener("click", e=>{
   const el=e.target.closest("[data-act]");
@@ -815,7 +815,7 @@ document.addEventListener("submit", e=>{
     const {program, other, ...rest} = draft;
     S.profile={...rest, sem:+draft.sem, year:+draft.year};
     
-    save(); if(location.hash==="#home") go(); else location.hash="home";
+    save(); if(location.hash==="#home") go(); else window.sxSectionGo("#home");
     return;
   }
   const clean = v => v.trim();
@@ -1626,7 +1626,7 @@ window.addEventListener("samx-sync", () => render());
   const oldRender=render; render=function(){S.prefs.admin=owner;oldRender();const root=$('#app');if(!root)return;const tabs=root.querySelector('.tabs');if(tabs){const a=tabs.querySelector('a[href="#pyq-manage"]');if(!owner)a?.remove();else if(a){a.textContent='⚙ Studio';a.classList.add('sx-owner-link');}}};
   const oldManage=SCREENS['pyq-manage']; SCREENS['pyq-manage']=()=>owner?oldManage().replace(/<section class="card"><div class="item"><label><input type="checkbox" data-pref="admin"[\s\S]*?<\/section>/,'<section class="card"><p class="muted">Owner tools are local. Export library.json and push it to publish.</p><button class="btn small" data-act="sxExitOwner">Exit owner mode</button></section>'):head('PYQ Studio')+'<section class="card"><p>Student view. Browse published papers.</p><a class="btn" href="#pyq">Back to papers</a></section>';
   const oldPrefs=SCREENS.prefs;SCREENS.prefs=()=>oldPrefs()+(owner?'<section class="card"><h2>Owner tools</h2><a class="btn main" href="#pyq-manage">Open PYQ Studio</a><button class="btn" data-act="sxExitOwner">Exit owner mode</button></section>':'');
-  ACTIONS.sxExitOwner=()=>{owner=false;S.prefs.admin=false;try{localStorage.removeItem(ownerKey);}catch(e){}location.hash='pyq';};
+  ACTIONS.sxExitOwner=()=>{owner=false;S.prefs.admin=false;try{localStorage.removeItem(ownerKey);}catch(e){}window.sxSectionGo('#pyq');};
   const item=(no,marks=0)=>({id:uid(),no:String(no),text:'',marks, tags:{imp:'',types:[],pattern:[],topics:[]}});
   const question=(no,marks=0,or=false)=>({...item(no,marks),or,subs:[]});
   const section=title=>({id:uid(),title,questions:[]});
@@ -1869,7 +1869,7 @@ window.samxTypeset();
 const read=()=>location.hash||'#home';
 const kind=h=>h.startsWith('#workspace/notes')?'notes':h.slice(1).split('/')[0]||'home';
 const base=h=>kind(h)==='notes'?NR:'#'+kind(h);
-function lineage(h){const root=base(h);if(h===root)return [root];if(kind(h)==='notes'){let a;try{a=decodeURIComponent(h.split('/').slice(2).join('/')).split('/')}catch{return [root,h]}const n=v=>'#workspace/notes/'+encodeURIComponent(v);if(a[0]==='#read'&&a.length>=3)return [root,n('#subject/'+a[1]),n(a.slice(0,3).join('/')),...(a.length>3?[h]:[])];return [root,h]}return h.split('/').map((_,i,a)=>a.slice(0,i+1).join('/')).filter(x=>x!=='#pyq/my'||x===h)}
+function lineage(h){const root=base(h);if(h===root)return [root];if(kind(h)==='notes'){let a;try{a=decodeURIComponent(h.split('/').slice(2).join('/')).split('/')}catch{return [root,h]}const n=v=>'#workspace/notes/'+encodeURIComponent(v);if(a[0]==='#read'&&a.length>=3)return [root,n('#subject/'+a[1]),n(a.slice(0,3).join('/')),...(a.length>3?[h]:[])];return [root,h]}return h.split('/').map((_,i,a)=>a.slice(0,i+1).join('/')).filter(x=>(x!=='#pyq/my'||x===h)&&x!=='#syllabus/subject')}
 let active=read(),stack=lineage(active),guard=!!H.state?.[M],leaving=false;
 if(guard){active=base(active);stack=[active];H.replaceState({[M]:1},'',active)}
 function emit(old){dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}))}
@@ -1886,7 +1886,7 @@ addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.m
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="samx-aurora-tools.js?v=27"></script>
+<script src="samx-aurora-tools.js?v=28"></script>
 <script src="samx-page-limits.js?v=2"></script>
 <script src="samx-aurora.js?v=20"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
