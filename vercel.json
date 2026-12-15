@@ -59,12 +59,12 @@
   "redirects": [
     {
       "source": "/smart-pyq",
-      "destination": "https://samx-papers.vercel.app/pyqs/",
+      "destination": "/#pyq",
       "permanent": false
     },
     {
       "source": "/smart-pyq/:path*",
-      "destination": "https://samx-papers.vercel.app/pyqs/",
+      "destination": "/#pyq",
       "permanent": false
     }
   ]

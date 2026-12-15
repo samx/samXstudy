@@ -65,9 +65,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-xm]');if(!
  decorate();},true);
 
 /* ---------- PYQ: samX-Papers kahan se aa raha hai ---------- */
-function pyqSource(){if(!/^pyq/.test(route)||$('.xm-src'))return;const r=typeof lib!=='undefined'&&lib.remote,h=$('#app h1');if(!h)return;
- const t=r?(r.ok?`<b>✓ samX-Papers connected</b> · ${r.n} paper${r.n===1?'':'s'} from the Papers repo. New papers there show up here automatically.`:`samX-Papers could not be reached right now. Showing the app’s own library.`):'Connecting to samX-Papers…';
- h.insertAdjacentHTML('afterend',`<p class="xm-src">${t}</p>`);}
+function pyqSource(){}
 
 /* ---------- footer logo ---------- */
 function footer(){let m=$('.made');if(!m){const w=$('.wrap');if(!w)return;m=document.createElement('p');m.className='made';w.append(m);}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-samx-app="study">
-<head><link rel="preconnect" href="https://samx-papers.vercel.app">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style><script>document.documentElement.dataset.sxBoot='1';</script><style>
@@ -582,14 +582,14 @@ function render(){
   if(route!=="timer"&&route!=="planner") full = false;
   $("#app").innerHTML = SCREENS[route]() + (storageOk?"":`<p class="muted">${L("This browser is not saving your data. Try turning off private mode.","Is browser mein save nahi ho pa raha. Private mode band karke dekho.")}</p>`);
   $("#nav").hidden = !S.profile;
-  document.body.className = (S.profile?"":"nonav ")+"r-"+route+(route==="paper"||route.startsWith("pyq")?" lib":"");
+  document.body.className = (S.profile?"":"nonav ")+"r-"+route;
   const inLib = route==="paper" || route.startsWith("pyq");
   
   $("#nav").innerHTML = Object.entries(ICONS).filter(([k])=>k!=="prefs").map(([k,[l,p]])=>`<a href="#${k}" ${route===k||(k==="pyq"&&inLib)?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${l}</a>`).join("");
 }
 function go(){
   let h = location.hash.slice(1);
-  if (/^(?:pyq(?:-|$)|paper(?:-|$))/i.test(h)) { location.replace('https://samx-papers.vercel.app/pyqs/'); return; }
+  if (/^(?:pyqs?(?:-|$)|papers?(?:-|$)|workspace\/papers(?:\/|$))/i.test(h)) h="pyq";
   if(h.startsWith("paper-")){ if(lib.paper!==h.slice(6)){ lib.paper=h.slice(6); } h="paper"; }
   else { lib.open=null; lib.jump=null; }
   route = SCREENS[h] ? h : "home";
@@ -929,7 +929,7 @@ function cleanBm(o){
 }
 // Netlify wali shared library
 /* ===== samX-Papers repo se papers + dates (apna alag PYQ repo). URL badalna ho to sirf ye ek line badlo ===== */
-const PAPERS_LIB_URL = "https://raw.githubusercontent.com/samx/samX-Papers/main/library.json";
+
 function fromPapersRepo(o){
   const imp={"Very important":"Most Important","Important":"Important","Regular":"Regular"};
   const item=x=>cleanItem({id:x.id, no:x.label||"", text:[x.text,x.equation].filter(Boolean).join("\n"), marks:x.marks, diagramFile:x.image, tags:{imp:imp[x.importance]||""}});
@@ -947,11 +947,9 @@ function loadShared(){
   const own=sxContentOrFile('study_library','library.json',o=>Array.isArray(o.papers)&&o.syllabus&&typeof o.syllabus==='object'&&!Array.isArray(o.syllabus)).then(o=>{
     if(o){ const c=cleanLib(o); lib.shared={papers:c.papers.filter(p=>p.status==="published"), syllabus:c.syllabus}; }
   }).catch(()=>{ lib.msg=L("The shared library could not be loaded.","Shared library load nahi ho payi."); });
-  const remote=sxContentOrFile('papers',PAPERS_LIB_URL,o=>o.version==='visual-source-v1'&&Array.isArray(o.papers)).catch(()=>null);
+  const remote=sxAcademicRead('papers').catch(()=>null);
   Promise.all([own,remote]).then(([,r])=>{
-    if(!r){ lib.remote={ok:false}; return; } const c=fromPapersRepo(r), ids=new Set(lib.shared.papers.map(p=>p.id)); lib.remote={ok:true,n:c.papers.length,d:c.dates.length};
-    lib.shared.papers.push(...c.papers.filter(p=>!ids.has(p.id)));
-    if(window.samxRemoteDates) window.samxRemoteDates(c.dates);
+    if(r&&Array.isArray(r.dates)&&window.samxRemoteDates) window.samxRemoteDates(r.dates);
   }).finally(()=>{ lib.loading=false; if(S.profile) render(); });
 }
 
@@ -1618,6 +1616,92 @@ window.addEventListener("samx-sync", () => render());
   ACTIONS.sxDateExport=dateGuard(()=>{const blob=new Blob([JSON.stringify(publicDates(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='datesheet.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
   if(location.protocol.startsWith('http'))sxContentOrFile('datesheet','datesheet.json',o=>Array.isArray(o.rows)).then(d=>{if(d){sharedDates=cleanDates(d);if(winterRemoteDates.length)window.samxRemoteDates(winterRemoteDates);if(['home','datesheet'].includes(route))render();}}).catch(()=>{});
 })();
+
+/* Native PDF archive: public read-only; files are uploaded by the project owner in Storage. */
+(()=>{
+  const base='https://utdhcnorhewzrhpvnnma.supabase.co/storage/v1/object';
+  const apiKey="sb_publishable_aAV6GPum1YYUoaxm1b-pTw_m6dxT-16";
+  const subjectsBySlug={'maths-i':'Mathematics – I','maths-ii':'Mathematics – II','physics-i':'Physics – I (legacy scheme)','physics-ii':'Physics – II (legacy scheme)','semiconductor-physics':'Semiconductor Physics','chemistry':'Engineering Chemistry','beee':'Basic Electrical and Electronics Engineering','uhv':'Universal Human Values','pps':'Programming for Problem Solving','iot':'Internet of Things','workshop':'Workshop Technology','english':'English'};
+  const months=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+  let rows=[],loading=false,loaded=false,error='',chosenYear=null,chosenSubject=null,selected=null,scope='my';
+  function parse(name){
+    const m=/^sem([1-8])__([a-z0-9-]+)__(\d{4})-(0[1-9]|1[0-2])__([a-z0-9-]+)__([a-z0-9-]+)\.pdf$/i.exec(name);
+    if(!m)return null;
+    return {name,sem:Number(m[1]),slug:m[2].toLowerCase(),year:Number(m[3]),month:Number(m[4]),code:m[5],variant:m[6].toLowerCase()};
+  }
+  function refresh(){if(route==='pyq'&&S.profile)render()}
+  async function load(){
+    if(loading)return;
+    loading=true;error='';refresh();
+    try{
+      const next=[];const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+      try{
+        for(let offset=0;;offset+=100){
+          const r=await fetch(base+'/list/pyqs',{method:'POST',headers:{apikey:apiKey,'Content-Type':'application/json'},body:JSON.stringify({prefix:'',limit:100,offset,sortBy:{column:'name',order:'asc'}}),signal:controller.signal});
+          if(!r.ok)throw Error('Storage request failed');
+          const batch=await r.json();if(!Array.isArray(batch))throw Error('Invalid catalog');
+          for(const item of batch){if(typeof item.name!=='string')continue;const p=parse(item.name);if(p)next.push(p);}
+          if(batch.length<100)break;
+        }
+      }finally{clearTimeout(timer)}
+      rows=next.sort((a,b)=>b.year-a.year||b.month-a.month||a.slug.localeCompare(b.slug)||Number(b.variant==='original')-Number(a.variant==='original')||a.code.localeCompare(b.code)||a.variant.localeCompare(b.variant));loaded=true;
+    }catch(e){error='Could not load the PDF library. Check your connection and retry.'}
+    finally{loading=false;refresh()}
+  }
+  const url=p=>base+'/public/pyqs/'+encodeURIComponent(p.name);
+  const label=p=>subjectsBySlug[p.slug]||p.slug.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
+  const variant=p=>p.variant==='original'?'Original PDF':'Themed PDF · '+p.variant.replace(/-/g,' ');
+  const btn=(action,text,value='')=>'<button type="button" class="btn small" data-pdf-action="'+action+'" data-pdf-value="'+esc(value)+'">'+text+'</button>';
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6m-6 4h6"/></svg>';
+  SCREENS.pyq=()=>{
+    const semester=Number(S.profile?.sem)||1;
+    const visible=rows.filter(p=>scope==='all'||p.sem===semester);
+    const current=selected&&rows.find(p=>p.name===selected);
+    if(current){
+      const href=esc(url(current)),download=esc(url(current)+'?download='+encodeURIComponent(current.name));
+      return '<section class="sx-pdf-shell"><div class="row between"><button class="btn small" type="button" data-pdf-action="back">← Papers</button><div class="row"><a class="btn small" href="'+href+'" target="_blank" rel="noopener noreferrer">Open PDF ↗</a><a class="btn main small" href="'+download+'" target="_blank" rel="noopener noreferrer">Download</a><button class="btn small" type="button" data-pdf-action="fullscreen">Fullscreen</button></div></div><div class="sx-pdf-reader"><h2>'+esc(label(current))+'</h2><p class="muted">'+esc(months[current.month]+' '+current.year+' · '+variant(current))+'</p><iframe title="'+esc(label(current)+' question paper')+'" src="'+href+'#view=FitH" loading="eager"></iframe><p class="muted">If the embedded viewer is unavailable on your device, use Open PDF. Zoom and page navigation depend on your PDF viewer. Themed PDFs are study copies, not original scans.</p></div></section>';
+    }
+    const ys=[...new Set(visible.map(p=>p.year))];
+    let body='';
+    if(error)body='<p role="alert" class="muted">'+esc(error)+'</p>'+btn('reload','Retry');
+    else if(!loaded||loading)body='<p role="status" class="muted">Loading question papers…</p>';
+    else if(!visible.length)body='<p class="muted">No PDFs have been published for this selection yet.</p>';
+    else if(chosenYear===null){
+      body=ys.map(y=>'<button type="button" class="sx-pdf-row" data-pdf-action="year" data-pdf-value="'+y+'"><span class="sx-pdf-icon">'+icon+'</span><span class="grow"><strong>'+y+'</strong><small>'+visible.filter(p=>p.year===y).length+' PDF files</small></span><span aria-hidden="true">›</span></button>').join('');
+    }else if(chosenSubject===null){
+      const sub=[...new Set(visible.filter(p=>p.year===chosenYear).map(p=>p.slug))];
+      body=btn('years','← All years')+'<h2>'+chosenYear+' · Subjects</h2>'+sub.map(s=>{const p=visible.find(x=>x.year===chosenYear&&x.slug===s);return '<button type="button" class="sx-pdf-row" data-pdf-action="subject" data-pdf-value="'+esc(s)+'"><span class="sx-pdf-icon">'+icon+'</span><span class="grow"><strong>'+esc(label(p))+'</strong><small>'+visible.filter(x=>x.year===chosenYear&&x.slug===s).length+' PDF files</small></span><span aria-hidden="true">›</span></button>'}).join('');
+    }else{
+      const papers=visible.filter(p=>p.year===chosenYear&&p.slug===chosenSubject);
+      body=btn('subjects','← Subjects')+'<h2>'+esc(papers.length?label(papers[0]):'Question papers')+' · '+chosenYear+'</h2>'+papers.map(p=>'<button type="button" class="sx-pdf-row" data-pdf-action="open" data-pdf-value="'+esc(p.name)+'"><span class="sx-pdf-icon">'+icon+'</span><span class="grow"><strong>'+esc(months[p.month]+' '+p.year+(p.code==='unknown'?'':' · '+p.code))+'</strong><small>'+esc(variant(p))+'</small></span><span aria-hidden="true">›</span></button>').join('');
+    }
+    return '<section class="sx-pdf-shell"><div class="row between"><div><h1>PYQ Library</h1><p class="muted">Previous year question papers</p></div>'+btn('reload','Refresh')+'</div><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">Semester '+semester+'</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All semesters</button></div><div class="sx-pdf-list">'+body+'</div></section>';
+  };
+  document.addEventListener('click',e=>{
+    const b=e.target.closest?.('[data-pdf-action]');if(!b||route!=='pyq')return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const v=b.dataset.pdfValue;
+    switch(b.dataset.pdfAction){
+      case 'reload':load();return;
+      case 'scope':scope=v==='all'?'all':'my';chosenYear=null;chosenSubject=null;selected=null;break;
+      case 'year':chosenYear=Number(v);chosenSubject=null;break;
+      case 'subject':chosenSubject=v;break;
+      case 'years':chosenYear=null;chosenSubject=null;break;
+      case 'subjects':chosenSubject=null;break;
+      case 'open':if(rows.some(p=>p.name===v))selected=v;break;
+      case 'back':selected=null;break;
+      case 'fullscreen':{const el=document.querySelector('.sx-pdf-reader');if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});}else if(el?.requestFullscreen){el.requestFullscreen().catch(()=>{});}else if(selected){const p=rows.find(x=>x.name===selected);if(p)window.open(url(p),'_blank','noopener');}return;}
+    }
+    refresh();window.scrollTo(0,0);
+  },true);
+  const style=document.createElement('style');
+  style.textContent='.sx-pdf-shell{width:100%;max-width:1080px;margin:0 auto;display:grid;gap:16px}.sx-pdf-list{display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 18px}.sx-pdf-list>h2,.sx-pdf-list>p{padding:12px 0}.sx-pdf-list>.btn{justify-self:start;margin:8px 0}.sx-pdf-row{width:100%;display:flex;gap:14px;align-items:center;text-align:left;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 2px;font:inherit;cursor:pointer}.sx-pdf-row:last-child{border-bottom:0}.sx-pdf-row:hover{background:var(--lav)}.sx-pdf-row small{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}.sx-pdf-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--lav);color:var(--accent);flex:none}.sx-pdf-reader{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}.sx-pdf-reader iframe{width:100%;height:72vh;min-height:360px;border:1px solid var(--line);border-radius:8px;background:#fff}.sx-pdf-reader:fullscreen{border-radius:0;grid-template-rows:auto auto 1fr auto;width:100%;height:100%;background:var(--card);color:var(--ink)}.sx-pdf-reader:fullscreen iframe{height:100%;min-height:0}.sx-pdf-reader:fullscreen p:last-child{display:none}@media(max-width:600px){.sx-pdf-list{padding:8px 12px}.sx-pdf-reader{padding:8px}.sx-pdf-reader iframe{height:65vh}.sx-pdf-shell{gap:12px}}';
+  document.head.append(style);
+  function onRoute(){if(route==='pyq'&&!loaded&&!loading&&!error)load()}
+  window.addEventListener('hashchange',()=>setTimeout(onRoute,0));
+  window.addEventListener('DOMContentLoaded',onRoute,{once:true});
+})();
+
 loadShared();
 window.addEventListener("hashchange", go);
 if(S.profile?.basic?.startsWith("Other")) S.profile.basic="Other";
