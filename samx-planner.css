@@ -46,7 +46,7 @@ body:is(.r-planner,.r-timer) .wp-card::before{content:none!important}
 body:is(.r-planner,.r-timer) .wrap{max-width:1500px!important;width:100%;padding-bottom:calc(105px + env(safe-area-inset-bottom))!important}
 body:is(.r-planner,.r-timer) #app{display:block!important}
 .wp-dashboard .wp-card{animation:wp-enter .25s ease-out}@keyframes wp-enter{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
-@media(min-width:1050px){html:not([data-samx-layout=mobile]) body.r-planner:not(:has(.timer.full)) .wrap{padding-left:190px!important;padding-right:24px!important}
+@media(min-width:1050px){/* Retired sidebar offset: Planner uses the shared syllabus container. */
 html:not([data-samx-layout=mobile]) body.r-planner:not(:has(.timer.full)) #nav{position:fixed!important;inset:100px auto 24px 20px!important;width:150px!important;height:auto!important;margin:0!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:9px!important;padding:12px!important;border-radius:24px!important}
 html:not([data-samx-layout=mobile]) body.r-planner #nav a{flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;text-align:left;padding:13px 9px!important;font-size:.85rem!important;gap:8px!important}
 html:not([data-samx-layout=mobile]) body.r-planner #nav a svg{flex:none;width:22px;height:22px}}
