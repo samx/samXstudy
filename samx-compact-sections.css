@@ -44,3 +44,8 @@ html[data-samx-app=notes][data-ax-catalogue=on] #app .subject .ax-note-arrow{pos
 html[data-samx-app=notes] #app .chapter{padding:14px!important}
 }
 @media print{html[data-samx-app=notes] #app .sx-chapter-fold>summary::before{display:none}}
+
+html[data-samx-app=study] body.r-prefs #app>.sx-secondary-fold{min-width:0;max-width:100%;padding:12px;border:1px solid var(--line,#c9bce8);border-radius:18px;background:var(--card,#f4efff);color:var(--ink,#30234d)}
+html[data-samx-app=study] body.r-prefs #app>.sx-secondary-fold>summary{cursor:pointer;font-weight:700;padding:5px;overflow-wrap:anywhere}
+html[data-samx-app=study] body.r-prefs #app>.sx-secondary-fold[open]>summary{margin-bottom:8px}
+html[data-samx-app=study] body.r-prefs #app>.sx-secondary-fold>.card{width:100%;min-width:0;margin:0!important}
