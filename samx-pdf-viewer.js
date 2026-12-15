@@ -1,0 +1,89 @@
+/* Minimal in-app PDF.js reader. The public file is rendered locally, never re-encoded. */
+(()=>{
+'use strict';
+const CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
+let dialog,scroller,status,closeButton,session=null,library=null,previousFocus=null,backPending=false;
+const marker='samxPdfReader';
+function make(){
+ if(dialog)return;
+ dialog=document.createElement('dialog');dialog.className='sx-reader-overlay';dialog.setAttribute('aria-label','Question paper reader');
+ dialog.innerHTML='<button class="sx-reader-close" type="button" aria-label="Close question paper" title="Close (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="sx-reader-scroll" tabindex="0" aria-label="Question paper pages"><div class="sx-reader-status" role="status"></div></div>';
+ document.body.append(dialog);scroller=dialog.querySelector('.sx-reader-scroll');status=dialog.querySelector('.sx-reader-status');closeButton=dialog.querySelector('button');
+ closeButton.addEventListener('click',()=>close());
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
+}
+function release(){
+ const s=session;session=null;if(!s)return;
+ s.observer?.disconnect();for(const task of s.renders)try{task.cancel()}catch{}
+ if(s.task)Promise.resolve(s.task.destroy()).catch(()=>{});
+ for(const canvas of scroller.querySelectorAll('canvas')){canvas.width=0;canvas.height=0}
+}
+function hide(){
+ release();if(dialog?.open)dialog.close();document.documentElement.classList.remove('sx-reader-active');
+ if(scroller){scroller.replaceChildren(status);status.textContent=''}
+ if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;
+}
+function close(){
+ if(!dialog?.open)return;hide();
+ if(history.state?.[marker]===true){backPending=true;history.back()}
+}
+addEventListener('popstate',()=>{backPending=false;if(dialog?.open&&history.state?.[marker]!==true)hide()});
+addEventListener('hashchange',()=>{if(dialog?.open)hide()});
+function showError(s){
+ if(session!==s)return;
+ s.observer?.disconnect();for(const task of s.renders)try{task.cancel()}catch{}
+ status.replaceChildren();status.setAttribute('role','alert');
+ const p=document.createElement('p');p.textContent='Unable to open this PDF. Check your connection and try again.';
+ const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry';retry.onclick=()=>{if(session===s)start(s.url,s.title)};
+ const direct=document.createElement('a');direct.className='btn';direct.href=s.url;direct.target='_blank';direct.rel='noopener noreferrer';direct.textContent='Open PDF directly';
+ status.append(p,retry,direct);status.hidden=false;scroller.replaceChildren(status);
+}
+function getLibrary(){
+ if(!library)library=import(CDN+'legacy/build/pdf.mjs').then(pdfjs=>{pdfjs.GlobalWorkerOptions.workerSrc=CDN+'legacy/build/pdf.worker.mjs';return pdfjs}).catch(e=>{library=null;throw e});
+ return library;
+}
+async function draw(s,item){
+ if(session!==s||item.state!=='waiting')return;item.state='rendering';
+ try{
+  const page=await s.pdf.getPage(item.number);if(session!==s)return;
+  const unit=page.getViewport({scale:1});
+  const target=Math.max(1800,Math.min(3200,Math.ceil(item.node.clientWidth*(devicePixelRatio||1))));
+  const scale=Math.min(target/unit.width,4096/Math.max(unit.width,unit.height),Math.sqrt(8000000/(unit.width*unit.height)));
+  const viewport=page.getViewport({scale});
+  item.node.style.aspectRatio=unit.width+'/'+unit.height;
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(viewport.width));canvas.height=Math.max(1,Math.floor(viewport.height));canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Page '+item.number);
+  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw Error('Canvas unavailable');
+  const task=page.render({canvasContext:ctx,viewport});s.renders.add(task);
+  try{await task.promise}finally{s.renders.delete(task)}
+  if(session!==s){canvas.width=0;canvas.height=0;return}
+  item.node.replaceChildren(canvas);item.node.dataset.rendered='true';item.state='done';
+  page.cleanup();
+ }catch(e){if(session===s){item.state='failed';showError(s)}}
+}
+function queue(s,item){if(session!==s||item.state!=='waiting'||item.queued)return;item.queued=true;s.queue.push(item);pump(s)}
+async function pump(s){if(s.busy)return;s.busy=true;try{while(session===s&&s.queue.length){const item=s.queue.shift();await draw(s,item);if(item.state==='failed')break}}finally{s.busy=false}}
+async function start(url,title){
+ release();scroller.replaceChildren(status);scroller.scrollTop=0;status.hidden=false;status.setAttribute('role','status');status.textContent='Opening question paper…';
+ const s={url,title,task:null,pdf:null,renders:new Set(),observer:null,queue:[],busy:false};session=s;
+ try{
+  const pdfjs=await getLibrary();if(session!==s)return;
+  s.task=pdfjs.getDocument({url,isEvalSupported:false,enableXfa:false,disableFontFace:false,cMapUrl:CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'standard_fonts/'});
+  s.pdf=await s.task.promise;if(session!==s)return;
+  const first=await s.pdf.getPage(1);if(session!==s)return;const size=first.getViewport({scale:1});
+  const pages=document.createElement('div');pages.className='sx-reader-pages';
+  const items=[];
+  for(let i=1;i<=s.pdf.numPages;i++){const node=document.createElement('section');node.className='sx-reader-page';node.style.aspectRatio=size.width+'/'+size.height;node.setAttribute('aria-label','Page '+i);pages.append(node);items.push({number:i,node,state:'waiting',queued:false})}
+  status.hidden=true;scroller.append(pages);
+  if('IntersectionObserver'in window){const map=new Map(items.map(x=>[x.node,x]));s.observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){s.observer.unobserve(entry.target);queue(s,map.get(entry.target))}}},{root:scroller,rootMargin:'500px 0px'});for(const item of items)s.observer.observe(item.node)}
+  else for(const item of items)queue(s,item);
+  queue(s,items[0]);
+ }catch(e){showError(s)}
+}
+window.SamXPdfViewer={open(raw,title){
+ let url;try{url=new URL(raw);if(url.origin!=='https://utdhcnorhewzrhpvnnma.supabase.co'||!url.pathname.startsWith('/storage/v1/object/public/pyqs/')||!url.pathname.toLowerCase().endsWith('.pdf'))return false}catch{return false}
+ if(backPending)return false;
+ make();if(!dialog.open){previousFocus=document.activeElement;dialog.showModal();document.documentElement.classList.add('sx-reader-active');try{history.pushState({...history.state,[marker]:true},'',location.href)}catch{}}
+ dialog.setAttribute('aria-label',title||'Question paper reader');closeButton.focus({preventScroll:true});start(url.href,title);return true
+},close};
+})();

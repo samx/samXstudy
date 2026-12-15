@@ -10,3 +10,6 @@ The original scan uses `original`; generated images converted to PDF use their t
 
 ## Course scope
 The default library follows the selected course and semester using the existing syllabus branch mapping. All shows all uploaded PDFs; subjects and years use progressive four-item previews. Physics I is labelled a legacy scheme and is shown as related practice for mapped Physics subjects, not as a verified Semiconductor Physics examination. Unmapped branches show an empty state with the All option. Notes use the same syllabus mapping by subject ID.
+
+## Minimal PDF reader
+Papers now open in a full-viewport native dialog with a single close button. PDF.js 4.10.38 (pinned jsDelivr legacy build and matching worker) renders original PDF bytes to high-resolution canvases, with lazy page rendering and width fitting on mobile and desktop. Native browser zoom is available where supported. On load failure only, retry and direct-open fallback are displayed. Browser Back and Escape close the viewer. The renderer requires connectivity to the PDF and PDF.js CDN on first load; no new storage permissions or content writes are used.

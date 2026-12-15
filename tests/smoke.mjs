@@ -1,9 +1,21 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const browser = await chromium.launch({headless:true});
 const base = process.env.SAMX_TEST_URL || 'http://127.0.0.1:8000';
 const failures = [];
+const paperName='sem1__maths-i__2025-12__24002__original.pdf';
+function fixturePDF(){
+ const chunks=['%PDF-1.4\n'];const offsets=[0];
+ const stream='0.15 0.25 0.65 rg\n40 40 200 100 re f\n';
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 300] /Resources << >> /Contents 4 0 R >>','<< /Length '+Buffer.byteLength(stream)+' >>\nstream\n'+stream+'endstream'];
+ for(let i=0;i<objects.length;i++){offsets.push(Buffer.byteLength(chunks.join('')));chunks.push((i+1)+' 0 obj\n'+objects[i]+'\nendobj\n')}
+ const xref=Buffer.byteLength(chunks.join(''));chunks.push('xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return Buffer.from(chunks.join(''));
+}
+const fixture=fixturePDF();
 async function run(label, viewport, mobile) {
   const context = await browser.newContext({viewport, isMobile:mobile, hasTouch:mobile});
   const page = await context.newPage();
@@ -12,6 +24,16 @@ async function run(label, viewport, mobile) {
   // Keep tests deterministic and avoid fetching external fonts, papers or audio.
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
+    if(url.hostname==='cdn.jsdelivr.net'&&url.pathname.startsWith('/npm/pdfjs-dist@4.10.38/')){
+      const name=url.pathname.slice('/npm/pdfjs-dist@4.10.38/'.length);
+      if(!['legacy/build/pdf.mjs','legacy/build/pdf.worker.mjs'].includes(name))return route.abort();
+      return route.fulfill({body:fs.readFileSync(path.join('node_modules/pdfjs-dist',name)),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});
+    }
+    if(url.hostname==='utdhcnorhewzrhpvnnma.supabase.co'&&url.pathname==='/storage/v1/object/list/pyqs'){
+      if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'apikey, content-type'}});
+      return route.fulfill({json:[{name:paperName}],headers:{'access-control-allow-origin':'*'}});
+    }
+    if(url.hostname==='utdhcnorhewzrhpvnnma.supabase.co'&&url.pathname.endsWith('/'+paperName))return route.fulfill({body:fixture,contentType:'application/pdf',headers:{'access-control-allow-origin':'*'}});
     return url.origin === new URL(base).origin ? route.continue() : route.abort();
   });
   try {
@@ -42,6 +64,21 @@ async function run(label, viewport, mobile) {
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.body.classList.contains('r-timer'));
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mochi-study-v1')).profile.name),'Smoke Test');
+    await page.evaluate(()=>location.hash='pyq');
+    await page.locator('[data-pdf-action="subject"][data-pdf-value="maths-i"]').click();
+    await page.locator('[data-pdf-action="year"][data-pdf-value="2025"]').click();
+    await page.locator('[data-pdf-action="open"]').click();
+    const overlay=page.locator('dialog.sx-reader-overlay');
+    await overlay.locator('[data-rendered="true"] canvas').waitFor({state:'visible',timeout:25000});
+    const bounds=await overlay.boundingBox();
+    assert.ok(Math.abs(bounds.width-viewport.width)<2,'Reader fills viewport width');
+    assert.ok(Math.abs(bounds.height-viewport.height)<2,'Reader fills viewport height');
+    assert.equal(await overlay.locator('button:visible').count(),1,'Only close control visible');
+    const pixel=await overlay.locator('canvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(Math.floor(c.width*.25),Math.floor(c.height*.7),1,1).data));
+    assert.ok(pixel[2]>pixel[0]&&pixel[0]<100,'Actual PDF page rendered');
+    await overlay.getByRole('button',{name:'Close question paper'}).click();
+    await overlay.waitFor({state:'hidden'});
+    assert.ok(await page.locator('[data-pdf-action="open"]').isVisible(),'Returns to same paper list');
     await page.goto(base + '/notes/#notes', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelector('#app')?.innerText.trim().length > 30);
     assert.deepEqual(pageErrors,[],'Unexpected page errors');
