@@ -8,6 +8,18 @@
   "theme_color": "#242b75",
   "icons": [
     {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "samx-round-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
@@ -17,5 +29,8 @@
   "display_override": [
     "fullscreen",
     "standalone"
-  ]
+  ],
+  "id": "/index.html",
+  "description": "Study notes, previous year papers, revision planner and focus tools.",
+  "prefer_related_applications": false
 }

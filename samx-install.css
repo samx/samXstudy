@@ -1,0 +1,18 @@
+.sx-install-card{box-sizing:border-box;display:grid;gap:10px;min-width:0;padding:16px;border-radius:20px;border:1px solid #d2c2f0;background:linear-gradient(145deg,#f9f6ff,#e9e0fa);color:#342653;box-shadow:inset 0 1px 6px #fff9;grid-column:1/-1;overflow-wrap:anywhere}
+.sx-install-card[hidden],.sx-install-card [hidden]{display:none!important}
+.sx-install-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.sx-install-heading img{width:48px;height:48px;border-radius:14px;flex:none}
+.sx-install-heading h2,.sx-install-heading p,.sx-install-card p{margin:0!important;color:#342653!important}
+.sx-install-heading h2{font:600 1.15rem/1.25 Fredoka,system-ui,sans-serif!important}
+.sx-install-heading p,.sx-install-status{font-size:.85rem;line-height:1.45}
+.sx-install-button{display:block;width:100%;min-height:44px;border:1px solid #6845aa;border-radius:12px;background:#6b49ac;color:#fff;font:600 1rem system-ui,sans-serif;cursor:pointer}
+.sx-install-button:disabled{opacity:.65;cursor:wait}
+.sx-install-button:focus-visible{outline:3px solid #37216a;outline-offset:3px}
+.sx-install-help{padding:11px;border-radius:12px;background:#ffffffb0;font-size:.9rem;line-height:1.5}
+html[data-mode=dark] .sx-install-card{background:linear-gradient(145deg,#30275a,#45366d);border-color:#6e5c9e;color:#f8f3ff}
+html[data-mode=dark] .sx-install-card p,html[data-mode=dark] .sx-install-card h2{color:#f8f3ff!important}
+html[data-mode=dark] .sx-install-help{background:#211a40}
+.sx-install-landing{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(150deg,#eee8ff,#c8b8ed);font:16px/1.5 system-ui,sans-serif;padding:20px;box-sizing:border-box}
+.sx-install-landing main{width:min(100%,420px);display:grid;gap:18px}
+.sx-install-landing .sx-install-logo{width:100%;height:auto;display:block}
+.sx-install-landing a{color:#4c3185;text-align:center;font-weight:600}

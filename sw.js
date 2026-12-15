@@ -1,6 +1,9 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-frosted-wordmark-02";
+const CACHE = "samx-release-2026-12-15-install-03";
 const FILES = [
+  "install.html",
+  "samx-install.js?v=1",
+  "samx-install.css?v=1",
   "samx-wordmark.svg",
   "samx-compact-sections.css?v=2",
   "samx-compact-sections.js?v=2",
