@@ -393,3 +393,30 @@ html[data-samx-app=notes] body #ax-notes-shell #app .reading-layout .chapter{wid
 html[data-samx-app=notes] body #ax-notes-shell #app[data-sx-chapter] .reading .chapter.sx-chapter-current{min-height:0!important;height:auto!important}
 html[data-samx-app=notes] body #ax-notes-shell #app[data-sx-chapter] .reading .mobile-toc{display:none!important}
 @media(max-width:680px){html[data-samx-app=study] body #app :is(.sx-syl-page-grid,.sx-pdf-grid,.sx-planner-links,.sx-prefs-grid,.sx-simple-music-list),html[data-samx-app=notes] body #ax-notes-shell #app :is(.grid,.unit-list),html[data-samx-app=study] body.r-planner #app :is(.au-plan-grid,.au-plan-bottom),html[data-samx-app=study] body.r-timer #app .nf-workspace.nf-approved{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Shared page geometry: Planner, Syllabus, and Notes have identical viewport gutters.
+   No legacy navigation rail space is reserved. */
+html[data-samx-app=study] body:is(.r-syllabus,.r-planner),
+html[data-samx-app=notes] body{margin:0!important;padding-inline:0!important;min-width:0!important;box-sizing:border-box!important}
+html[data-samx-app=study] body:is(.r-syllabus,.r-planner)>.wrap,
+html[data-samx-app=notes] body #app>:is(.wrap,.reading-layout){box-sizing:border-box!important;width:100%!important;max-width:1510px!important;min-width:0!important;margin-inline:auto!important;padding-inline:clamp(12px,2vw,28px)!important;}
+html[data-samx-app=study] body.r-planner>.wrap{padding-left:clamp(12px,2vw,28px)!important;padding-right:clamp(12px,2vw,28px)!important}
+html[data-samx-app=study] body:is(.r-syllabus,.r-planner)>.wrap>#app,
+html[data-samx-app=notes] body #app{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+html[data-samx-app=notes] body #ax-notes-shell,
+html[data-samx-app=notes] body #ax-notes-shell :is(.ax-layout,.ax-main,.ax-pagebody){display:contents!important}
+html[data-samx-app=notes] body #ax-notes-shell #app .reader-top{box-sizing:border-box!important;width:calc(min(100%,1510px) - 2 * clamp(12px,2vw,28px))!important;max-width:none!important;margin-inline:auto!important}
+html[data-samx-app=study] body.r-planner #app :is(.sx-section-hero,.au-planner,.au-plan-grid,.sx-planner-action-card){box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:none!important;margin-inline:0!important}
+html[data-samx-app=study] body.r-planner #app .au-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action-card{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:8px 12px!important;border:1px solid #ffffffc9!important;border-radius:25px!important;background:linear-gradient(145deg,#f8f2ff,#d6c9ef)!important;box-shadow:inset 0 2px 7px #fff,0 5px 0 #9e89ce,0 9px 20px #28205d38!important}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action{display:flex!important;align-items:center;gap:10px;min-height:84px;min-width:0;padding:8px 12px;text-decoration:none!important;color:#282045!important;border-radius:17px;transition:background .16s ease,transform .16s ease}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action+.sx-planner-action{border-left:1px solid #b6a8d980}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action strong{display:block;font:600 clamp(14px,1.4vw,19px)/1.2 Fredoka,Nunito,sans-serif;color:#282045!important;overflow-wrap:anywhere}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action small{display:block;margin-top:4px;color:#55476b!important}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action .sx-tile-chevron{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:11px;background:#ffffff9e;color:#4b396b;box-shadow:inset 0 1px 3px #fff,0 2px 3px #34265720}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action:hover{background:#ffffff65}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action:active{transform:translateY(2px)}
+html[data-samx-app=study] body.r-planner #app .sx-planner-action:focus-visible{outline:2px solid #6a4eb0;outline-offset:-2px}
+@media(max-width:900px){html[data-samx-app=study] body.r-planner #app .sx-planner-action-card{grid-template-columns:1fr}html[data-samx-app=study] body.r-planner #app .sx-planner-action+.sx-planner-action{border-left:0;border-top:1px solid #b6a8d980}}
+@media(max-width:680px){html[data-samx-app=study] body.r-planner #app .au-plan-grid{grid-template-columns:1fr!important}}
+@media print{html[data-samx-app=notes] body #app>.reading-layout{padding-inline:0!important}}
