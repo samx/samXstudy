@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-clickable-library-12";
+const CACHE = "samx-release-2026-12-16-syllabus-priority-13";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -15,13 +15,13 @@ const FILES = [
   "notes/samx-preview-limits.js?v=3",
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
-  "samx-topic-priorities.js?v=2",
-  "samx-syllabus-interactive.js?v=10",
+  "samx-topic-priorities.js?v=3",
+  "samx-syllabus-interactive.js?v=11",
   "notes/index.html",
   "notes/content.js?v=20261216-1",
   "notes/visuals.js?v=20261216-1",
   "samx-unified-polish.css?v=5",
-  "samx-syllabus-interactive.js?v=10",
+  "samx-syllabus-interactive.js?v=11",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
