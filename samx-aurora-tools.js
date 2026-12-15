@@ -86,7 +86,7 @@ ACTIONS.sfZenPick=el=>{const t=el.dataset.v;if(!zenThemes.includes(t))return;zen
 document.addEventListener('fullscreenchange',()=>{if(zenNative&&!document.fullscreenElement){closeZen();if(route==='timer')render()}});
 
 // All legacy quick-focus launchers open the same room; keep the running session intact.
-document.addEventListener('click',e=>{const launch=e.target.closest?.('[data-sw-open="timer"],[data-sw-focus]');if(!launch)return;e.preventDefault();e.stopImmediatePropagation();if(location.hash!=='#timer')location.hash='timer';else render()},true);
+document.addEventListener('click',e=>{const launch=e.target.closest?.('[data-sw-open="timer"],[data-sw-focus]');if(!launch)return;e.preventDefault();e.stopImmediatePropagation();if(location.hash!=='#timer')window.sxSectionGo('#timer');else render()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&route==='timer'&&(zen||zenChoose)){closeZen();render()}});
 document.addEventListener('click',e=>{if(route==='timer'&&zen&&e.target.closest?.('.nf-full-clock')){closeZen();render()}});document.addEventListener('keydown',e=>{if(route==='timer'&&zen&&e.target.closest?.('.nf-full-clock')&&['Enter',' '].includes(e.key)){e.preventDefault();closeZen();render()}});
 let lastDesktop=focusDesktop();if(typeof addEventListener==='function')addEventListener('resize',()=>{const next=focusDesktop();if(next!==lastDesktop){lastDesktop=next;if(zen&&route==='timer')render()}});
