@@ -1,0 +1,62 @@
+/* Textbook reading surface, scoped to the existing notes theme. */
+html[data-samx-app=notes] #app{--nr-ink:#24243e;--nr-muted:#6b6380;--nr-paper:#fffdfb;--nr-line:#ddd7ea;--nr-soft:#f4f0fb;--nr-accent:#7155a7;--nr-code:#20243a;--nr-head:Fredoka,Nunito,system-ui,sans-serif;--nr-body:Georgia,"Noto Serif",serif;--nr-number:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--nr-diagram:Nunito,system-ui,sans-serif}
+html[data-samx-app=notes][data-theme=dark] #app{--nr-ink:#efedf8;--nr-muted:#c2b9d7;--nr-paper:#242336;--nr-line:#4a435f;--nr-soft:#302b43;--nr-accent:#c0a9ff;--nr-code:#161625}
+html[data-samx-app=notes] body #app[data-sx-chapter] .reading .chapter:not(.sx-chapter-current){display:none!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .reading .mobile-toc,html[data-samx-app=notes] body #app[data-sx-chapter] .reading .intro{display:none!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .reading-layout{display:block!important;max-width:1100px!important;padding:clamp(8px,2vw,24px) clamp(12px,2vw,28px) 48px!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .reading{width:100%!important;max-width:100%!important;min-width:0}
+html[data-samx-app=notes] body #app[data-sx-chapter] .reading .chapter.nr-chapter.sx-chapter-current{position:relative!important;background:var(--nr-paper)!important;color:var(--nr-ink)!important;box-shadow:0 2px 16px #29204a12!important;border:1px solid var(--nr-line)!important;border-radius:20px!important;padding:clamp(18px,4vw,48px)!important;max-width:100%!important;margin:0!important;min-height:0!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .chapter.nr-chapter>.nr-chapter-number{display:inline-block!important;font:600 13px/1.4 var(--nr-number)!important;letter-spacing:.1em;color:var(--nr-accent)!important;background:none!important;border:none!important;padding:0!important;box-shadow:none!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .nr-chapter .sx-chapter-fold>summary{background:none!important;padding:7px 30px 8px 0!important;margin:0!important;min-height:0!important;border:0!important;box-shadow:none!important;cursor:default!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .nr-chapter .sx-chapter-fold>summary::after{display:none!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .nr-chapter .sx-chapter-fold>summary h2{font:600 clamp(25px,4vw,42px)/1.13 var(--nr-head)!important;letter-spacing:-.025em;color:var(--nr-ink)!important;margin:0!important;padding:0!important}
+html[data-samx-app=notes] body #app[data-sx-chapter] .nr-chapter .sx-chapter-body{background:none!important;color:var(--nr-ink)!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;min-width:0!important;max-width:100%!important}
+html[data-samx-app=notes] #app .nr-breadcrumb{font:600 12px/1.6 var(--nr-diagram)!important;color:var(--nr-muted)!important;border-bottom:1px solid var(--nr-line);padding:5px 0 16px;margin:0 0 22px;overflow-wrap:anywhere}
+html[data-samx-app=notes] #app .nr-breadcrumb span{padding:0 4px;color:var(--nr-accent)}
+html[data-samx-app=notes] #app .nr-lesson{min-width:0;color:var(--nr-ink);max-width:100%}
+html[data-samx-app=notes] #app .nr-lesson .nr-section{margin:0 0 26px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;min-width:0}
+html[data-samx-app=notes] #app .nr-lesson h3{font:600 clamp(18px,2.4vw,24px)/1.25 var(--nr-head)!important;color:var(--nr-accent)!important;letter-spacing:0!important;margin:0 0 10px!important;padding:0!important;text-align:left!important}
+html[data-samx-app=notes] #app .nr-lesson .nr-paragraph,html[data-samx-app=notes] #app .nr-lesson .nr-list{font:400 clamp(16px,1.8vw,19px)/1.83 var(--nr-body)!important;color:var(--nr-ink)!important;margin:0 0 12px!important;padding:0!important;white-space:pre-wrap;overflow-wrap:anywhere;max-width:78ch;border:0!important;background:none!important;box-shadow:none!important}
+html[data-samx-app=notes] #app .nr-lesson .nr-list{padding-left:1.5em!important}
+html[data-samx-app=notes] #app .nr-formula-section .nr-paragraph{font-family:var(--nr-diagram)!important;font-size:15px!important;line-height:1.7!important}
+html[data-samx-app=notes] #app .nr-equation{background:var(--nr-soft)!important;border:1px solid var(--nr-line)!important;border-radius:10px;padding:12px 14px;margin:12px 0;overflow-x:auto;max-width:100%;color:var(--nr-ink)!important;font-size:clamp(16px,2vw,21px);text-align:center}
+html[data-samx-app=notes] #app .nr-equation mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden;margin:.6em 0!important}
+html[data-samx-app=notes] #app .nr-figure{margin:12px 0 22px!important;border:1px solid var(--nr-line);background:#fff;border-radius:12px;padding:clamp(8px,2vw,18px);min-width:0;max-width:100%;overflow:hidden}
+html[data-samx-app=notes] #app .nr-figure img{display:block;width:100%;height:auto;max-height:560px;max-width:760px;object-fit:contain;margin:auto;box-shadow:none!important}
+html[data-samx-app=notes] #app .nr-figure figcaption{font:500 12px/1.5 var(--nr-diagram)!important;color:#625b71!important;text-align:center;margin:12px 0 0}
+html[data-samx-app=notes] #app .nr-table-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--nr-line);border-radius:10px;margin:12px 0}
+html[data-samx-app=notes] #app .nr-table{border-collapse:collapse!important;width:100%;font:500 14px/1.55 var(--nr-diagram)!important;color:var(--nr-ink)!important;background:var(--nr-paper)!important}
+html[data-samx-app=notes] #app .nr-table th,html[data-samx-app=notes] #app .nr-table td{padding:11px 13px!important;border:0!important;border-bottom:1px solid var(--nr-line)!important;text-align:left!important;vertical-align:top;min-width:90px;overflow-wrap:anywhere}
+html[data-samx-app=notes] #app .nr-table th{background:var(--nr-soft)!important;color:var(--nr-ink)!important;font-weight:800!important}
+html[data-samx-app=notes] #app .nr-flow{margin:14px 0!important;padding:14px;border:1px solid var(--nr-line);border-radius:12px;background:var(--nr-paper);text-align:center}
+html[data-samx-app=notes] #app .nr-flow-track{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px}
+html[data-samx-app=notes] #app .nr-node{font:700 14px/1.4 var(--nr-diagram);padding:10px 12px;border:1px solid var(--nr-line);background:var(--nr-soft);color:var(--nr-ink);border-radius:8px;overflow-wrap:anywhere;max-width:100%}
+html[data-samx-app=notes] #app .nr-arrow{color:var(--nr-accent);font:600 20px var(--nr-number)}
+html[data-samx-app=notes] #app .nr-small,html[data-samx-app=notes] #app .nr-frame-controls button{font:700 12px/1.3 var(--nr-diagram)!important;border:1px solid var(--nr-line)!important;background:var(--nr-soft)!important;color:var(--nr-accent)!important;padding:8px 12px!important;border-radius:8px!important;min-height:36px;box-shadow:none!important;cursor:pointer}
+html[data-samx-app=notes] #app .nr-flow .nr-small{margin-top:12px}
+html[data-samx-app=notes] #app .nr-playing .nr-node{animation:nr-pulse .7s ease both}
+html[data-samx-app=notes] #app .nr-playing .nr-node:nth-child(3){animation-delay:.35s}html[data-samx-app=notes] #app .nr-playing .nr-node:nth-child(5){animation-delay:.7s}html[data-samx-app=notes] #app .nr-playing .nr-node:nth-child(7){animation-delay:1.05s}html[data-samx-app=notes] #app .nr-playing .nr-node:nth-child(9){animation-delay:1.4s}
+@keyframes nr-pulse{0%,100%{transform:none}50%{transform:translateY(-3px);outline:2px solid var(--nr-accent);outline-offset:2px}}
+html[data-samx-app=notes] #app .nr-frame[hidden]{display:none!important}html[data-samx-app=notes] #app .nr-frame-controls{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font:600 13px var(--nr-number);margin-top:12px}
+html[data-samx-app=notes] #app .nr-frame-controls button:disabled{opacity:.45;cursor:default}
+html[data-samx-app=notes] #app .nr-worked{padding:14px 16px;border-left:3px solid var(--nr-accent);background:var(--nr-soft);border-radius:0 10px 10px 0;margin:10px 0}
+html[data-samx-app=notes] #app .nr-worked .nr-paragraph:last-child{margin-bottom:0!important}
+html[data-samx-app=notes] #app .nr-caution{border-left:3px solid #c08b37!important;padding-left:13px!important}
+html[data-samx-app=notes] #app .nr-caution h3{font-size:17px!important;color:var(--nr-ink)!important}
+html[data-samx-app=notes] #app .nr-recall,html[data-samx-app=notes] #app .nr-extra{margin:10px 0!important;border:1px solid var(--nr-line)!important;border-radius:9px!important;background:var(--nr-paper)!important;padding:0!important;box-shadow:none!important;color:var(--nr-ink)!important}
+html[data-samx-app=notes] #app .nr-recall>summary,html[data-samx-app=notes] #app .nr-extra>summary{font:650 15px/1.55 var(--nr-diagram)!important;cursor:pointer;padding:12px 13px!important;color:var(--nr-ink)!important;overflow-wrap:anywhere}
+html[data-samx-app=notes] #app .nr-extra>summary{font-size:13px!important;color:var(--nr-muted)!important}
+html[data-samx-app=notes] #app .nr-extra>p,html[data-samx-app=notes] #app .nr-answer{padding:0 13px 12px!important;font:400 15px/1.65 var(--nr-diagram)!important;overflow-wrap:anywhere}
+html[data-samx-app=notes] #app .nr-qnum,html[data-samx-app=notes] #app .nr-kicker{font:600 12px var(--nr-number);color:var(--nr-accent);margin-right:6px}
+html[data-samx-app=notes] #app .nr-code{background:var(--nr-code);color:#eae9f6;border-radius:11px;padding:14px;margin:12px 0;overflow:hidden}
+html[data-samx-app=notes] #app .nr-code-head{display:flex;align-items:center;justify-content:space-between;font:700 13px var(--nr-diagram)}
+html[data-samx-app=notes] #app .nr-code pre{font:400 14px/1.65 var(--nr-number)!important;overflow-x:auto;background:transparent!important;color:inherit!important;padding:8px 0!important;margin:8px 0!important;white-space:pre;box-shadow:none!important;border:0!important}
+html[data-samx-app=notes] #app .nr-code code{font:inherit!important;color:inherit!important}
+html[data-samx-app=notes] #app .nr-output{border-top:1px solid #ffffff35;padding-top:10px;font:600 12px var(--nr-diagram)}
+html[data-samx-app=notes] #app .nr-topic-footer{border-top:1px solid var(--nr-line);padding-top:16px;margin-top:28px}
+html[data-samx-app=notes] #app .nr-topic-footer .nr-complete{width:100%;font:700 14px var(--nr-diagram)!important;border-radius:10px!important;padding:13px!important;min-height:44px}
+html[data-samx-app=notes] #app .nr-pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+html[data-samx-app=notes] #app .nr-pager .btn{min-width:0;font:700 13px/1.4 var(--nr-diagram)!important;padding:12px!important;text-align:center;border-radius:10px!important;white-space:normal!important}
+@media(max-width:600px){html[data-samx-app=notes] body #app[data-sx-chapter] .reading-layout{padding:6px 10px 34px!important}html[data-samx-app=notes] body #app[data-sx-chapter] .reading .chapter.nr-chapter.sx-chapter-current{padding:18px 15px!important;border-radius:14px!important}html[data-samx-app=notes] #app .nr-flow-track{flex-direction:column}html[data-samx-app=notes] #app .nr-arrow{transform:rotate(90deg)}html[data-samx-app=notes] #app .nr-pager{gap:7px}}
+@media(prefers-reduced-motion:reduce){html[data-samx-app=notes] #app .nr-playing .nr-node{animation:none;outline:1px solid var(--nr-accent)}}
+@media print{html[data-samx-app=notes] #app .nr-topic-footer,html[data-samx-app=notes] #app .nr-small,html[data-samx-app=notes] #app .nr-frame-controls{display:none!important}html[data-samx-app=notes] body #app[data-sx-chapter] .reading .chapter.nr-chapter.sx-chapter-current{padding:0!important;box-shadow:none!important;border:0!important}}
