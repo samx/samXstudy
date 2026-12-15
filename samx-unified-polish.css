@@ -330,3 +330,27 @@ html[data-samx-app=study] body.r-timer #app>.nf-minimal[data-zen-theme=dusk],.nf
 html[data-samx-app=study] body.r-syllabus #app button.sx-syl-page-tile{text-align:left;cursor:pointer}
 @media(max-width:900px){html[data-samx-app=study] body.r-timer #app .nf-workspace.nf-approved{grid-template-columns:1fr!important}}
 @media(max-width:680px){html[data-samx-app=study] body.r-planner #app .au-plan-grid{grid-template-columns:1fr!important}html[data-samx-app=study] body.r-planner #app .au-cal-grid{gap:4px!important}html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid{grid-template-columns:1fr!important}}
+
+/* Syllabus-reference geometry: uniform tracks, responsive and no accidental text/image selection. */
+html[data-samx-app] body{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
+html[data-samx-app] body :is(img,svg){-webkit-user-drag:none;user-select:none!important}
+html[data-samx-app] body :is(input,textarea,[contenteditable=true]){user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+html[data-samx-app=study] body:is(.r-planner,.r-syllabus,.r-pyq,.r-timer)>.wrap{width:100%!important;max-width:1510px!important;margin-inline:auto!important;padding-inline:clamp(12px,2vw,28px)!important}
+html[data-samx-app=study] body.r-planner #app,html[data-samx-app=study] body.r-planner #app .au-planner{width:100%!important;max-width:none!important;margin-inline:0!important;min-width:0!important}
+html[data-samx-app=notes] #app>.wrap{box-sizing:border-box;width:100%!important;max-width:1510px!important;margin-inline:auto!important;padding-inline:clamp(12px,2vw,28px)!important}
+html[data-samx-app=study] body.r-syllabus #app>.sx-syl-page-grid,html[data-samx-app=study] body.r-pyq #app .sx-pdf-grid,html[data-samx-app=notes] #app :is(.grid,.unit-list){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important;gap:12px!important}
+html[data-samx-app=study] body:is(.r-syllabus,.r-pyq) #app .sx-pdf-row,html[data-samx-app=notes] #app :is(.subject,.unit){box-sizing:border-box;width:100%!important;min-width:0!important;min-height:88px!important;height:100%!important;padding:12px 16px!important;border-radius:17px!important}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-secondary{display:flex!important;flex-direction:column;gap:14px;min-width:0}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-presets{height:auto!important;flex:1}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-daily{width:100%;margin:0!important}
+html[data-samx-app=study] body.r-timer #app>.sx-simple-music{width:100%!important;max-width:none!important;margin:0!important}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;border:0}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-row{width:100%;min-width:0;min-height:88px;padding:14px 16px;border:1px solid #fff9;border-radius:17px;color:#211947;background:linear-gradient(145deg,#f5efff,#cdc5f5);box-shadow:inset 0 2px 8px #fff,0 3px 0 #9b8ac8,0 5px 10px #17194d55;font-weight:700}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-row:nth-child(4n+2){background:linear-gradient(145deg,#f0fff7,#ccecdf)}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-row:nth-child(4n+3){background:linear-gradient(145deg,#fff0f8,#f5cde6)}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-row:nth-child(4n+4){background:linear-gradient(145deg,#f0f7ff,#c8def8)}
+html[data-samx-app=study] body.r-timer #app .sx-simple-music-row[aria-pressed=true]{outline:2px solid white;box-shadow:inset 0 0 10px white,0 0 16px #d9c5ff;color:#211947}
+html[data-samx-app=notes] .reader-top .reader-name{color:#29204a!important;opacity:1!important;min-width:0;overflow-wrap:anywhere}
+html[data-samx-app=notes] .reading-layout .chapter .note-paragraph{font-size:1.04rem;line-height:1.75;overflow-wrap:anywhere}
+html[data-samx-app=notes] .reading-layout .chapter .sx-chapter-body{max-width:100%;min-width:0}
+@media(max-width:680px){html[data-samx-app=study] body.r-syllabus #app>.sx-syl-page-grid,html[data-samx-app=study] body.r-pyq #app .sx-pdf-grid,html[data-samx-app=notes] #app :is(.grid,.unit-list),html[data-samx-app=study] body.r-timer #app .sx-simple-music-list{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body:is(.r-syllabus,.r-pyq) #app .sx-pdf-row,html[data-samx-app=notes] #app :is(.subject,.unit){min-height:76px!important;padding:10px 12px!important}}
