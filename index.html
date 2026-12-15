@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-samx-app="study">
-<head><script src="/samx-library-scope.js?v=3"></script><script defer src="/samx-pdf-viewer.js?v=4"></script>
+<head><script src="/samx-library-scope.js?v=4"></script><script defer src="/samx-pdf-viewer.js?v=4"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style><script>document.documentElement.dataset.sxBoot='1';</script><style>
@@ -231,7 +231,7 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .done{text-decoratio
 @media(max-width:760px){html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)}}
 html[data-samx-app=study][data-samx-layout=mobile] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app,html[data-samx-app=study][data-samx-layout=mobile] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:400px){html[data-samx-app=study] body.r-syllabus #app>details.card>summary{font-size:1rem;gap:6px}html[data-samx-app=study] body.r-syllabus #app>details.card>summary::before{width:28px;height:28px;flex-basis:28px;background-size:22px}html[data-samx-app=study] body.r-setup #app .two{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=12">
+</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=13">
 <style id="sx-syllabus-depth">
 /* Scoped to the syllabus; same soft pastel palette as the home/library surfaces. */
 html[data-samx-app=study] body.r-syllabus #app .sx-syl-page-grid{gap:16px!important}
@@ -442,6 +442,20 @@ function subjects(){
     if(S.done[prefix+'Indeterminate forms']&&S.done[prefix+"L'Hôpital's rule"]) S.done[prefix+"Indeterminate forms & L'Hôpital's rule"]=true;
     S.syllabusRevision[key]='exact-list-v1';
     save();
+  }
+  if(canonical && !S.syllabusRevision?.[key+'|course-scope-v3']){
+    const previous=S.extra[key]||{subjects:[],topics:{}};
+    const defaults=baseSyllabus(S.profile), normalize=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const known=new Map(Object.values(SYL.subjects).map(([n,t])=>[normalize(n),{name:n,topics:t}]));
+    const aliases={engineeringphysics:'physics',mathematicsicalculusandlinearalgebra:'maths1',mathematics1calculusandlinearalgebra:'maths1',programmingforproblemsolving:'pps',introductiontoiot:'iot',basicelectricalandelectronicsengineering:'beee',workshoptechnology:'wt',universalhumanvalues:'uhv'};
+    for(const [n,id] of Object.entries(aliases))if(SYL.subjects[id])known.set(n,{name:SYL.subjects[id][0],topics:SYL.subjects[id][1]});
+    const old=Array.isArray(previous.list)?previous.list:[...defaults.map(([name,topics])=>({name,topics:[...topics,...(previous.topics?.[name]||[])]})),...(previous.subjects||[]).map(name=>({name,topics:previous.topics?.[name]||[]}))];
+    const explicit=new Set(previous.explicitCatalog||[]), wanted=new Set(defaults.map(([n])=>normalize(n)));
+    const restored=defaults.map(([name,topics])=>{const match=old.find(x=>known.get(normalize(x.name))?.name===name||normalize(x.name)===normalize(name));return {name,topics:match?.topics?.length?[...match.topics]:[...topics]}});
+    for(const item of old){const match=known.get(normalize(item.name));if(!match||explicit.has(match.name)&&!wanted.has(normalize(match.name))){if(!restored.some(x=>normalize(x.name)===normalize(item.name)))restored.push({...item,topics:[...(item.topics||[])]});}}
+    S.syllabusArchive ||= {};S.syllabusArchive[key] ||= {};S.syllabusArchive[key]['before-course-scope-v3']=structuredClone(previous);
+    S.extra[key]={...previous,list:restored,explicitCatalog:[...explicit]};
+    S.syllabusRevision ||= {};S.syllabusRevision[key+'|course-scope-v3']=true;S.syllabusRevision[key+'|nine-catalogue-repair']=true;S.syllabusRevision[key+'|course-scope-v2']=true;save();
   }
   const ex = S.extra[key] || {subjects:[], topics:{}};
   if(ex.list){
@@ -1871,7 +1885,7 @@ const kind=h=>h.startsWith('#workspace/notes')?'notes':h.slice(1).split('/')[0]|
 const base=h=>kind(h)==='notes'?NR:'#'+kind(h);
 function lineage(h){const root=base(h);if(h===root)return [root];if(kind(h)==='notes'){let a;try{a=decodeURIComponent(h.split('/').slice(2).join('/')).split('/')}catch{return [root,h]}const n=v=>'#workspace/notes/'+encodeURIComponent(v);if(a[0]==='#read'&&a.length>=3)return [root,n('#subject/'+a[1]),n(a.slice(0,3).join('/')),...(a.length>3?[h]:[])];return [root,h]}return h.split('/').map((_,i,a)=>a.slice(0,i+1).join('/')).filter(x=>(x!=='#pyq/my'||x===h)&&x!=='#syllabus/subject')}
 let active=read(),stack=lineage(active),guard=!!H.state?.[M],leaving=false;
-if(guard){active=base(active);stack=[active];H.replaceState({[M]:1},'',active)}
+if(guard){active=base(active);stack=[active];H.replaceState({[M]:1},'',active);queueMicrotask(()=>emit(location.href))}
 function emit(old){dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}))}
 function go(raw){if(typeof raw!=='string')return;let h=raw.startsWith('#')?raw:'#'+raw;if(h===active&&read()===h)return;const old=location.href;
 if(h==='#home'){active=h;stack=[h];if(guard){leaving=true;H.back()}else{H.replaceState({},'',h);emit(old)}return}
@@ -1886,11 +1900,11 @@ addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.m
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="samx-aurora-tools.js?v=28"></script>
+<script src="samx-aurora-tools.js?v=29"></script>
 <script src="samx-page-limits.js?v=2"></script>
-<script src="samx-aurora.js?v=20"></script>
+<script src="samx-aurora.js?v=21"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=17"></script><script src="/samx-compact-sections.js?v=6"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=18"></script><script src="/samx-compact-sections.js?v=6"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>
