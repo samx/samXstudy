@@ -1,9 +1,14 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-04";
+const CACHE = "samx-release-2026-12-15-05";
 const FILES = [
+  "samx-compact-sections.css?v=1",
+  "samx-compact-sections.js?v=1",
+  "notes/app.js?v=aurora-master-11",
+  "notes/samx-preview-limits.js?v=2",
+  "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=2",
-  "samx-syllabus-interactive.js?v=3",
+  "samx-syllabus-interactive.js?v=4",
   "notes/index.html",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
