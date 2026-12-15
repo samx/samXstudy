@@ -27,7 +27,7 @@ function navigate(raw){
  if(window.samxWorkspace?.navigate(u.href))return;
  if(u.origin===location.origin&&u.pathname===location.pathname){
   const target=u.hash||'#home';
-  if(location.hash!==target){location.hash=target;}
+  if(location.hash!==target){window.sxSectionGo(target);}
  }else location.assign(u.href);
 }
 window.samxAurora={
