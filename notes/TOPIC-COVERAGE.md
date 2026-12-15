@@ -1,458 +1,563 @@
-# Topic coverage — Winter Shashi replacement
+# Bilingual notes — topic coverage
 
-9 subjects · 36 units · 366 chapter entries. Independent revision content; verify against official syllabus.
+9 subjects · 36 units · 471 lessons
 
 ## Mathematics-I: Calculus and Linear Algebra
 
 ### Calculus
-- Indeterminate forms and L'Hospital's rule
-- Maxima and minima
-- Rolle's, Lagrange's and Cauchy's Mean Value Theorems
-- Taylor's and Maclaurin's theorems and series
-- Curvature, evolutes and involutes
-- Beta and Gamma functions
-- Definite integrals and their applications
-- Surface area and volume of solids of revolution
+- Indeterminate forms & L'Hôpital's rule
+- Maxima & minima
+- Rolle's mean value theorem
+- Lagrange's mean value theorem
+- Cauchy's mean value theorem
+- Taylor's theorem & series
+- Maclaurin's theorem & series
+- Curvature, evolutes & involutes
+- Beta & Gamma functions
+- Definite integrals & their applications
+- Surface area & volume of solids of revolution
 
 ### Matrices
-- Matrix operations and determinants
+- Matrix operations & determinants
 - Elementary transformations
-- Inverse and rank of matrices
-- Normal and echelon forms
-- Systems of linear equations
+- Echelon form & normal form
+- Inverse of a matrix
+- Rank of a matrix
+- System of linear equations & consistency
 - Linear independence
 - Cramer's rule
-- Gauss elimination and Gauss-Jordan methods
+- Gauss elimination method
+- Gauss-Jordan method
 
-### Vector Spaces and Linear Transformations
-- Vector spaces and subspaces
-- Linear combinations and span
-- Linear dependence and independence
-- Basis and dimension
+### Vector Spaces & Linear Transformations
+- Vector spaces & subspaces
+- Linear combination & span
+- Linear dependence & independence
+- Basis & dimension
 - Linear transformations
-- Kernel, range and image
+- Kernel, range & image
+- Rank & nullity
 - Rank-Nullity theorem
 - Matrix representation of linear transformations
-- Composition and inverse of linear transformations
+- Composition & inverse of linear transformations
 
-### Eigenvalues and Inner Product Spaces
-- Eigenvalues and eigenvectors
+### Eigenvalues & Inner Product Spaces
+- Eigenvalues & eigenvectors
 - Characteristic equation
-- Symmetric, skew-symmetric and orthogonal matrices
-- Diagonalization and eigenbasis
+- Symmetric & skew-symmetric matrices
+- Orthogonal matrices
+- Diagonalization
+- Eigenspace & eigenbasis
 - Inner product spaces
-- Orthogonal vectors and complements
+- Orthogonal vectors
+- Orthogonal complement
 - Orthonormal basis
 - Gram-Schmidt orthogonalization
 
 ## Semiconductor Physics
 
 ### Quantum Mechanics
-- Photons and wave-particle duality
-- de Broglie hypothesis and matter waves
+- Limitations of classical mechanics
+- Blackbody radiation & Planck's law
+- Photoelectric effect
+- Compton effect
+- Wave-particle duality
+- de Broglie hypothesis & matter waves
 - Heisenberg uncertainty principle
-- Wave function
+- Wave function & its significance
 - Schrödinger wave equations
 - Particle in a one-dimensional box
 
 ### Electronic Materials
-- Drude model
-- Energy bands in solids
-- Conductors, insulators and semiconductors
+- Drude model & electrical conductivity
+- Energy band theory
+- Conductors, insulators & semiconductors
 - Density of states
-- Fermi level and Fermi energy
-- Effective mass
+- Fermi energy & Fermi level
+- Fermi occupation probability
+- Effective mass of electrons
+- Kronig-Penney model
+- E–k diagram
+- Direct & indirect band gaps
+- Phonons
 
 ### Semiconductors
-- Intrinsic and extrinsic semiconductors
-- P-type and N-type semiconductors
+- Intrinsic & extrinsic semiconductors
+- P-type & N-type semiconductors
 - Charge carrier transport
-- P-N junction
-- Semiconductor and optoelectronic devices
+- Carrier concentration
+- Temperature dependence of Fermi level
+- P-N junction & depletion region
+- Semiconductor & optoelectronic devices
+- Heterojunctions
+- Ohmic & Schottky contacts
+- Photoconductivity
+- Photovoltaic effect
 
 ### Lasers
-- Spontaneous and stimulated emission
+- Spontaneous & stimulated emission
 - Einstein coefficients
 - Population inversion
-- Laser fundamentals
+- Pumping mechanism
+- Two-, three- & four-level laser systems
 - Ruby laser
 - He-Ne laser
 - Semiconductor laser
+- Characteristics & applications of lasers
 
 ## Basic Electrical and Electronics Engineering
 
 ### Electric Circuits
-- Voltage, current, resistance and circuit elements
-- Resistors, inductors and capacitors
-- Independent and dependent sources
-- Ohm's law, KCL and KVL
-- DC circuit analysis
-- Series and parallel circuits
-- Superposition, Thevenin's and Norton's theorems
+- Voltage, current & resistance
+- Resistors, inductors & capacitors
+- Independent & dependent sources
+- Ohm's law
+- Kirchhoff's current law (KCL)
+- Kirchhoff's voltage law (KVL)
+- Series & parallel circuits
+- Nodal & loop analysis
+- Superposition theorem
+- Thevenin's theorem
+- Norton's theorem
 - Sinusoidal waveforms
-- Frequency and time period
-- Peak, average and RMS values
-- Phasor representation
+- Peak, average & RMS values
+- Frequency & phasors
 - Single-phase AC circuits
-- Active, reactive and apparent power
+- Active, reactive & apparent power
 - Power factor
-- Three-phase balanced circuits
-- Star and delta connections
+- Balanced three-phase circuits
+- Star & delta connections
 
 ### Transformers
-- Construction and working principle
-- Ideal and practical transformers
-- EMF equation and transformation ratio
-- Transformer losses
+- Construction & working principle
+- Ideal & practical transformers
+- EMF equation
+- Transformation ratio
 - Equivalent circuit
 - Phasor diagrams
-- Open-circuit and short-circuit tests
+- Transformer losses
+- Transformer tests
 - Transformer efficiency
 
 ### Electronic Devices
 - Semiconductor fundamentals
 - P-N junction diode
-- Forward and reverse bias
+- Forward & reverse bias
 - V-I characteristics
-- Rectification
-- LED
-- BJT, NPN and PNP transistors
-- CB, CE and CC configurations
+- Rectifiers
+- Light Emitting Diode (LED)
+- Bipolar Junction Transistor (BJT)
+- NPN & PNP transistors
+- CB, CE & CC configurations
 - Transistor as a switch
-- MOSFET fundamentals and operation
+- MOSFET fundamentals
 
 ### Digital Electronics
-- Decimal, binary, octal and hexadecimal systems
+- Number systems
 - Number system conversions
-- Binary addition and subtraction
-- 1's and 2's complement
-- Boolean algebra and simplification
-- SOP and POS
-- AND, OR, NOT, NAND, NOR, XOR and XNOR gates
+- Binary arithmetic
+- 1's & 2's complement
+- Boolean algebra
+- Boolean expression simplification
+- SOP & POS
+- Logic gates
 - Universal gates
 
 ## Engineering Chemistry
 
-### Atomic and Molecular Structure
-- Atomic structure and quantum numbers
+### Atomic & Molecular Structure
+- Atomic structure
+- Quantum numbers
 - Electronic configuration
 - Effective nuclear charge
-- Atomic and ionic radii
-- Ionization energy and electron affinity
-- Electronegativity and polarizability
+- Atomic radii & periodic properties
 - Oxidation states
-- Molecular Orbital Theory
-- Bonding and antibonding orbitals
-- Molecular orbital energy diagrams
-- Homonuclear and heteronuclear molecules
-- Molecular orbitals of butadiene and benzene
-- Crystal Field Theory and crystal field splitting
-- Band theory of solids
-- Doping and point defects
+- Molecular Orbital Theory (MOT)
+- Bonding & antibonding orbitals
+- Homonuclear & heteronuclear molecular orbital diagrams
+- Molecular orbitals of butadiene & benzene
+- Crystal Field Theory (CFT)
+- Crystal field splitting
+- Band theory
+- Doping & point defects
 
-### Stereochemistry and Organic Reactions
-- Molecular representation
-- Structural isomerism and stereoisomerism
-- Configuration and symmetry
-- Chirality and optical activity
-- Enantiomers and diastereomers
+### Stereochemistry & Organic Reactions
+- Representation of molecules
+- Structural isomerism
+- Stereoisomerism
+- Molecular configuration & symmetry
+- Chirality
+- Optical activity
 - R/S configuration
-- Conformational analysis of ethane, propane and butane
-- Substitution, addition and elimination reactions
-- Oxidation, reduction and cyclization
-- Chemistry of aspirin and paracetamol
+- Conformational analysis of ethane, propane & butane
+- Substitution reactions
+- Addition reactions
+- Elimination reactions
+- Oxidation & reduction
+- Cyclization reactions
+- Chemistry of aspirin & paracetamol
 
-### Intermolecular Forces, Water and Corrosion
-- Ionic and dipole-dipole interactions
+### Intermolecular Forces, Water & Corrosion
+- Ionic interactions
+- Dipole-dipole interactions
 - Van der Waals forces
 - Hydrogen bonding
-- Real gases and real gas equations
+- Real gases & equations of state
 - Critical phenomena
-- Temporary and permanent hardness of water
+- Hardness of water
 - EDTA method
-- Lime-soda and zeolite processes
+- Lime-soda process
+- Zeolite process
 - Demineralisation
-- Dry and wet corrosion
+- Dry & wet corrosion
 - Electrochemical corrosion
-- Corrosion prevention and protective coatings
+- Factors affecting corrosion
+- Corrosion prevention & protective coatings
 
 ### Spectroscopic Techniques
 - Electromagnetic radiation
 - Interaction of radiation with matter
 - UV-Visible spectroscopy
-- IR spectroscopy and molecular vibrations
-- NMR spectroscopy and chemical shifts
-- MRI fundamentals
+- Infrared spectroscopy
+- Molecular vibrations
+- NMR spectroscopy
+- Chemical shift
+- MRI
 - Flame photometry
 - Applications of spectroscopy
 
 ## Workshop Technology
 
-### Manufacturing Processes and Safety
-- Introduction and classification of manufacturing processes
-- Conventional and non-conventional manufacturing
+### Manufacturing Processes & Safety
+- Introduction to manufacturing
+- Classification of manufacturing processes
+- Conventional manufacturing
+- Non-conventional manufacturing
 - Additive manufacturing
-- Industrial and workshop safety
-- Types and causes of industrial accidents
-- Accident prevention and first aid
-- Plant layout and its types
+- Industrial safety
+- Industrial accidents & prevention
+- First aid
+- Plant layout & its types
 
-### Forming, Carpentry and Fitting
-- Hot and cold working
-- Rolling, extrusion, forging and drawing
-- Wire drawing and spinning
+### Forming, Carpentry & Fitting
+- Hot & cold working
+- Rolling
+- Extrusion
+- Forging
+- Drawing
 - Sheet metal operations
-- Shearing, punching, blanking, piercing and bending
-- Timber properties, types and defects
-- Carpentry tools and operations
-- Fitting tools and operations
+- Timber & its properties
+- Carpentry tools & operations
+- Fitting tools & operations
+- Measurement tools
 - Glass cutting
 
-### Casting and Machine Tools
-- Casting fundamentals and processes
-- Patterns and pattern allowances
-- Moulding sand and its properties
-- Gating systems and risers
-- Metal melting and cupola furnace
-- Casting defects and remedies
+### Casting & Machine Tools
+- Casting processes
+- Patterns & pattern allowances
+- Moulding sand & its properties
+- Mould preparation
+- Gating system & risers
+- Cupola furnace
+- Casting defects & remedies
 - Plastic moulding
-- Lathe machine and its operations
-- Turning, facing and thread cutting
-- CNC machining
-- Shaper and planer machines
+- Lathe machine
+- Turning & facing
+- Taper & thread cutting
+- CNC machines
+- Shaper & planer machines
 
-### Joining and Welding
-- Classification of welding processes
-- Gas welding
-- Resistance welding
-- Spot and seam welding
-- Arc welding
-- TIG and MIG welding
+### Joining & Welding
+- Classification of welding
 - Welding equipment
-- Welding defects and remedies
-- Soldering and brazing
+- Gas welding
+- Arc welding
+- Resistance welding
+- Spot & seam welding
+- TIG welding
+- MIG welding
+- Welding defects
+- Soldering
+- Brazing
 
 ## Universal Human Values
 
-### Value Education and Human Aspirations
-- Understanding and need for value education
-- Basic guidelines of value education
+### Value Education & Human Aspirations
+- Meaning & need of value education
+- Guidelines for value education
 - Self-exploration
 - Natural acceptance
 - Experiential validation
 - Basic human aspirations
-- Happiness and prosperity
-- Human goals and priorities
+- Continuous happiness & prosperity
+- Human goals & priorities
+- Right understanding
 
 ### Harmony in the Human Being
-- Coexistence of Self and Body
-- Needs of Self and Body
-- Happiness and physical facilities
-- Understanding activities of the Self
-- Harmony between Self and Body
-- Self-regulation and health
+- Coexistence of Self & Body
+- Needs of Self & Body
+- Activities of Self
+- Harmony between Self & Body
+- Self-regulation (Sanyam)
+- Health (Swasthya)
+- Programme for self-regulation & health
 
-### Harmony in Family and Society
-- Family as the basic unit of human interaction
-- Trust and respect
-- Affection and care
-- Guidance and reverence
-- Glory and gratitude
+### Harmony in Family & Society
+- Harmony in family
+- Trust
+- Respect
+- Affection
+- Care
+- Guidance
+- Reverence
+- Glory
+- Gratitude
 - Love
-- Justice in relationships
-- Understanding society
+- Justice in human relationships
+- Harmony in society
 - Undivided society
 - Universal human order
 
-### Harmony in Nature and Existence
-- Understanding nature
+### Harmony in Nature & Existence + Module V (Professional Ethics)
+- Harmony in nature
 - Four orders of nature
 - Material order
-- Plant or bio order
+- Plant order
 - Animal order
 - Human order
-- Interconnectedness and mutual fulfilment
+- Interconnectedness
+- Mutual fulfilment
 - Coexistence
+- Module V: Ethical human conduct
 - Professional ethics
-- Ethical human conduct
+- Professional competence
 - Holistic development
+- Humanistic education
+- Humanistic constitution
+- Universal human order
+- Holistic technologies
+- Transition towards a value-based life
 
 ## Programming for Problem Solving
 
 ### Computer Fundamentals
-- Introduction, characteristics and classification of computers
-- Computer block diagram
-- Input and output units
-- CPU, ALU and Control Unit
-- Primary and secondary memory
+- Introduction & characteristics of computers
+- Classification of computers
+- Block diagram of a computer
+- Central Processing Unit (CPU)
+- Arithmetic Logic Unit (ALU)
+- Control Unit
+- Input & output devices
+- Primary & secondary memory
+- RAM & ROM
 - Memory hierarchy
-- RAM and ROM
-- Memory units and conversions
-- System and application software
+- Memory units
+- System software
+- Application software
 - Operating systems
-- Decimal, binary, octal and hexadecimal systems
-- Number system conversions
+- Number systems & conversions
 - Binary arithmetic
-- ASCII, BCD, EBCDIC, Excess-3 and Gray code
+- ASCII
+- BCD
+- EBCDIC
+- Excess-3 code
+- Gray code
 
-### Problem-solving Techniques
-- Logical and numerical problem-solving
-- Algorithms and their characteristics
-- Flowcharts and symbols
+### Problem-Solving Techniques
+- Logical & numerical problem-solving
+- Algorithms
+- Flowcharts & symbols
 - Pseudocode
-- Machine, assembly and high-level languages
-- Compiler, interpreter and assembler
-- Compilation and program execution
-- Syntax and logical errors
+- Machine language
+- Assembly language
+- High-level languages
+- Compiler
+- Interpreter
+- Assembler
+- Program execution
+- Syntax errors
+- Logical errors
+- Runtime errors
 - Debugging
 - Structure of a C program
 
 ### C Programming Fundamentals
-- History and features of C
-- Character sets and escape sequences
+- History & features of C
+- Character set & tokens
+- Keywords & identifiers
+- Variables & constants
+- Data types
 - Format specifiers
-- Tokens, keywords and identifiers
-- Variables, constants and data types
-- Type conversion and type casting
-- Arithmetic, relational and logical operators
-- Assignment, bitwise and conditional operators
-- Operator precedence and associativity
-- Input and output statements
-- if, if-else, nested if and else-if
+- Type conversion & type casting
+- Arithmetic operators
+- Relational & logical operators
+- Assignment operators
+- Bitwise operators
+- Conditional operators
+- Operator precedence & associativity
+- Input & output statements
+- If & if-else statements
+- Nested if & else-if ladder
 - Switch statement
-- For, while and do-while loops
+- For loop
+- While loop
+- Do-while loop
 - Nested loops
-- Break and continue
-- One-dimensional and multidimensional arrays
-- Strings and string handling functions
-- Linear search and binary search
+- Break & continue
+- One-dimensional arrays
+- Multidimensional arrays
+- Strings & string handling functions
+- Linear search
+- Binary search
 - Bubble sort
 
 ### Advanced C Programming
-- Function declaration, definition and calling
-- Library and user-defined functions
-- Call by value and reference through pointers
+- Functions
+- Function declaration & definition
+- Function calling
+- Call by value
+- Reference-style operations using pointers
 - Recursion
-- Factorial and Fibonacci using recursion
-- Preprocessor directives and macros
+- Factorial & Fibonacci using recursion
+- Preprocessor directives
+- Macros
 - Storage classes
-- Structures and unions
-- Pointers and pointer arithmetic
-- Pointers with arrays and functions
+- Structures
+- Unions
+- Pointers
+- Pointer declaration & initialization
+- Pointer arithmetic
+- Pointers with arrays & functions
 - Generic pointers
 - Self-referential structures
 - Linked lists
 - File handling
 - Dynamic memory allocation
-- malloc(), calloc(), realloc() and free()
-- Time and space complexity
+- malloc(), calloc(), realloc() & free()
+- Time & space complexity
 
 ## Introduction to Internet of Things
 
-### Networking and IoT Sensing
+### Networking & IoT Sensing
 - Introduction to computer networks
-- LAN, MAN and WAN
+- LAN, MAN & WAN
 - Network topologies
-- Layered network models
-- OSI and TCP/IP models
+- OSI model
+- TCP/IP model
+- Introduction to IoT
 - Evolution of IoT
 - Characteristics of IoT
 - IoT architecture
 - IoT enabling technologies
 - IoT networking components
-- Sensors and their types
-- Sensor characteristics and selection
+- Sensors & their types
+- Characteristics of sensors
+- Sensor selection
 - Sensing considerations
-- Actuators and their types
+- Measurement errors
+- Actuators & their types
+- Characteristics of actuators
 
-### IoT Processing and Device Design
+### IoT Processing & Device Design
 - IoT data formats
-- Data collection and processing
-- Importance of IoT processing
+- Data collection
+- Data processing
+- Importance of processing
 - Processing topologies
-- Edge, fog and cloud processing
+- Edge computing
+- Fog computing
+- Cloud processing
 - IoT device design
-- Hardware and software selection
+- Hardware & software components
 - Device selection considerations
 - Processing offloading
 
-### Cloud Computing and Sensor-Cloud
+### Cloud Computing & Sensor-Cloud
 - Introduction to cloud computing
 - Cloud computing architecture
-- Cloud deployment models
-- Public, private, hybrid and community cloud
-- Cloud service models
-- IaaS, PaaS and SaaS
+- Public cloud
+- Private cloud
+- Hybrid cloud
+- Community cloud
+- Infrastructure as a Service (IaaS)
+- Platform as a Service (PaaS)
+- Software as a Service (SaaS)
 - Virtualization
 - Virtual machines
 - Cloud implementation
-- Service Level Agreements (SLA)
+- Service Level Agreement (SLA)
 - Sensor-cloud architecture
 - Sensors-as-a-Service
 
-### IoT Applications and Analytics
+### IoT Applications & Analytics
+- IoT in agriculture
 - Smart agriculture
-- Agricultural IoT systems
 - Smart irrigation
-- Agricultural case studies
 - Vehicular IoT
 - Connected vehicles
 - Vehicle monitoring
-- Healthcare IoT
+- IoT in healthcare
 - Remote patient monitoring
 - Wearable devices
-- Healthcare case studies
-- IoT analytics
-- Data collection and analysis
+- IoT data analytics
+- Data collection & analysis
+- IoT application case studies
 
 ## English
 
-### Writing Skills and Common Errors
-- Fundamentals of English grammar
+### Writing Skills & Common Errors
+- English grammar
 - Sentence construction
-- Parts of speech
-- Nouns, pronouns and verbs
-- Adjectives and adverbs
+- Sentence structure
+- Nouns
+- Pronouns
+- Verbs
+- Adjectives
+- Adverbs
 - Prepositions
 - Subject-verb agreement
 - Noun-pronoun agreement
 - Verb patterns
-- Sentence structure
 - Common grammatical errors
 
-### Vocabulary and Grammatical Cohesion
+### Vocabulary & Grammatical Cohesion
 - Vocabulary development
 - Word formation
-- One-word substitutions
-- Idioms and phrases
-- Present, past and future tenses
-- Active and passive voice
-- Direct and indirect speech
+- One-word substitution
+- Idioms & phrases
+- Present tense
+- Past tense
+- Future tense
+- Active & passive voice
+- Direct & indirect speech
 - Grammatical cohesion
 - Sentence correction
-- Appropriate word usage
+- Correct word usage
 
-### Oral Communication and Phonetics
+### Oral Communication & Phonetics
 - Introduction to communication
-- Verbal and non-verbal communication
+- Verbal communication
+- Non-verbal communication
 - Oral communication
-- Communication barriers
-- Phonetics and speech sounds
-- Vowels and consonants
-- Phonemes and syllables
-- Word stress and sentence stress
-- Intonation
+- Barriers to communication
+- Introduction to phonetics
+- Speech sounds
+- Vowels & consonants
+- Phonemes
+- Syllables
 - Phonetic transcription
-- Pronunciation skills
+- Word stress
+- Sentence stress
+- Intonation
+- Pronunciation
 
-### Reading and Official Writing
+### Reading & Official Writing
 - Reading comprehension
 - Reading techniques
-- Identifying main ideas
+- Identification of main ideas
 - Supporting details
-- Vocabulary in context
 - The Secret of Work – Swami Vivekananda
-- Patriotism Beyond Politics and Religion – Dr. A.P.J. Abdul Kalam
+- Patriotism Beyond Politics & Religion
 - Official letter writing
 - Formal correspondence
 - Academic writing

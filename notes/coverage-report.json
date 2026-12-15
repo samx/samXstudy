@@ -1,10 +1,10 @@
 {
-  "edition": "winter-shashi-v1",
+  "edition": "bilingual-471-v1",
   "subjects": 9,
   "units": 36,
-  "chapters": 366,
-  "examples": 394,
-  "formulas": 76,
+  "chapters": 471,
+  "examples": 942,
+  "formulas": 471,
   "simulations": 15,
   "coverage": [
     {
@@ -14,22 +14,22 @@
         {
           "id": "u1",
           "title": "Calculus",
-          "chapters": 8
+          "chapters": 11
         },
         {
           "id": "u2",
           "title": "Matrices",
-          "chapters": 8
+          "chapters": 10
         },
         {
           "id": "u3",
-          "title": "Vector Spaces and Linear Transformations",
-          "chapters": 9
+          "title": "Vector Spaces & Linear Transformations",
+          "chapters": 10
         },
         {
           "id": "u4",
-          "title": "Eigenvalues and Inner Product Spaces",
-          "chapters": 8
+          "title": "Eigenvalues & Inner Product Spaces",
+          "chapters": 11
         }
       ]
     },
@@ -40,22 +40,22 @@
         {
           "id": "u1",
           "title": "Quantum Mechanics",
-          "chapters": 6
+          "chapters": 10
         },
         {
           "id": "u2",
           "title": "Electronic Materials",
-          "chapters": 6
+          "chapters": 11
         },
         {
           "id": "u3",
           "title": "Semiconductors",
-          "chapters": 5
+          "chapters": 11
         },
         {
           "id": "u4",
           "title": "Lasers",
-          "chapters": 7
+          "chapters": 9
         }
       ]
     },
@@ -66,22 +66,22 @@
         {
           "id": "u1",
           "title": "Electric Circuits",
-          "chapters": 16
+          "chapters": 19
         },
         {
           "id": "u2",
           "title": "Transformers",
-          "chapters": 8
+          "chapters": 9
         },
         {
           "id": "u3",
           "title": "Electronic Devices",
-          "chapters": 10
+          "chapters": 11
         },
         {
           "id": "u4",
           "title": "Digital Electronics",
-          "chapters": 8
+          "chapters": 9
         }
       ]
     },
@@ -91,23 +91,23 @@
       "units": [
         {
           "id": "u1",
-          "title": "Atomic and Molecular Structure",
-          "chapters": 15
+          "title": "Atomic & Molecular Structure",
+          "chapters": 14
         },
         {
           "id": "u2",
-          "title": "Stereochemistry and Organic Reactions",
-          "chapters": 10
+          "title": "Stereochemistry & Organic Reactions",
+          "chapters": 14
         },
         {
           "id": "u3",
-          "title": "Intermolecular Forces, Water and Corrosion",
-          "chapters": 12
+          "title": "Intermolecular Forces, Water & Corrosion",
+          "chapters": 15
         },
         {
           "id": "u4",
           "title": "Spectroscopic Techniques",
-          "chapters": 8
+          "chapters": 10
         }
       ]
     },
@@ -117,23 +117,23 @@
       "units": [
         {
           "id": "u1",
-          "title": "Manufacturing Processes and Safety",
-          "chapters": 7
+          "title": "Manufacturing Processes & Safety",
+          "chapters": 9
         },
         {
           "id": "u2",
-          "title": "Forming, Carpentry and Fitting",
-          "chapters": 9
-        },
-        {
-          "id": "u3",
-          "title": "Casting and Machine Tools",
+          "title": "Forming, Carpentry & Fitting",
           "chapters": 11
         },
         {
+          "id": "u3",
+          "title": "Casting & Machine Tools",
+          "chapters": 13
+        },
+        {
           "id": "u4",
-          "title": "Joining and Welding",
-          "chapters": 9
+          "title": "Joining & Welding",
+          "chapters": 11
         }
       ]
     },
@@ -143,23 +143,23 @@
       "units": [
         {
           "id": "u1",
-          "title": "Value Education and Human Aspirations",
-          "chapters": 8
+          "title": "Value Education & Human Aspirations",
+          "chapters": 9
         },
         {
           "id": "u2",
           "title": "Harmony in the Human Being",
-          "chapters": 6
+          "chapters": 7
         },
         {
           "id": "u3",
-          "title": "Harmony in Family and Society",
-          "chapters": 10
+          "title": "Harmony in Family & Society",
+          "chapters": 14
         },
         {
           "id": "u4",
-          "title": "Harmony in Nature and Existence",
-          "chapters": 11
+          "title": "Harmony in Nature & Existence + Module V (Professional Ethics)",
+          "chapters": 18
         }
       ]
     },
@@ -170,22 +170,22 @@
         {
           "id": "u1",
           "title": "Computer Fundamentals",
-          "chapters": 14
+          "chapters": 21
         },
         {
           "id": "u2",
-          "title": "Problem-solving Techniques",
-          "chapters": 10
+          "title": "Problem-Solving Techniques",
+          "chapters": 16
         },
         {
           "id": "u3",
           "title": "C Programming Fundamentals",
-          "chapters": 19
+          "chapters": 28
         },
         {
           "id": "u4",
           "title": "Advanced C Programming",
-          "chapters": 17
+          "chapters": 23
         }
       ]
     },
@@ -195,23 +195,23 @@
       "units": [
         {
           "id": "u1",
-          "title": "Networking and IoT Sensing",
-          "chapters": 14
+          "title": "Networking & IoT Sensing",
+          "chapters": 18
         },
         {
           "id": "u2",
-          "title": "IoT Processing and Device Design",
-          "chapters": 9
-        },
-        {
-          "id": "u3",
-          "title": "Cloud Computing and Sensor-Cloud",
+          "title": "IoT Processing & Device Design",
           "chapters": 12
         },
         {
+          "id": "u3",
+          "title": "Cloud Computing & Sensor-Cloud",
+          "chapters": 15
+        },
+        {
           "id": "u4",
-          "title": "IoT Applications and Analytics",
-          "chapters": 13
+          "title": "IoT Applications & Analytics",
+          "chapters": 12
         }
       ]
     },
@@ -221,23 +221,23 @@
       "units": [
         {
           "id": "u1",
-          "title": "Writing Skills and Common Errors",
-          "chapters": 11
+          "title": "Writing Skills & Common Errors",
+          "chapters": 13
         },
         {
           "id": "u2",
-          "title": "Vocabulary and Grammatical Cohesion",
-          "chapters": 10
+          "title": "Vocabulary & Grammatical Cohesion",
+          "chapters": 12
         },
         {
           "id": "u3",
-          "title": "Oral Communication and Phonetics",
-          "chapters": 11
+          "title": "Oral Communication & Phonetics",
+          "chapters": 15
         },
         {
           "id": "u4",
-          "title": "Reading and Official Writing",
-          "chapters": 11
+          "title": "Reading & Official Writing",
+          "chapters": 10
         }
       ]
     }
