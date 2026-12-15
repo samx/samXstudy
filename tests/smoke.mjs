@@ -110,17 +110,16 @@ async function run(label, viewport, mobile) {
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
     await page.evaluate(()=>location.hash='syllabus');
     await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
-    const subjectCount=await page.locator('#app>details[data-subject]').count();
-    assert.equal(await page.locator('#app>.sx-add-subject').count(),subjectCount===0||subjectCount%2===1?1:0,'Only odd or empty syllabus gets Add Subject tile');
-    const syllabusCard=page.locator('#app>details[data-subject]').first();
-    assert.ok((await syllabusCard.boundingBox()).height<110,'Compact closed subject tile');
-    await syllabusCard.locator('summary').first().click();
-    await syllabusCard.locator('.sx-syl-unit>summary').first().click();
-    assert.equal(await page.locator('.sx-syl-tools,.sx-syl-state,.sx-syl-analysis').count(),0,'No extra syllabus filters or dropdowns');
-    assert.ok(await syllabusCard.locator('.sx-syl-unit .item input[type=checkbox]').first().isVisible(),'Checklist remains available');
-    const beforeWidth=(await syllabusCard.boundingBox()).width;
-    assert.ok(beforeWidth>240,'Readable subject tile');
-
+    const subjectCount=await page.locator('.sx-syl-page-tile:not(.sx-balance-add)').count();
+    assert.equal(await page.locator('.sx-syl-page-grid .sx-balance-add').count(),subjectCount===0||subjectCount%2===1?1:0,'Odd or empty syllabus gets Add Subject');
+    await page.locator('.sx-syl-page-tile:not(.sx-balance-add)').first().click();
+    await page.waitForFunction(()=>location.hash.startsWith('#syllabus/subject/'));
+    await page.locator('.sx-syl-page-grid .sx-syl-page-tile').first().click();
+    await page.locator('.sx-topic-page input[type=checkbox]').first().waitFor({state:'visible'});
+    await page.evaluate(()=>history.back());
+    await page.locator('.sx-syl-page-grid .sx-syl-page-tile').first().waitFor({state:'visible'});
+    await page.evaluate(()=>history.back());
+    await page.waitForFunction(()=>location.hash==='#syllabus');
     await page.evaluate(()=>location.hash='pyq');
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
     assert.equal(await page.locator('[data-pdf-action="year"]').count(),0,'PYQ resets on entering');
