@@ -18,7 +18,7 @@
 | Workspace | Persistent navigation between Study, Notes and Papers; fullscreen coordination |
 | PWA | Installable app shell, offline fallback and network-first updates |
 
-This is an independent student project, not an official university service. Academic material and dates should be cross-checked against MDU notices. No server or paid API is required for the core app. Optional Firebase sync is disabled unless explicitly configured.
+This is an independent student project, not an official university service. Academic material and dates should be cross-checked against MDU notices. No server or paid API is required for the core app. Student profiles and progress are stored locally; no Firebase login or cloud sync is included.
 
 ## Architecture
 
@@ -36,7 +36,7 @@ The current production entry point is `index.html`: it contains the base applica
 | `notes/` | Integrated notes reader, content and assets |
 | `focus-music/`, `focus-wallpapers/` | Focus assets; retain source attribution |
 | `manifest.json`, `sw.js`, `vercel.json` | PWA and deployment/cache configuration |
-| `app.js`, `app.css`, `config.js`, `syllabus.js`, `pyq-list.js`, `sync.js` | Earlier extracted counterparts; production logic is inline in index.html. Audit before editing or deleting. |
+| `syllabus.js` | Shared course and subject mapping used by Study, Notes and validation. |
 | `check.js`, `.github/workflows/`, `docs/` | Validation, automation and maintenance documentation |
 
 ## Local development
@@ -55,7 +55,7 @@ Open `http://localhost:8000/`. Use a local HTTP server rather than double-clicki
 
 ## Content maintenance
 
-- **Notes:** update the reviewed catalogue under `notes/`; keep the two JSON backups in sync with `notes/content.js`. Run the notes release checker.
+- **Notes:** update the reviewed catalogue under `notes/`; keep `notes/content-backup.json` in sync with `notes/content.js`. Run the notes release checker.
 - **PYQs:** publish companion papers and dates in the [SamX Papers repository](https://github.com/samx/samX-Papers), whose `library.json` is read by the main app. Preserve subject/year/semester metadata and source rights.
 - **Syllabus:** production syllabus data and course mapping are in `index.html`. Verify against the current university syllabus before publishing.
 - **Focus music:** preserve the existing music preparation workflow and source/license file; audio is not precached by the main service worker.

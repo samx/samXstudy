@@ -1552,18 +1552,6 @@ document.addEventListener("change", e=>{
   save(); render();
 });
 
-/* ===== OPTIONAL LOGIN / SYNC (sync.js + Firebase). Login zaruri nahi. ===== */
-const syncCard = () => { const y=window.SamxSync;
-  if(!y||!y.enabled) return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${L("Optional. Coming soon.","Optional hai. Jaldi aa raha hai.")}</p></section>`;
-  return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${y.user?esc(y.user.email||""):L("Optional. Use it only if you want your data on all devices.","Optional. Sab devices par data chahiye to hi use karo.")}</p>
-  <div class="row">${y.user?`<button class="btn main" data-act="syncUp">${L("Save to cloud","Cloud me save")}</button><button class="btn" data-act="syncDown">${L("Load from cloud","Cloud se lao")}</button><button class="btn" data-act="syncOut">${L("Log out","Log out")}</button>`:`<button class="btn main" data-act="syncIn">${L("Login with Google","Google se login")}</button>`}</div></section>`; };
-const _prefs = SCREENS.prefs; SCREENS.prefs = () => _prefs() + syncCard();
-Object.assign(ACTIONS, {
-  syncIn:()=>{ window.SamxSync.login(); }, syncOut:()=>{ window.SamxSync.logout(); },
-  syncUp:()=>{ window.SamxSync.push(JSON.stringify(S)); },
-  syncDown:()=>{ window.SamxSync.pull().then(t=>{ if(t){ try{ S=cleanBackup(t); save(); applyLook(); render(); }catch(e){} } }); }
-});
-window.addEventListener("samx-sync", () => render());
 /* SamXStudy PYQ Studio v3 — insert before loadShared() in the existing main script. */
 ;(() => {
   const ownerKey='samx-pyq-owner-v2';
@@ -1824,33 +1812,7 @@ if(S.profile && UNIVERSITIES[S.profile.uni]) S.profile.college=UNIVERSITIES[S.pr
 if(S.profile && !UNIVERSITIES[S.profile.uni]?.courses[S.profile.course]) S.profile=null;
 applyLook(); go(); tick();
 
-;(()=>{ const m=document.querySelector(".made"); if(m) m.textContent=(window.SAMX_CONFIG||{}).madeBy||"Made by SamX"; })();
-
-</script>
-<script type="module">
-/* SamX Study: optional login + cloud sync (Firebase). Login zaruri nahi.
-   Jab tak js/config.js me firebase null hai, Settings me login card "coming soon" dikhata hai.
-   Setup README.md me likha hai. */
-const FIREBASE_CONFIG = null; // Student cloud sync intentionally disabled.
-const api = window.SamxSync = { enabled:false, user:null };
-const ping = () => window.dispatchEvent(new Event("samx-sync"));
-if (FIREBASE_CONFIG) {
-  const V = "https://www.gstatic.com/firebasejs/10.12.2/";
-  try {
-    const [{ initializeApp }, A, F] = await Promise.all([import(V+"firebase-app.js"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
-    const app = initializeApp(FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
-    const ref = () => F.doc(db, "users", auth.currentUser.uid);
-    Object.assign(api, {
-      enabled:true,
-      login:() => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(()=>{}),
-      logout:() => A.signOut(auth),
-      push:text => F.setDoc(ref(), { data:text, at:Date.now() }).catch(()=>{}),
-      pull:() => F.getDoc(ref()).then(d => d.exists() ? d.data().data : null).catch(()=>null)
-    });
-    A.onAuthStateChanged(auth, u => { api.user = u; ping(); });
-  } catch (e) { api.enabled = false; }
-}
-ping();
+;(()=>{ const m=document.querySelector(".made"); if(m) m.textContent="Made by SamX"; })();
 
 </script>
 <script>
