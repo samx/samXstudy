@@ -18,6 +18,18 @@ function fixturePDF(){
 const fixture=fixturePDF();
 async function run(label, viewport, mobile) {
   const context = await browser.newContext({viewport, isMobile:mobile, hasTouch:mobile});
+  // Exercise native fullscreen on desktop and rejected fullscreen fallback on mobile.
+  await context.addInitScript(({mobile})=>{
+    window.__pdfFullscreenRequests=0;
+    const native=Element.prototype.requestFullscreen;
+    if(native)Element.prototype.requestFullscreen=function(options){
+      if(this===document.documentElement&&location.hash==='#pyq'){
+        window.__pdfFullscreenRequests++;
+        if(mobile)return Promise.reject(new DOMException('Fullscreen blocked for fallback test','NotAllowedError'));
+      }
+      return native.call(this,options);
+    };
+  },{mobile});
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', e => pageErrors.push(e.message));
@@ -71,13 +83,19 @@ async function run(label, viewport, mobile) {
     const overlay=page.locator('dialog.sx-reader-overlay');
     await overlay.locator('[data-rendered="true"] canvas').waitFor({state:'visible',timeout:25000});
     const bounds=await overlay.boundingBox();
-    assert.ok(Math.abs(bounds.width-viewport.width)<2,'Reader fills viewport width');
-    assert.ok(Math.abs(bounds.height-viewport.height)<2,'Reader fills viewport height');
+    const screen=await page.evaluate(()=>({width:innerWidth,height:innerHeight,native:document.fullscreenElement===document.documentElement,requests:window.__pdfFullscreenRequests}));
+    assert.ok(Math.abs(bounds.width-screen.width)<2,'Reader fills viewport width');
+    assert.ok(Math.abs(bounds.height-screen.height)<2,'Reader fills viewport height');
+    assert.ok(screen.requests>=1,'Paper click requests browser fullscreen');
+    assert.equal(screen.native,!mobile,'Native fullscreen or denied fallback');
+    const arrow=await overlay.getByRole('button',{name:'Back to question papers'}).boundingBox();
+    assert.ok(arrow.x<50,'Back arrow on left');
     assert.equal(await overlay.locator('button:visible').count(),1,'Only close control visible');
     const pixel=await overlay.locator('canvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(Math.floor(c.width*.25),Math.floor(c.height*.7),1,1).data));
     assert.ok(pixel[2]>pixel[0]&&pixel[0]<100,'Actual PDF page rendered');
-    await overlay.getByRole('button',{name:'Close question paper'}).click();
+    await overlay.getByRole('button',{name:'Back to question papers'}).click();
     await overlay.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!document.fullscreenElement);
     assert.ok(await page.locator('[data-pdf-action="open"]').isVisible(),'Returns to same paper list');
     await page.goto(base + '/notes/#notes', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelector('#app')?.innerText.trim().length > 30);

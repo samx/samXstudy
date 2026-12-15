@@ -13,3 +13,5 @@ The default library follows the selected course and semester using the existing 
 
 ## Minimal PDF reader
 Papers now open in a full-viewport native dialog with a single close button. PDF.js 4.10.38 (pinned jsDelivr legacy build and matching worker) renders original PDF bytes to high-resolution canvases, with lazy page rendering and width fitting on mobile and desktop. Native browser zoom is available where supported. On load failure only, retry and direct-open fallback are displayed. Browser Back and Escape close the viewer. The renderer requires connectivity to the PDF and PDF.js CDN on first load; no new storage permissions or content writes are used.
+
+The reader requests native browser fullscreen on the initial paper click, before opening its full-viewport dialog. If unsupported or denied, it keeps the full-viewport layout. The sole normal-mode control is a top-left back arrow; it restores the previous paper list and exits fullscreen only when the reader entered it.

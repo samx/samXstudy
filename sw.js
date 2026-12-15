@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-15-pdf-reader-03";
+const CACHE = "samx-release-2026-12-15-pdf-fullscreen-04";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -9,8 +9,8 @@ const FILES = [
   "samx-compact-sections.js?v=2",
   "notes/app.js?v=course-scope-12",
   "samx-library-scope.js?v=1",
-  "samx-library-polish.css?v=2",
-  "samx-pdf-viewer.js?v=1",
+  "samx-library-polish.css?v=3",
+  "samx-pdf-viewer.js?v=2",
   "syllabus.js?v=1",
   "notes/samx-preview-limits.js?v=2",
   "samx-page-limits.js?v=2",
