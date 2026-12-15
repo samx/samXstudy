@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-fast-navigation-07";
+const CACHE = "samx-release-2026-12-16-aurora-library-08";
 const FILES = [
   "install.html",
   "samx-install.js?v=1",
@@ -16,12 +16,12 @@ const FILES = [
   "samx-page-limits.js?v=2",
   "samx-cozy-release.css?v=1",
   "samx-topic-priorities.js?v=2",
-  "samx-syllabus-interactive.js?v=6",
+  "samx-syllabus-interactive.js?v=7",
   "notes/index.html",
   "notes/content.js?v=20261216-1",
   "notes/visuals.js?v=20261216-1",
-  "samx-unified-polish.css?v=1",
-  "samx-syllabus-interactive.js?v=6",
+  "samx-unified-polish.css?v=2",
+  "samx-syllabus-interactive.js?v=7",
   "samx-focus-native.css",
   "samx-syllabus-interactive.js",
   "samx-workspace.js",
