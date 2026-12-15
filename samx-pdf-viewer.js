@@ -2,25 +2,24 @@
 (()=>{
 'use strict';
 const CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
-let dialog,scroller,status,closeButton,session=null,library=null,previousFocus=null,backPending=false,opening=false,ownsFullscreen=false,openSequence=0;
+let dialog,scroller,status,session=null,library=null,previousFocus=null,backPending=false,opening=false,ownsFullscreen=false,wasFullscreen=false,openSequence=0;
 const marker='samxPdfReader';
 function make(){
  if(dialog)return;
  dialog=document.createElement('dialog');dialog.className='sx-reader-overlay';dialog.setAttribute('aria-label','Question paper reader');
- dialog.innerHTML='<button class="sx-reader-close" type="button" aria-label="Back to question papers" title="Back (Esc)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h13"/></svg></button><div class="sx-reader-scroll" tabindex="0" aria-label="Question paper pages"><div class="sx-reader-status" role="status"></div></div>';
- document.body.append(dialog);scroller=dialog.querySelector('.sx-reader-scroll');status=dialog.querySelector('.sx-reader-status');closeButton=dialog.querySelector('button');
- closeButton.addEventListener('click',()=>close());
+ dialog.innerHTML='<div class="sx-reader-scroll" tabindex="0" aria-label="Question paper pages"><div class="sx-reader-status" role="status"></div></div>';
+ document.body.append(dialog);scroller=dialog.querySelector('.sx-reader-scroll');status=dialog.querySelector('.sx-reader-status');
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
  dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
 }
 function release(){
  const s=session;session=null;if(!s)return;
  s.observer?.disconnect();for(const task of s.renders)try{task.cancel()}catch{}
- if(s.task)Promise.resolve(s.task.destroy()).catch(()=>{});
+ s.controller?.abort();if(s.task)Promise.resolve(s.task.destroy()).catch(()=>{});
  for(const canvas of scroller.querySelectorAll('canvas')){canvas.width=0;canvas.height=0}
 }
 function hide(){
- ++openSequence;opening=false;
+ ++openSequence;opening=false;wasFullscreen=false;
  release();if(dialog?.open)dialog.close();document.documentElement.classList.remove('sx-reader-active');
  if(scroller){scroller.replaceChildren(status);status.textContent=''}
  if(ownsFullscreen){ownsFullscreen=false;if(document.fullscreenElement===document.documentElement)try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}}
@@ -32,7 +31,11 @@ function close(){
 }
 addEventListener('popstate',()=>{backPending=false;if(dialog?.open&&history.state?.[marker]!==true)hide()});
 addEventListener('hashchange',()=>{if(dialog?.open||opening)hide()});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)ownsFullscreen=false});
+document.addEventListener('fullscreenchange',()=>{
+ if(document.fullscreenElement){if(dialog?.open)wasFullscreen=true;return}
+ ownsFullscreen=false;
+ if(wasFullscreen&&dialog?.open)close();
+});
 function showError(s){
  if(session!==s)return;
  s.observer?.disconnect();for(const task of s.renders)try{task.cancel()}catch{}
@@ -41,6 +44,16 @@ function showError(s){
  const retry=document.createElement('button');retry.type='button';retry.className='btn';retry.textContent='Retry';retry.onclick=()=>{if(session===s)start(s.url,s.title)};
  const direct=document.createElement('a');direct.className='btn';direct.href=s.url;direct.target='_blank';direct.rel='noopener noreferrer';direct.textContent='Open PDF directly';
  status.append(p,retry,direct);status.hidden=false;scroller.replaceChildren(status);
+}
+let warmed=false;
+function warm(){
+ if(!warmed){
+  warmed=true;
+  for(const [rel,href] of [['preconnect','https://cdn.jsdelivr.net'],['preconnect','https://utdhcnorhewzrhpvnnma.supabase.co'],['modulepreload',CDN+'legacy/build/pdf.worker.mjs']]){
+   const link=document.createElement('link');link.rel=rel;link.href=href;link.crossOrigin='anonymous';document.head.append(link);
+  }
+ }
+ return getLibrary().catch(()=>null);
 }
 function getLibrary(){
  if(!library)library=import(CDN+'legacy/build/pdf.mjs').then(pdfjs=>{pdfjs.GlobalWorkerOptions.workerSrc=CDN+'legacy/build/pdf.worker.mjs';return pdfjs}).catch(e=>{library=null;throw e});
@@ -68,7 +81,7 @@ function queue(s,item){if(session!==s||item.state!=='waiting'||item.queued)retur
 async function pump(s){if(s.busy)return;s.busy=true;try{while(session===s&&s.queue.length){const item=s.queue.shift();await draw(s,item);if(item.state==='failed')break}}finally{s.busy=false}}
 async function start(url,title){
  release();scroller.replaceChildren(status);scroller.scrollTop=0;status.hidden=false;status.setAttribute('role','status');status.textContent='Opening question paper…';
- const s={url,title,task:null,pdf:null,renders:new Set(),observer:null,queue:[],busy:false};session=s;
+ const s={url,title,task:null,pdf:null,renders:new Set(),observer:null,queue:[],busy:false,controller:new AbortController()};session=s;
  try{
   const pdfjs=await getLibrary();if(session!==s)return;
   s.task=pdfjs.getDocument({url,isEvalSupported:false,enableXfa:false,disableFontFace:false,cMapUrl:CDN+'cmaps/',cMapPacked:true,standardFontDataUrl:CDN+'standard_fonts/'});
@@ -93,7 +106,7 @@ window.SamXPdfViewer={open(raw,title){
  const show=()=>{
   if(id!==openSequence)return;opening=false;
   dialog.showModal();root.classList.add('sx-reader-active');try{history.pushState({...history.state,[marker]:true},'',location.href)}catch{}
-  dialog.setAttribute('aria-label',title||'Question paper reader');closeButton.focus({preventScroll:true});start(url.href,title);
+  dialog.setAttribute('aria-label',title||'Question paper reader');wasFullscreen=!!document.fullscreenElement;scroller.focus({preventScroll:true});start(url.href,title);
  };
  // Request fullscreen directly during the paper click, before loading PDF.js or opening the modal.
  // A dialog itself cannot be fullscreened; the document root can.
@@ -107,5 +120,5 @@ window.SamXPdfViewer={open(raw,title){
   }catch{show()}
  }else show();
  return true
-},close};
+},close,warm};
 })();
