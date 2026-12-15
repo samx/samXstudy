@@ -231,7 +231,7 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .done{text-decoratio
 @media(max-width:760px){html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)}}
 html[data-samx-app=study][data-samx-layout=mobile] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app,html[data-samx-app=study][data-samx-layout=mobile] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:400px){html[data-samx-app=study] body.r-syllabus #app>details.card>summary{font-size:1rem;gap:6px}html[data-samx-app=study] body.r-syllabus #app>details.card>summary::before{width:28px;height:28px;flex-basis:28px;background-size:22px}html[data-samx-app=study] body.r-setup #app .two{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=10">
+</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=4"><link rel="stylesheet" href="/samx-unified-polish.css?v=11">
 <style id="sx-syllabus-depth">
 /* Scoped to the syllabus; same soft pastel palette as the home/library surfaces. */
 html[data-samx-app=study] body.r-syllabus #app .sx-syl-page-grid{gap:16px!important}
@@ -681,7 +681,7 @@ function render(){
 }
 function go(){
   let h = location.hash.slice(1);
-  if(/^syllabus(?:\/|$)/.test(h))h="syllabus";if(/^timer(?:\/|$)/.test(h))h="timer";
+  if(/^syllabus(?:\/|$)/.test(h))h="syllabus";if(/^timer(?:\/|$)/.test(h))h="timer";if(/^planner(?:\/|$)/.test(h))h="planner";if(/^prefs(?:\/|$)/.test(h))h="prefs";
   if (/^(?:pyqs?(?:[/-]|$)|papers?(?:-|$)|workspace\/papers(?:\/|$))/i.test(h)) h="pyq";
   if(h.startsWith("paper-")){ if(lib.paper!==h.slice(6)){ lib.paper=h.slice(6); } h="paper"; }
   else { lib.open=null; lib.jump=null; }
@@ -691,7 +691,7 @@ function go(){
   lib.msg=""; lib.sure=null;
   // Papers aur Explorer ke filters alag rahen
   if((route==="pyq"||route==="pyq-explore") && lib.filterPage!==route){ ACTIONS.clearFilters(); lib.filterPage=route; }
-  draft = null; editId = null; askReset = false; askRestore = false;
+  draft = null; editId = route==="planner" ? location.hash.match(/^#planner\/task\/([a-z0-9]+)$/)?.[1]||null : null; askReset = false; askRestore = false;
   render(); window.scrollTo(0,0);
   $("#app").classList.remove("enter");
   if(route==="paper") setTimeout(scrollJump,60);
@@ -745,9 +745,9 @@ function setFull(on){full=false;window.samxFullscreen?.toggle();}
 /* ---------- Clicks and forms ---------- */
 const ACTIONS = {
   toggleTask:el=>{ const t=S.tasks.find(x=>x.id===el.dataset.id); t.done=el.checked; },
-  editTask:el=>{ editId=el.dataset.id; setTimeout(()=>{ $("#t-title").focus(); }); },
-  cancelEdit:()=>{ editId=null; },
-  focusTask:el=>{ S.timer.task=el.dataset.id; if(S.timer.mode!=="focus") setMode("focus"); location.hash="timer"; },
+  editTask:el=>{ window.sxSectionGo("#planner/task/"+encodeURIComponent(el.dataset.id)); },
+  cancelEdit:()=>{ editId=null; if(route==="planner")window.sxSectionGo("#planner"); },
+  focusTask:el=>{ S.timer.task=el.dataset.id; if(S.timer.mode!=="focus") setMode("focus"); window.sxSectionGo("#timer"); },
   delTask:el=>{ S.tasks=S.tasks.filter(x=>x.id!==el.dataset.id); if(editId===el.dataset.id) editId=null; },
   delExam:el=>{ S.exams=S.exams.filter(x=>x.id!==el.dataset.id); },
   filter:el=>{ filter=el.dataset.v; },
@@ -822,7 +822,7 @@ document.addEventListener("submit", e=>{
   if(kind==="task" && clean(d.title)){
     const data={title:clean(d.title), subject:d.subject, due:d.due, pomo:Math.min(20,Math.max(0,Math.round(+d.pomo)||0))};
     if(editId) Object.assign(S.tasks.find(x=>x.id===editId), data); else S.tasks.push({id:uid(), done:false, ...data});
-    editId=null; filter="open";
+    editId=null; filter="open"; if(route==="planner"&&location.hash.startsWith("#planner/task")){save();window.sxSectionGo("#planner");return;}
   }
   if(kind==="exam" && clean(d.name)) (S.exams||(S.exams=[])).push({id:uid(), name:clean(d.name), date:d.date, key:pkey()});
   if(kind==="topic"||kind==="subject"){
@@ -1750,7 +1750,7 @@ window.addEventListener("samx-sync", () => render());
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6m-6 4h6"/></svg>';
   let lastPath="";
   function parsePath(){const m=/^#pyq(?:\/(my|all)(?:\/([a-z0-9-]+)(?:\/(\d{4}))?)?)?$/.exec(location.hash);scope=m?.[1]==="all"?"all":"my";chosenSubject=m?.[2]||null;chosenYear=m?.[3]?Number(m[3]):null;if(lastPath!==location.hash){lastPath=location.hash;expanded=false}}
-  function step(hash,back=false,replace=false){if(hash===location.hash)return;if(back&&history.state?.sxPyqFrom===hash){history.back();return}const old=location.href;const state={...history.state};delete state.samxPdfReader;if(!back&&!replace)state.sxPyqFrom=location.hash;else if(!replace)delete state.sxPyqFrom;history[back||replace?"replaceState":"pushState"](state,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange",{oldURL:old,newURL:location.href}))}
+  function step(hash,back=false,replace=false){if(window.sxSectionGo){window.sxSectionGo(hash);return}if(hash===location.hash)return;if(back&&history.state?.sxPyqFrom===hash){history.back();return}const old=location.href;const state={...history.state};delete state.samxPdfReader;if(!back&&!replace)state.sxPyqFrom=location.hash;else if(!replace)delete state.sxPyqFrom;history[back||replace?"replaceState":"pushState"](state,"",hash);window.dispatchEvent(new HashChangeEvent("hashchange",{oldURL:old,newURL:location.href}))}
   const pathFor=(s=scope,sub=null,year=null)=>"#pyq"+(s==="all"||sub?"/"+s:"")+(sub?"/"+sub:"")+(year?"/"+year:"");
   SCREENS.pyq=()=>{
     parsePath();
@@ -1864,16 +1864,33 @@ new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.no
 window.samxTypeset();
 </script>
 <!-- samx-v2-upgrade -->
+<script>/* Section-local navigation: one browser-history slot and in-memory ancestors. */
+(()=>{'use strict';const H=history,M='sxSectionV2',NR='#workspace/notes/'+encodeURIComponent('#notes');
+const read=()=>location.hash||'#home';
+const kind=h=>h.startsWith('#workspace/notes')?'notes':h.slice(1).split('/')[0]||'home';
+const base=h=>kind(h)==='notes'?NR:'#'+kind(h);
+function lineage(h){const root=base(h);if(h===root)return [root];if(kind(h)==='notes'){let a;try{a=decodeURIComponent(h.split('/').slice(2).join('/')).split('/')}catch{return [root,h]}const n=v=>'#workspace/notes/'+encodeURIComponent(v);if(a[0]==='#read'&&a.length>=3)return [root,n('#subject/'+a[1]),n(a.slice(0,3).join('/')),...(a.length>3?[h]:[])];return [root,h]}return h.split('/').map((_,i,a)=>a.slice(0,i+1).join('/')).filter(x=>x!=='#pyq/my'||x===h)}
+let active=read(),stack=lineage(active),guard=!!H.state?.[M],leaving=false;
+if(guard){active=base(active);stack=[active];H.replaceState({[M]:1},'',active)}
+function emit(old){dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}))}
+function go(raw){if(typeof raw!=='string')return;let h=raw.startsWith('#')?raw:'#'+raw;if(h===active&&read()===h)return;const old=location.href;
+if(h==='#home'){active=h;stack=[h];if(guard){leaving=true;H.back()}else{H.replaceState({},'',h);emit(old)}return}
+stack=lineage(h);active=h;if(!guard){if(read()!=='#home')H.replaceState({},'','#home');H.pushState({[M]:1},'',h);guard=true}else H.replaceState({[M]:1},'',h);emit(old)}
+window.sxSectionGo=go;
+addEventListener('popstate',e=>{if(!guard){if(e.state?.[M]){active=base(read());stack=[active];guard=true;H.replaceState({[M]:1},'',active);emit(location.href)}return}
+if(e.state?.[M])return;const old=location.href;if(leaving||stack.length<=1){leaving=false;guard=false;active='#home';stack=[active];if(read()!==active)H.replaceState({},'',active)}else{stack.pop();active=stack.at(-1);H.pushState({[M]:1},'',active)}emit(old)},true);
+addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download')||a.target&&a.target!=='_self'||a.hasAttribute('data-jump'))return;let u;try{u=new URL(a.href,location.href)}catch{return}if(u.origin!==location.origin)return;let h=u.hash;if(['/notes','/notes/','/notes/index.html'].includes(u.pathname)){h='#workspace/notes/'+encodeURIComponent(h||'#notes')}else if(!['/','/index.html'].includes(u.pathname))return;if(!/^#(?:home|syllabus|planner|timer|pyq|prefs|exams|datesheet|workspace\/notes)(?:\/|$)/.test(h))return;e.preventDefault();e.stopImmediatePropagation();go(h)},true);
+})();</script>
 <script src="samx-v2.js"></script>
 <script src="samx-xmas.js?v=6"></script>
 <script src="samx-winter.js?v=6"></script>
 <script src="samx-planner.js"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="samx-aurora-tools.js?v=26"></script>
+<script src="samx-aurora-tools.js?v=27"></script>
 <script src="samx-page-limits.js?v=2"></script>
-<script src="samx-aurora.js?v=19"></script>
+<script src="samx-aurora.js?v=20"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=5"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=16"></script><script src="/samx-compact-sections.js?v=5"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/samx-topic-priorities.js?v=3"></script><script src="/samx-syllabus-interactive.js?v=17"></script><script src="/samx-compact-sections.js?v=6"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>
