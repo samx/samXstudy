@@ -258,6 +258,8 @@ With the local static server running on port 8000, execute:
 ```bash
 node tests/static-load.mjs
 node tests/notes-loading.mjs
+node tests/admin-smoke.mjs
+node tests/service-worker.mjs
 node tests/smoke.mjs
 ```
 
@@ -288,7 +290,7 @@ The [validation workflow](.github/workflows/validate.yml) runs on pushes to main
 
 | Area | Remaining work / verification |
 | --- | --- |
-| Admin | Authenticated owner portal, role-based permissions, draft/publish workflow and audit log |
+| Admin | Existing authenticated portal at /admin/; verify activation, role permissions, publication and audit workflow against the live backend |
 | Architecture | Consolidate remaining inline/classic runtime and theme layers after regression tests |
 | Academic content | Expand verified course/semester coverage, provenance, and actual PYQ-to-topic mapping |
 | Mobile | Real-device responsive, accessibility, fullscreen and touch testing |

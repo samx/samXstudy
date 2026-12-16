@@ -92,3 +92,16 @@
   html[data-samx-app=study] #app :is(.sx-syl-page-tile,.sx-pdf-row,.nf-tile),
   html[data-samx-app=notes] #app :is(.subject,.unit),body:has(>#mobile.mobile-nav) .tile{transition:none!important;animation:none!important}
 }
+
+/* Keep keyboard focus visible without changing the normal desktop or touch appearance. */
+@media screen and (max-width:900px){
+  html[data-samx-app=study] #app :is(button,a,[role=button]):focus-visible,
+  html[data-samx-app=notes] #app :is(button,a,[role=button]):focus-visible,
+  body:has(>#mobile.mobile-nav) :is(button,a,[role=button]):focus-visible{
+    outline:3px solid #282045!important;outline-offset:3px!important;
+    box-shadow:0 0 0 2px #fff!important;
+  }
+  html[data-samx-app=study] #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile) > *,
+  html[data-samx-app=notes] #app :is(.subject,.unit) > *,
+  body:has(>#mobile.mobile-nav) .tile > *{min-width:0;overflow-wrap:anywhere}
+}

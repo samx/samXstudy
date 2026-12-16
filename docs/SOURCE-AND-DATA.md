@@ -60,3 +60,11 @@ Runtime cache is bounded to 100 non-shell public asset URLs, separate from the 7
 - Added read-only subject, topic and paper metadata views over the existing published content; verified anonymous counts (9 subjects, 36 units, 471 topics, 45 paper metadata records), no anonymous update privilege. This is normalized read access, not a physical table migration. The original content remains authoritative, so edits cannot drift between two stores.
 - Added a bounded local 80-request/8-concurrency load smoke test. Browser suite uses the actual app section router rather than directly assigning URL hashes; failures still block release.
 - Existing theme cascade, audio files and media URLs are retained pending visual and storage verification. Media source migration requires authenticated binary upload capability, verification and a playback smoke test. No credentials or speculative remote URLs are committed.
+
+## Maintenance review — 2026-12-16
+
+- Keep active root theme and integration layers in their existing paths until a dedicated visual-regression migration. Main, Notes and Aurora each load a different cascade; moving a CSS file can change relative asset resolution even when its rules stay identical.
+- New code belongs under src/core (state and navigation), src/features/<feature> (behavior), src/ui (shared styles), src/data (public catalog configuration), or src/pwa (install integration). Keep standalone admin and notes entrypoints separate. Root sw.js must keep root scope.
+- Ignore local dependencies, secret environment files, logs and browser test outputs via .gitignore. This does not remove already-tracked files or secrets from history.
+- Service worker authorization, owner and admin/API exclusions now precede unit-cache dispatch; regression test covers public and excluded requests. Existing public unit cache and student localStorage are preserved.
+- Mobile-only focus visibility and long tile text handling are tightened. Theme colors and desktop layout remain intentionally unchanged. Review browser CI and preview before merging; this is not a full visual or live-backend certification.
