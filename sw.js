@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-legacy-ui-cleanup-1";
+const CACHE = "samx-release-2026-12-16-mobile-midnight-6";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-5",
+  "src/ui/mobile-layout.css?v=mobile-6",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
@@ -88,7 +88,7 @@ const FILES = [
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=unit-loader-1",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=organize-2"
+  "src/features/home/dashboard.js?v=mobile-6"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
