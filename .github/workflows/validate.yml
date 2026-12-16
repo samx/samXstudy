@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: node check.js
+      - run: node tests/focus-sound.mjs
       - run: node notes/check-release.mjs
   browser-smoke:
     runs-on: ubuntu-24.04

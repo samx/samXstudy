@@ -33,7 +33,7 @@
 | Notes | Integrated reader; English and Roman Hinglish, summaries, formulas, worked examples, diagrams, code, search, bookmarks and progress |
 | PYQ library | Native course/subject/year PDF browsing, Supabase Storage listing, original PDF reader, refresh and direct-open fallback on load failure |
 | Planner | Tasks, deadlines, datesheet, exam planning and study-session tools |
-| Focus | Focus/break timer, themed templates, wallpapers, music playlists, track selection and volume |
+| Focus | Focus/break timer, themed templates, wallpapers, procedural focus soundscapes, variants, rain mixing and volume |
 | Learn with AI | Opens a contextual ChatGPT prompt for the selected topic; not an embedded AI model or paid API |
 | Owner tools | Local Notes/PYQ Studio and datesheet editing/export workflows; **not authenticated online administration** |
 | PWA | Installable web app, responsive layouts, cached shell and previously opened units when available offline |
@@ -125,13 +125,13 @@ samXstudy/
 │   ├── vendor/mathjax/            # Vendored math renderer and license
 │   └── check-release.mjs          # Notes consistency validator
 ├── assets/                        # Shared visual assets
-├── focus-music/                   # Playlist manifest, audio and attribution
+├── src/features/focus/            # Procedural Web Audio engine and noise worklet
 ├── focus-wallpapers/              # Focus imagery
 ├── scripts/
 │   └── build-notes-data.mjs       # Reproducible catalogue/unit generation
 ├── supabase/migrations/           # Published read-only catalog views
 ├── tests/                        # Local load and browser smoke checks
-├── .github/workflows/             # CI and audio preparation
+├── .github/workflows/             # CI checks
 ├── docs/                         # Maintenance and architecture guidance
 ├── samx-*.js, samx-*.css          # Existing design/compatibility layers
 ├── library.json                   # Bundled library metadata fallback
@@ -222,14 +222,14 @@ The second line is an example filename format, not a claim about an actual avail
 
 - Publish dates only after checking the official notice, course, semester, paper code, date and time; keep source provenance.
 - Owner Studio saves/exports local edits. Publishing to everyone requires a reviewed repository update or authorized backend write; a browser owner flag does not grant backend permissions.
-- Keep audio, font and image licenses with the assets. The music preparation workflow and [source attribution](focus-music/LICENSE-SOURCE.txt) describe the existing audio pipeline.
+- Keep audio, font and image licenses with the assets. Focus sounds are generated locally by the Web Audio engine; no bundled MP3s or external audio service.
 
 ## Caching and PWA
 
 - HTML/documents and mutable shell resources favor network freshness with exact-URL offline fallback. Versioned assets may use cache-first behavior.
 - `sw.js` owns the shell release cache and maintains separate bounded caches for **72 visited unit URLs** and **100 other runtime asset URLs**.
 - Initial catalogue loading does not fetch every unit. Offline unit access depends on prior successful loading/caching; the entire library is not available offline by default.
-- Cross-origin requests, non-GET requests, audio under `focus-music/` and range requests bypass the service worker.
+- Cross-origin requests, non-GET requests, legacy audio URLs and range requests bypass the service worker.
 - Vercel config prevents stale HTML/JS/CSS/JSON responses and preserves selected old paths through rewrites.
 - When changing cached code, update versioned asset references and the matching precache entries together; bump the release cache ID as appropriate. Do not clear personal localStorage to resolve an app-shell cache issue.
 
@@ -310,7 +310,7 @@ Use focused branches/commits, preserve existing public routes and local state, i
 - [Notes guide](notes/README.md)
 - [Handoff](HANDOFF.md) and [changelog](CHANGELOG.md)
 
-**License:** No top-level project LICENSE file was present in the inspected repository. Public visibility does not by itself grant permission to reuse the code or academic/media content. Respect individual source licenses, including the vendored MathJax license and audio attribution.
+**License:** No top-level project LICENSE file was present in the inspected repository. Public visibility does not by itself grant permission to reuse the code or academic/media content. Respect individual source licenses, including the vendored MathJax license.
 
 Built as the SamX student study ecosystem.
 

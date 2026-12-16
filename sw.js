@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-clean-assets-1";
+const CACHE = "samx-release-2026-12-16-focus-sounds-1";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-5",
   "install.html",
@@ -56,7 +56,9 @@ const FILES = [
   "samx-winter.js?v=6",
   "src/features/planner/planner.js?v=d19e66b1b895",
   "samx-master.js?v=7",
-  "samx-aurora-tools.js?v=30",
+  "src/features/focus/sound-engine.js?v=1",
+  "src/features/focus/noise-worklet.js?v=1",
+  "samx-aurora-tools.js?v=31",
   "src/ui/page-limits.js?v=3c4c06fc469e",
   "samx-aurora.js?v=21",
   "samx-ecosystem.js",
