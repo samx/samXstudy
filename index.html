@@ -135,7 +135,7 @@ html[data-samx-app=study] body.r-syllabus #app .sx-section-hero{background:linea
 html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow h1{color:#fff!important;text-shadow:0 2px 5px #091b42!important;font-weight:600!important}
 html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow p{color:#f5f8ff!important;text-shadow:0 1px 4px #091b42!important;font-weight:700!important;font-size:clamp(.85rem,1.35vw,1.05rem)!important;line-height:1.4}
 html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow .sx-library-wordmark,html[data-samx-app=study] body.r-pyq #app .sx-pdf-banner .grow .sx-library-wordmark{display:none!important}
-</style><link rel="stylesheet" href="/src/ui/mobile-layout.css?v=mobile-6"></head>
+</style><link rel="stylesheet" href="/src/ui/mobile-layout.css?v=mobile-7"></head>
 <body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="SamX Study — Home"><img src="/samx-round-icon.svg" alt=""><img src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147"></a>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
@@ -175,7 +175,7 @@ ping();
 <script src="/src/ui/math-render.js?v=organize-2"></script>
 <!-- samx-v2-upgrade -->
 <script src="/src/core/navigation.js?v=legacy-pyq-2"></script>
-<script src="samx-v2.js"></script>
+<script src="samx-v2.js?v=mobile-7"></script>
 <script src="samx-xmas.js?v=6"></script>
 <script src="samx-winter.js?v=6"></script>
 <script src="/src/features/planner/planner.js?v=d19e66b1b895"></script>
@@ -183,7 +183,7 @@ ping();
 <script src="/src/features/focus/sound-engine.js?v=1"></script>
 <script src="samx-aurora-tools.js?v=31"></script>
 <script src="/src/ui/page-limits.js?v=3c4c06fc469e"></script>
-<script src="samx-aurora.js?v=21"></script>
+<script src="samx-aurora.js?v=mobile-7"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
 <script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=093aecec90b4"></script><script src="/src/features/syllabus/interactive.js?v=a824b04254bf"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
