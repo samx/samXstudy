@@ -97,3 +97,125 @@ html[data-samx-app=notes] #app[data-sx-chapter] .reader-top{position:sticky!impo
 @media(max-width:520px){html[data-samx-app=notes] #app .nr-ai{font-size:11px!important;padding:7px!important}html[data-samx-app=notes] #app .nr-ai-section{font-size:11px!important}html[data-samx-app=notes] #app .nr-tile-tools{gap:4px}html[data-samx-app=notes] #app .nr-tick,html[data-samx-app=notes] #app .nr-save{width:32px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){html[data-samx-app=notes] #app .nr-section,html[data-samx-app=notes] #app .nr-chapter,html[data-samx-app=notes] #app .nr-playing .nr-node{animation:none!important;transition:none!important}}
 @media print{html[data-samx-app=notes] #app .nr-section{box-shadow:none!important;animation:none!important}html[data-samx-app=notes] #app .nr-tile-tools,html[data-samx-app=notes] #app .nr-ai-section{display:none!important}}
+
+/* Reader refresh: shared SamX palette, normal-flow controls and a compact chapter index.
+   Specificity is scoped to the reader so catalogue, Studio and main app stay unchanged. */
+@media screen {
+html[data-samx-app=notes] body #app#app:has(>.reader-top){
+ --nr-paper:var(--sx-surface);--nr-soft:var(--sx-t2);--nr-line:var(--sx-line);
+ --nr-accent:var(--sx-accent);--nr-ink:var(--sx-ink);--nr-muted:var(--sx-muted);
+ --nr-control:color-mix(in srgb,var(--sx-surface) 76%,var(--sx-t5));
+ --nr-card:linear-gradient(145deg,color-mix(in srgb,var(--sx-surface) 82%,var(--sx-t2)),color-mix(in srgb,var(--sx-surface) 66%,var(--sx-t5)));
+}
+html[data-samx-app=notes] body #app#app>.reader-top{
+ position:relative!important;inset:auto!important;z-index:1!important;
+ box-sizing:border-box!important;width:calc(min(100%,1510px) - 2 * clamp(12px,2vw,28px))!important;
+ max-width:none!important;min-width:0!important;margin:0 auto 0!important;padding:10px 14px!important;
+ background:var(--nr-card)!important;color:var(--nr-ink)!important;border:1px solid var(--nr-line)!important;
+ border-radius:19px!important;box-shadow:var(--sx-shadow)!important;backdrop-filter:none!important;
+}
+html[data-samx-app=notes] body #app#app>.reader-top .toolbar{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+ gap:9px!important;width:100%;max-width:none!important;min-width:0!important;margin:0!important;
+}
+html[data-samx-app=notes] body #app#app .reader-top .reader-name{
+ flex:1 1 180px;min-width:0!important;display:block!important;color:var(--nr-ink)!important;
+ font:700 clamp(14px,1.3vw,18px)/1.35 var(--nr-diagram)!important;overflow-wrap:anywhere;
+}
+html[data-samx-app=notes] body #app#app .reader-top .tabs{
+ display:flex!important;flex-wrap:nowrap!important;gap:3px!important;align-items:stretch!important;
+ min-width:0!important;max-width:100%!important;padding:3px!important;border:1px solid var(--nr-line)!important;
+ border-radius:13px!important;background:var(--nr-control)!important;box-shadow:inset 0 1px 4px #0000000c!important;
+}
+html[data-samx-app=notes] body #app#app .reader-top :is(.btn,.tabs button){
+ box-sizing:border-box!important;min-width:0!important;min-height:40px!important;padding:8px 11px!important;
+ border:1px solid transparent!important;border-radius:10px!important;font:700 13px/1.25 var(--nr-diagram)!important;
+ color:var(--nr-ink)!important;text-align:center;white-space:normal!important;background:transparent!important;
+ box-shadow:none!important;transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+html[data-samx-app=notes] body #app#app .reader-top .btn{background:var(--nr-control)!important;border-color:var(--nr-line)!important}
+html[data-samx-app=notes] body #app#app .reader-top :is(.tabs button,#bookmark)[aria-pressed=true]{
+ color:var(--nr-accent)!important;background:var(--nr-paper)!important;border-color:var(--nr-accent)!important;
+ box-shadow:0 2px 5px #00000012!important;
+}
+html[data-samx-app=notes] body #app#app .reading-layout .nr-index{
+ box-sizing:border-box!important;display:block!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;margin:0 0 15px!important;padding:0!important;border:1px solid var(--nr-line)!important;
+ border-radius:19px!important;background:var(--nr-card)!important;color:var(--nr-ink)!important;
+ box-shadow:var(--sx-shadow)!important;overflow:hidden!important;
+}
+html[data-samx-app=notes] body #app#app[data-sx-chapter] .reading-layout .nr-index{display:none!important}
+html[data-samx-app=notes] body #app#app .nr-index:not([open])>:not(summary){display:none!important}
+html[data-samx-app=notes] body #app#app .nr-index-toggle{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(60px,110px) 14px;align-items:center;gap:12px;
+ list-style:none!important;cursor:pointer;min-height:72px;padding:12px 16px!important;margin:0!important;
+ color:var(--nr-ink)!important;background:none!important;border:0!important;box-shadow:none!important;
+}
+html[data-samx-app=notes] body #app#app .nr-index-toggle::-webkit-details-marker{display:none}
+html[data-samx-app=notes] body #app#app .nr-index-toggle::after{content:none!important}
+html[data-samx-app=notes] body #app#app .nr-index-icon{
+ display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--nr-line);border-radius:13px;
+ background:var(--nr-paper);color:var(--nr-accent);font:700 25px/1 var(--nr-diagram);
+}
+html[data-samx-app=notes] body #app#app .nr-index-title{display:grid;gap:3px;min-width:0}
+html[data-samx-app=notes] body #app#app .nr-index-title strong{font:600 clamp(18px,2vw,23px)/1.2 var(--nr-head)}
+html[data-samx-app=notes] body #app#app .nr-index-title small{font:700 12px/1.3 var(--nr-diagram);color:var(--nr-muted)}
+html[data-samx-app=notes] body #app#app .nr-index-progress{display:block;width:100%;height:7px;accent-color:var(--nr-accent);border:0;border-radius:10px;overflow:hidden}
+html[data-samx-app=notes] body #app#app .nr-index-chevron{width:9px;height:9px;border-right:2px solid var(--nr-accent);border-bottom:2px solid var(--nr-accent);transform:rotate(45deg);transition:transform .18s ease}
+html[data-samx-app=notes] body #app#app .nr-index[open] .nr-index-chevron{transform:rotate(225deg)}
+html[data-samx-app=notes] body #app#app .nr-index .toc{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px!important;
+ padding:12px 14px!important;border-top:1px solid var(--nr-line);margin:0!important;
+}
+html[data-samx-app=notes] body #app#app .nr-index .toc a{
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0;min-height:44px;
+ border:1px solid var(--nr-line)!important;border-radius:11px!important;padding:8px 10px!important;
+ background:var(--nr-paper)!important;color:var(--nr-ink)!important;font:600 14px/1.4 var(--nr-diagram)!important;
+ text-decoration:none!important;overflow-wrap:anywhere;transition:background .18s,transform .18s;
+}
+html[data-samx-app=notes] body #app#app .nr-index-number{font:700 12px/1 var(--nr-number);color:var(--nr-accent)}
+html[data-samx-app=notes] body #app#app .nr-index-arrow{color:var(--nr-accent);font-size:21px}
+html[data-samx-app=notes] body #app#app .nr-index .nr-done-link .nr-index-arrow{font-size:0}
+html[data-samx-app=notes] body #app#app .nr-index .nr-done-link .nr-index-arrow::after{content:'✓';font-size:17px;color:var(--green)}
+html[data-samx-app=notes] body #app#app .nr-index>.actions{padding:0 14px 14px!important;margin:0!important;gap:8px!important}
+html[data-samx-app=notes] body #app#app .nr-index>.actions .btn{background:var(--nr-paper)!important;color:var(--nr-ink)!important;border:1px solid var(--nr-line)!important;min-height:44px!important}
+html[data-samx-app=notes] body #app#app .reading .chapter.nr-chapter{
+ background:var(--nr-card)!important;color:var(--nr-ink)!important;border:1px solid var(--nr-line)!important;
+ border-radius:19px!important;box-shadow:var(--sx-shadow)!important;animation:none!important;scroll-margin-top:12px!important;
+}
+html[data-samx-app=notes] body #app#app .reading .chapter.nr-done{border-color:var(--green)!important}
+html[data-samx-app=notes] body #app#app .reading .chapter.nr-chapter .sx-chapter-fold>summary h2{color:var(--nr-ink)!important;overflow-wrap:anywhere}
+html[data-samx-app=notes] body #app#app .reading .chapter.nr-chapter .sx-chapter-body{background:transparent!important;color:var(--nr-ink)!important}
+html[data-samx-app=notes] body #app#app[data-sx-chapter] .reading .chapter.nr-chapter.sx-chapter-current{
+ padding:clamp(16px,3vw,30px)!important;box-shadow:var(--sx-shadow)!important;
+}
+html[data-samx-app=notes] body #app#app[data-sx-chapter] .nr-lesson .nr-section{
+ background:var(--nr-paper)!important;border-color:var(--nr-line)!important;
+ box-shadow:0 2px 8px #0000000c!important;animation:none!important;
+}
+html[data-samx-app=notes] body #app#app .nr-pager .btn{background:var(--nr-control)!important;color:var(--nr-ink)!important;border:1px solid var(--nr-line)!important;min-height:44px!important}
+html[data-samx-app=notes] body #app#app :is(.reader-top,.nr-index,.nr-chapter) :is(button,a,summary):focus-visible{outline:2px solid var(--nr-accent)!important;outline-offset:-3px!important}
+html[data-samx-app=notes] body #app#app :is(.reader-top,.nr-index) :is(button,a):active{transform:scale(.98)}
+@media(hover:hover){html[data-samx-app=notes] body #app#app .nr-index .toc a:hover{background:var(--nr-soft)!important;transform:translateY(-1px)}}
+@media(max-width:760px){
+ html[data-samx-app=notes] body #app#app>.reader-top{width:calc(100% - 24px)!important;padding:8px!important;border-radius:16px!important}
+ html[data-samx-app=notes] body #app#app>.reader-top .toolbar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:7px!important}
+ html[data-samx-app=notes] body #app#app .reader-top .toolbar>a.btn{grid-column:1;grid-row:1}
+ html[data-samx-app=notes] body #app#app .reader-top .reader-name{grid-column:2;grid-row:1;font-size:13px!important}
+ html[data-samx-app=notes] body #app#app .reader-top #bookmark{grid-column:3;grid-row:1}
+ html[data-samx-app=notes] body #app#app .reader-top .tabs{grid-column:1/-1;width:100%!important}
+ html[data-samx-app=notes] body #app#app .reader-top .tabs button{flex:1 1 0}
+ html[data-samx-app=notes] body #app#app .reader-top :is(.btn,.tabs button){min-height:44px!important;padding:7px 6px!important;font-size:12px!important}
+ html[data-samx-app=notes] body #app#app .nr-index-toggle{grid-template-columns:auto minmax(0,1fr) 46px 12px;gap:8px;padding:10px 11px!important;min-height:66px}
+ html[data-samx-app=notes] body #app#app .nr-index-icon{width:34px;height:34px}
+ html[data-samx-app=notes] body #app#app .nr-index .toc{grid-template-columns:minmax(0,1fr);padding:9px 10px!important}
+ html[data-samx-app=notes] body #app#app .nr-index>.actions{padding:0 10px 10px!important}
+ html[data-samx-app=notes] body #app#app .nr-index>.actions .btn{flex:1 1 110px;text-align:center}
+ html[data-samx-app=notes] body #app#app[data-sx-chapter] .reading .chapter.nr-chapter.sx-chapter-current{padding:14px 12px!important;border-radius:15px!important}
+ html[data-samx-app=notes] body #app#app[data-sx-chapter] .nr-lesson .nr-section{padding:12px!important;border-radius:12px!important}
+ html[data-samx-app=notes] body #app#app .nr-lesson .nr-paragraph{font-size:16px!important;line-height:1.7!important}
+ html[data-samx-app=notes] body #app#app .nr-tile-tools :is(.nr-ai,.nr-tick,.nr-save){min-height:44px!important}
+ html[data-samx-app=notes] body #app#app .nr-tile-tools :is(.nr-tick,.nr-save){width:44px!important}
+}
+@media(prefers-reduced-motion:reduce){html[data-samx-app=notes] body #app#app :is(.reader-top,.nr-index) *{transition:none!important;animation:none!important}}
+}

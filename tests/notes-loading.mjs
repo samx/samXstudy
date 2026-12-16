@@ -18,6 +18,25 @@ try {
  await page.locator('.nr-chapter').first().waitFor();
  assert.equal(requests.filter(x=>x.startsWith('/notes/data/units/')).length,1,'exactly one unit fetched for reader');
  assert.ok(await page.locator('.nr-lesson').count()>0,'full lesson rendered');
+ const index=page.locator('.nr-index');
+ assert.equal(await index.evaluate(el=>el.open),false,'chapter index starts collapsed');
+ assert.equal(await index.locator('.toc').isVisible(),false,'collapsed chapter links are hidden');
+ assert.equal(await page.locator('.reader-top').evaluate(el=>getComputedStyle(el).position),'relative','toolbar scrolls with page');
+ await index.locator('summary').click();
+ assert.equal(await index.evaluate(el=>el.open),true,'chapter index expands on click');
+ await index.locator('[data-jump]').first().click();
+ await page.locator('#app[data-sx-chapter] .sx-chapter-current').waitFor();
+ assert.equal(await page.locator('.reader-top').evaluate(el=>getComputedStyle(el).position),'relative','open note toolbar scrolls with page');
+ assert.equal(await page.locator('.nr-index').isVisible(),false,'chapter index hidden in open note');
+ await page.setViewportSize({width:360,height:740});
+ await page.locator('.reader-top [data-lang="hi"]').click();
+ assert.equal(await page.locator('.reader-top [data-lang="hi"]').getAttribute('aria-pressed'),'true');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile reader fits viewport');
+ await page.evaluate(()=>window.scrollTo(0,500));
+ assert.ok(await page.locator('.reader-top').evaluate(el=>el.getBoundingClientRect().top<0),'toolbar leaves viewport when scrolling');
+ await page.locator('.reader-top a.btn').click();
+ await page.locator('.nr-index').waitFor();
+ assert.equal(await page.locator('.nr-index').evaluate(el=>el.open),false,'returning to unit collapses index');
  assert.deepEqual(errors,[]);
  console.log('PASS: lightweight catalog; one selected unit loaded; full content rendered.');
 } finally {await context.close();await browser.close()}

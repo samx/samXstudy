@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-9";
+const CACHE = "samx-release-2026-12-16-reader-4";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
@@ -75,7 +75,7 @@ const FILES = [
   "notes/rich-notes.js?v=reader-3",
   "notes/samx-ecosystem.js?v=mobile-9",
   "notes/samx-round-icon.svg",
-  "notes/reader.css?v=reader-3",
+  "notes/reader.css?v=reader-4",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=organize-2",
@@ -86,7 +86,7 @@ const FILES = [
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=unit-loader-1",
+  "notes/app.js?v=unit-loader-2",
   "src/features/home/dashboard.css?v=organize-2",
   "src/features/home/dashboard.js?v=mobile-7"
 ];
