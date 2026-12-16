@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-midnight-6-pyq2";
+const CACHE = "samx-release-2026-12-16-mobile-7";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-6",
+  "src/ui/mobile-layout.css?v=mobile-7",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
@@ -51,7 +51,7 @@ const FILES = [
   "samx-library-polish.css?v=4",
   "samx-unified-polish.css?v=14",
   "samx-learning-progress.css?v=1",
-  "samx-v2.js",
+  "samx-v2.js?v=mobile-7",
   "samx-xmas.js?v=6",
   "samx-winter.js?v=6",
   "src/features/planner/planner.js?v=d19e66b1b895",
@@ -60,7 +60,7 @@ const FILES = [
   "src/features/focus/noise-worklet.js?v=1",
   "samx-aurora-tools.js?v=31",
   "src/ui/page-limits.js?v=3c4c06fc469e",
-  "samx-aurora.js?v=21",
+  "samx-aurora.js?v=mobile-7",
   "samx-ecosystem.js",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
@@ -88,7 +88,7 @@ const FILES = [
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=unit-loader-1",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=mobile-6"
+  "src/features/home/dashboard.js?v=mobile-7"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
