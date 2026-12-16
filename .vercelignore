@@ -1,0 +1,15 @@
+# Developer-only files; retained in Git for validation and maintenance.
+/.github/
+/docs/
+/tests/
+/scripts/
+/supabase/migrations/
+/check.js
+/README.md
+/CHANGELOG.md
+/CONTRIBUTING.md
+/HANDOFF.md
+/notes/README.md
+/notes/TOPIC-COVERAGE.md
+/notes/VALIDATION.txt
+/notes/check-release.mjs

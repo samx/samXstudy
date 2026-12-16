@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-5";
+const CACHE = "samx-release-2026-12-16-clean-assets-1";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-5",
   "install.html",
@@ -72,7 +72,6 @@ const FILES = [
   "notes/visuals.js?v=reader-3",
   "notes/rich-notes.js?v=reader-3",
   "notes/samx-ecosystem.js?v=channel-nav-2",
-  "notes/samx-preview-limits.js?v=3",
   "notes/samx-round-icon.svg",
   "samx-master.css?v=5",
   "samx-focus-studio.css?v=9",
@@ -94,7 +93,7 @@ const FILES = [
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
-const RUNTIME_CACHE = "samx-public-assets-v1";
+const RUNTIME_CACHE = "samx-public-assets-v2";
 const MAX_RUNTIME = 100;
 const SHELL_URLS = new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 const boundedPut = async (cache,request,response,limit)=>{await cache.put(request,response);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-limit)))await cache.delete(key)};
