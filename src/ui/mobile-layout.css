@@ -275,3 +275,32 @@
   html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) .tile{color:#14123e!important;color-scheme:light}
   html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) :is(.heading h2,.heading small,.greeting h1,.greeting p){color:#f5f1ff!important}
 }
+
+/* Mobile workspace navigation lives in Home tiles and the top brand link.
+   Keep desktop navigation and route logic intact; never show a bottom dock on mobile. */
+@media screen and (max-width:900px){
+  html[data-samx-app=study] body>#nav,
+  html[data-samx-app=study] body :is(.ax-mobile-nav,.sx-dock),
+  html[data-samx-app=notes] body :is(.ax-mobile-nav,.sx-dock),
+  html[data-samx-app=notes][data-ax-catalogue] body:has(.reading-layout) #ax-notes-shell .ax-mobile-nav,
+  body:has(>#mobile.mobile-nav)>#mobile.mobile-nav{
+    display:none!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  html[data-samx-app=study],html[data-samx-app=notes]{scroll-padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+  html[data-samx-app=study][data-samx-layout] body:not(.r-home):not(:has(.nf-minimal,.sx-zen))>.wrap,
+  html[data-samx-app=study] body:is(.r-syllabus,.r-planner,.r-timer,.r-pyq,.r-prefs,.r-setup):not(:has(.nf-minimal,.sx-zen))>.wrap{
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html[data-samx-app=notes] body{
+    padding-bottom:0!important;
+  }
+  html[data-samx-app=notes] body #ax-notes-shell #app>:is(.wrap,.reading-layout),
+  html[data-samx-app=notes] body #ax-notes-shell #app[data-sx-chapter]>.reading-layout,
+  html[data-samx-app=notes] body:has(.reading-layout) #app .reading-layout{
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body:has(>#mobile.mobile-nav) .main{
+    padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  }
+  body:has(>#mobile.mobile-nav) .footer{margin-bottom:0!important}
+}
