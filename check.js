@@ -11,13 +11,13 @@ const test = (name, fn) => {
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const exists = file => { if (!fs.existsSync(path.join(root,file))) throw Error("Missing " + file); };
 const featureScripts = fs.readdirSync(path.join(root, "src"), {recursive:true}).filter(f => f.endsWith(".js")).map(f => path.join("src", f));
-for (const file of [...fs.readdirSync(root).filter(f => f.endsWith(".js")), ...featureScripts]) {
+for (const file of [...fs.readdirSync(root).filter(f => f.endsWith(".js")), ...featureScripts, 'admin/app.js']) {
   test(file + " syntax", () => new vm.Script(file === "sync.js" ? "(async()=>{\n" + read(file) + "\n})()" : read(file), {filename:file}));
 }
 for (const file of ["manifest.json","library.json","samx-settings.json","vercel.json"]) {
   test(file + " JSON", () => JSON.parse(read(file)));
 }
-for (const file of ["index.html","notes/index.html","install.html","samx-aurora.html","notes/sources.html"]) {
+for (const file of ["index.html","notes/index.html","install.html","samx-aurora.html","notes/sources.html","admin/index.html"]) {
   test(file + " local script/style links", () => {
     for (const match of read(file).matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)) {
       const target = match[1];

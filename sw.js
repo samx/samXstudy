@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-organize-4";
+const CACHE = "samx-release-2026-12-16-admin-1";
 const FILES = [
   "install.html",
   "samx-wordmark.svg",
@@ -130,7 +130,7 @@ self.addEventListener("fetch", event => {
   if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
   if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
   // Do not persist arbitrary routes, private requests or owner/studio navigation.
-  if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||request.headers.has("authorization"))return;
+  if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||/^\/admin(?:\/|$)/.test(url.pathname)||request.headers.has("authorization"))return;
   const shell = SHELL_URLS.has(url.href);
   const publicAsset = /^\/(?:src\/|assets\/|notes\/(?:assets\/|data\/|vendor\/)|focus-wallpapers\/)/.test(url.pathname) || /^\/(?:index\.html|notes\/?|samx-[\w.-]+|icon-\d+\.png|manifest\.json|install\.html|library\.json)$/.test(url.pathname) || url.pathname === "/";
   if(!shell&&!publicAsset)return;
