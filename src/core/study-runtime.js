@@ -339,8 +339,7 @@ function go(){
   let h = location.hash.slice(1);
   if(/^syllabus(?:\/|$)/.test(h))h="syllabus";if(/^timer(?:\/|$)/.test(h))h="timer";if(/^planner(?:\/|$)/.test(h))h="planner";if(/^prefs(?:\/|$)/.test(h))h="prefs";
   if (/^(?:pyqs?(?:[/-]|$)|papers?(?:-|$)|workspace\/papers(?:\/|$))/i.test(h)) h="pyq";
-  if(h.startsWith("paper-")){ if(lib.paper!==h.slice(6)){ lib.paper=h.slice(6); } h="paper"; }
-  else { lib.open=null; lib.jump=null; }
+  lib.open=null; lib.jump=null;
   const previousRoute=route;
   route = SCREENS[h] ? h : "home";
   if(previousRoute!==route){openSubject=null;full=false;filter="open";sylEdit=false;askSylReset=false;}
@@ -758,69 +757,8 @@ function sheet(p, live){
   </article>`;
 }
 
-/* ---------- screens ---------- */
-Object.assign(SCREENS, {
-  pyq(){
-    const f=lib.f, list=published().filter(p=>(!f.course||program(p.course)===f.course) && (!f.branch||p.course==="B.Tech"||branchOf(p.course)===f.branch) && (!f.sem||p.sem==f.sem) && (!f.subject||p.subject===f.subject) && (!f.year||p.year==f.year)
-      && (!f.uni||p.uni===f.uni) && (!f.text || low([p.subject,p.code,examName(p),p.course].join(" ")).includes(low(f.text))));
-    list.sort((a,b)=> lib.sort==="az" ? a.subject.localeCompare(b.subject) : lib.sort==="old" ? a.year-b.year : b.year-a.year);
-    return `${head("PYQ Library")}<section class="hero">${cat("happy")}<div class="grow"><h2>${L("Mochi’s question vault","Mochi ka question vault")}</h2><p>${published().length} ${L("papers","papers")} · ${items(published(),false).length} ${L("question groups","sawal groups")}</p><p class="muted">${L("Imported scans are OCR drafts; check equations and marks before relying on them.","OCR draft hai; equations aur marks original scan se milao.")}</p></div></section>${filterBar(["uni","course","branch","sem","subject","year"])}
-      <label>Sort<select id="lib-sort">${option([["new",L("Newest first","Naye pehle")],["old",L("Oldest first","Purane pehle")],["az","Subject A-Z"]], lib.sort)}</select></label>
-      <div id="results" class="stack">${list.length?list.map(paperCard).join(""):empty(L("No papers match.","Koi paper nahi mila."))}</div>`;
-  },
-  "pyq-explore"(){
-    return `${head("Question Explorer")}${filterBar(["uni","course","branch","sem","subject","year","topic","imp","type","pattern","saved"])}<div id="results" class="stack">${explorerResults()}</div>`;
-  },
-  "pyq-saved"(){
-    const pool=items(published(),true), papers=published().filter(p=>S.bm.papers.includes(p.id));
-    const saved=pool.filter(i=>isSavedQ(i.x.id));
-    return `${head("Bookmarks")}
-      <h2>Papers</h2>${papers.length?papers.map(paperCard).join(""):empty(L("No saved papers yet. Open a paper and tap Save paper.","Abhi koi paper save nahi. Paper kholkar Save paper dabao."))}
-      <h2>Collections</h2>
-      <form class="card" data-lform="col"><div class="row"><input style="flex:1" name="name" id="col-name" required maxlength="40" placeholder="${L("e.g. End-term revision","Jaise: End-term revision")}" aria-label="Collection name"><button class="btn main">${L("Create","Banao")}</button></div></form>
-      ${S.bm.cols.map(c=>{const inside=pool.filter(i=>c.items.includes(i.x.id)); return `<details class="card" data-keep="${c.id}" ${lib.openCol===c.id?"open":""}><summary>${esc(c.name)} <span class="muted">${inside.length}</span></summary><div class="stack" style="margin-top:10px">${inside.map(i=>qCard(i,pool)+`<button class="btn small" data-act="toCol" data-col="${c.id}" data-id="${i.x.id}">${L("Remove from collection","Collection se hatao")}</button>`).join("")||`<p class="muted">${L("Empty. Add questions using the buttons below each saved question.","Khali hai. Saved sawal ke neeche se add karo.")}</p>`}<button class="btn small" data-act="delCol" data-id="${c.id}">${L("Delete collection","Collection delete")}</button></div></details>`}).join("")}
-      <h2>${L("Saved questions","Saved sawal")}</h2>
-      ${saved.length?saved.map(i=>qCard(i,pool)+(S.bm.cols.length?`<div>${colPicker(i.x.id)}</div>`:"")).join(""):empty(L("No saved questions yet.","Abhi koi sawal save nahi."))}`;
-  },
-  "pyq-important"(){
-    const pool=items(realPapers(),false), seen=new Set();
-    const list=pool.filter(i=>{ const t=tagsOf(i.x), r=repeats(i,pool); const k=low(i.p.subject)+"|"+norm(i.x.text);
-      if(seen.has(k) || !(t.imp==="Most Important"||t.imp==="Important"||r.exams>=2)) return false; seen.add(k); i.exams=r.exams; i.rank=(t.imp==="Most Important"?100:t.imp==="Important"?50:0)+r.exams; return true; })
-      .sort((a,b)=>a.p.subject.localeCompare(b.p.subject)||b.rank-a.rank);
-    return `${head("Important Questions")}<p class="muted">${L("Questions you tagged as important, or that appear in 2 or more exams in this library. This is not a prediction.","Jo aapne important tag kiye, ya library mein 2+ exams mein aaye. Yeh prediction nahi hai.")}</p>
-      ${list.length?list.map(i=>`${i.exams>=2?`<span class="tag">${L("Seen in "+i.exams+" exams",i.exams+" exams mein aaya")}</span>`:""}${qCard(i,pool)}`).join(""):empty(L("Nothing here yet. Add more papers and tag questions.","Abhi kuch nahi. Aur papers add karke tag karo."))}`;
-  },
-  "pyq-insights"(){
-    const papers=realPapers(), subs=uniq(papers.map(p=>p.subject)).sort();
-    if(!subs.length) return head("PYQ Insights")+empty(L("Insights appear after you publish real papers. The sample paper is not counted.","Real papers publish karne ke baad insights banenge. Sample paper nahi gina jata."));
-    if(!subs.includes(lib.insight)) lib.insight=subs[0];
-    const mine=papers.filter(p=>p.subject===lib.insight), list=items(mine,false), all=items(papers,false);
-    const count=(keys)=>{ const m=new Map(); keys.forEach(k=>m.set(k,(m.get(k)||0)+1)); return [...m]; };
-    const bars=(data,none)=>{ const max=Math.max(1,...data.map(d=>d[1])); return data.length?data.map(([k,v])=>`<div class="meter"><span>${esc(k)}</span><div class="bar"><i style="width:${v*100/max}%"></i></div><b>${v}</b></div>`).join(""):`<p class="muted">${none}</p>`; };
-    const card=(t,body)=>`<section class="card"><h2>${t}</h2>${body}</section>`, untagged=L("Tag questions to see this.","Sawal tag karne par dikhega.");
-    const seen=new Set(), rep=list.map(i=>({i, n:repeats(i,all).exams})).filter(r=>{ const k=norm(r.i.x.text); if(r.n<2||seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>b.n-a.n).slice(0,8);
-    const exams=uniq(mine.map(examName)).length, saved=list.filter(i=>isSavedQ(i.x.id));
-    return `${head("PYQ Insights")}<label>Subject<select id="lib-insight">${option(subs, lib.insight)}</select></label>
-      ${exams<3?`<p class="card">${L(`Only ${exams} ${exams===1?"exam":"exams"} added for this subject. That is too little to show a real pattern.`,`Is subject ke sirf ${exams} exam hain. Pattern batane ke liye kam hain.`)}</p>`:""}
-      <section class="card"><div class="row between"><div><span class="big">${mine.length}</span> papers</div><div><span class="big">${list.length}</span> questions</div></div></section>
-      ${card("Year-wise questions", bars(count(list.map(i=>String(i.p.year))).sort(), "-"))}
-      ${card("Topic-wise questions", bars(count(list.flatMap(i=>tagsOf(i.x).topics)).sort((a,b)=>b[1]-a[1]), untagged))}
-      ${card("Repeated questions", rep.length?rep.map(r=>`<div class="item"><span class="grow">${esc(r.i.x.text)}<br><span class="muted">${r.n} exams</span></span><button class="btn small" data-act="openQ" data-p="${r.i.p.id}" data-id="${r.i.x.id}">Open</button></div>`).join(""):`<p class="muted">${L("No exact repeats found yet.","Abhi koi exact repeat nahi mila.")}</p>`)}
-      ${card("Marks distribution", bars(count(list.map(i=>i.x.marks?i.x.marks+" marks":"Not set")).sort((a,b)=>parseFloat(a[0])-parseFloat(b[0])), "-"))}
-      ${card("Question types", bars(count(list.flatMap(i=>tagsOf(i.x).types)).sort((a,b)=>b[1]-a[1]), untagged))}
-      ${card(L("Your bookmarked questions","Aapke saved sawal"), saved.map(i=>`<p class="wrapany">${esc(i.x.text)}</p>`).join("")||`<p class="muted">${L("None yet. Counting bookmarks across all students needs accounts and a server.","Abhi koi nahi. Sab students ke bookmarks ginne ke liye account aur server chahiye.")}</p>`)}`;
-  },
-  paper(){
-    const p=findPaper(lib.paper);
-    if(!p || (p.status!=="published" && !S.prefs.admin)) return head("PYQ Library")+(lib.loading?"":empty(L("This paper is not available.","Yeh paper available nahi hai.")));
-    const list=published(), i=list.findIndex(x=>x.id===p.id), saved=S.bm.papers.includes(p.id);
-    return `<div class="row between"><a class="btn small" href="#pyq">← Papers</a><button class="btn small ${saved?"saved":""}" data-act="bmPaper" data-id="${p.id}" aria-pressed="${saved}">${saved?PAW+" Saved":L("Save paper","Paper save karo")}</button></div>
-      <p class="muted"><span class="tag">${p.sample?"SAMPLE, not a real paper":L("Typed copy, not official","Type ki hui copy, official nahi")}</span> ${L("Tap any question for options.","Option ke liye sawal par tap karo.")}</p>
-      ${p.sections.length>1?`<div class="chips">${p.sections.map((s,n)=>`<button class="chip" data-act="jumpSec" data-i="${n}">${esc(s.title||"Part "+(n+1))}</button>`).join("")}</div>`:""}
-      ${sheet(p)}
-      <div class="row between">${i>0?`<a class="btn small" href="#paper-${list[i-1].id}">← ${L("Previous","Pichla")}</a>`:"<span></span>"}${i>=0&&i<list.length-1?`<a class="btn small" href="#paper-${list[i+1].id}">${L("Next","Agla")} →</a>`:""}</div>`;
-  }
-});
+/* Retired typed/OCR paper screens removed. Current PDF library is registered below. */
+
 function paperCard(p){
   return `<a class="card paper-card" href="#paper-${p.id}"><div class="row between"><h3 class="grow">${esc(p.subject)}</h3>${S.bm.papers.includes(p.id)?PAW:""}${p.sample?'<span class="tag">Sample</span>':""}${p.ocrDraft?'<span class="chip">OCR draft</span>':""}</div>
     <p>${esc(examName(p))}${p.code?" · "+esc(p.code):""}</p><p class="muted">${esc(p.course)} · Sem ${p.sem} · ${p.marks||"-"} marks · ${esc(p.duration||"-")} · ${items([p],false).length} questions</p></a>`;

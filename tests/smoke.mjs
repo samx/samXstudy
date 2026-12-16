@@ -91,6 +91,14 @@ async function run(label, viewport, mobile) {
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mochi-study-v1')).profile.name),'Smoke Test');
     await page.evaluate(()=>window.sxSectionGo('#pyq'));
     try {await page.locator('.sx-pdf-shell').waitFor({state:'visible',timeout:15000});} catch(e){throw Error('PYQ route diagnostic: '+JSON.stringify(await page.evaluate(()=>({hash:location.hash,body:document.body.className,text:document.querySelector('#app')?.innerText.slice(0,500)})))+'; '+e.message);}
+    // Retired typed/OCR routes must never restore the old paper design.
+    for(const legacyHash of ['#pyq-explore','#pyq-insights','#paper-old-draft']){
+      await page.evaluate(h=>{location.hash=h},legacyHash);
+      await page.waitForFunction(h=>location.hash===h&&!!document.querySelector('.sx-pdf-shell'),legacyHash);
+      assert.equal(await page.locator('#app .sheet, #app .qcard').count(),0,'Legacy typed UI stays retired');
+    }
+    await page.evaluate(()=>window.sxSectionGo('#pyq'));
+    await page.waitForFunction(()=>location.hash==='#pyq'&&!!document.querySelector('.sx-pdf-shell'));
     try { await page.locator('[data-pdf-action="subject"][data-pdf-value="maths-i"]').click({timeout:15000}); } catch(e) { throw Error('PYQ catalog failed: '+await page.locator('.sx-pdf-shell').innerText()+'; '+e.message); }
     await page.locator('[data-pdf-action="year"][data-pdf-value="2025"]').click();
     await page.locator('[data-pdf-action="open"]').click();

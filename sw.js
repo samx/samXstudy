@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-focus-sounds-1";
+const CACHE = "samx-release-2026-12-16-legacy-ui-cleanup-1";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-5",
   "install.html",
@@ -75,9 +75,6 @@ const FILES = [
   "notes/rich-notes.js?v=reader-3",
   "notes/samx-ecosystem.js?v=channel-nav-2",
   "notes/samx-round-icon.svg",
-  "samx-master.css?v=5",
-  "samx-focus-studio.css?v=9",
-  "samx-library-polish.css?v=1",
   "notes/reader.css?v=reader-3",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
