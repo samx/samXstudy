@@ -41,3 +41,10 @@ assert.ok(rich.block({type:'paragraph',text:'<script>alert(1)</script>'},false).
 assert.equal(rich.block({type:'image',src:'javascript:alert(1)'},false),'');
 assert.ok(rich.block({type:'animation',frames:[{text:'Step one'},{text:'Step two'}]},false).includes('data-nr-animate'));
 console.log('PASS: '+rendered+' rich render combinations; curated equations, optional humour, escaping and animation markup.');
+
+const catalogSandbox={window:{}};vm.runInNewContext(read('data/catalog.js'),catalogSandbox);
+const catalog=JSON.parse(JSON.stringify(catalogSandbox.window.SAMX_CONTENT));
+assert.deepEqual(catalog,data.map(s=>({...s,units:s.units.map(u=>({...u,chapters:u.chapters.map(c=>({id:c.id,title:c.title}))}))})));
+for(const s of data)for(const u of s.units)assert.deepEqual(JSON.parse(read('data/units/'+s.id+'/'+u.id+'.json')),u);
+assert.ok(Buffer.byteLength(read('data/catalog.js'))<Buffer.byteLength(read('content.js'))/10);
+console.log('PASS: compact catalog and all 36 unit chunks exactly match published source.');

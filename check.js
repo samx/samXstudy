@@ -17,7 +17,7 @@ for (const file of [...fs.readdirSync(root).filter(f => f.endsWith(".js")), ...f
 for (const file of ["manifest.json","library.json","samx-settings.json","vercel.json"]) {
   test(file + " JSON", () => JSON.parse(read(file)));
 }
-for (const file of ["index.html","notes/index.html"]) {
+for (const file of ["index.html","notes/index.html","install.html","samx-aurora.html"]) {
   test(file + " local script/style links", () => {
     for (const match of read(file).matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)) {
       const target = match[1];

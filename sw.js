@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-organize-1";
+const CACHE = "samx-release-2026-12-16-organize-2";
 const FILES = [
   "install.html",
   "samx-wordmark.svg",
@@ -69,19 +69,42 @@ const FILES = [
   "notes/style.css?v=bilingual-471-v1",
   "notes/samx-ecosystem.css",
   "notes/samx-notes-winter.css?v=balanced-2",
-  "notes/content.js?v=bilingual-471-v1",
   "notes/visuals.js?v=reader-3",
   "syllabus.js?v=1",
   "notes/rich-notes.js?v=reader-3",
-  "notes/app.js?v=reader-3",
   "notes/samx-ecosystem.js?v=channel-nav-2",
   "notes/samx-preview-limits.js?v=3",
   "notes/samx-round-icon.svg",
   "samx-master.css?v=5",
   "samx-focus-studio.css?v=9",
   "samx-library-polish.css?v=1",
-  "notes/reader.css?v=reader-3"
+  "notes/reader.css?v=reader-3",
+  "src/ui/study-base.css?v=organize-2",
+  "src/core/config.js?v=organize-2",
+  "src/data/syllabus-data.js?v=organize-2",
+  "src/data/drive-papers.js?v=organize-2",
+  "src/core/study-runtime.js?v=organize-2",
+  "src/pwa/register.js?v=organize-2",
+  "src/ui/layout.js?v=organize-2",
+  "src/ui/math-render.js?v=organize-2",
+  "src/core/navigation.js?v=organize-2",
+  "notes/data/catalog.js?v=bilingual-471-v1",
+  "notes/app.js?v=unit-loader-1",
+  "src/features/home/dashboard.css?v=organize-2",
+  "src/features/home/dashboard.js?v=organize-2"
 ];
+const UNIT_CACHE = "samx-public-note-units-v1";
+const MAX_UNITS = 72;
+async function unitResponse(request){
+ const cache=await caches.open(UNIT_CACHE);
+ try{
+  const response=await fetch(request,{cache:"no-cache"});
+  if(response.ok&&!response.redirected&&response.headers.get("content-type")?.includes("json")){
+   try{await cache.put(request,response.clone());const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-MAX_UNITS)))await cache.delete(key)}catch(_){}
+  }
+  return response;
+ }catch(_){return await cache.match(request)||new Response("Offline unit unavailable",{status:503})}
+}
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -92,7 +115,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith("samx-") && key !== CACHE) await caches.delete(key);
+      if (key.startsWith("samx-") && key !== CACHE && key !== UNIT_CACHE) await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -103,6 +126,9 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
   if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
+  if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
+  // Do not persist arbitrary routes, private requests or owner/studio navigation.
+  if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||request.headers.has("authorization"))return;
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);

@@ -77,3 +77,5 @@ Legacy standalone PYQ Studio and unused cinematic focus stylesheet were removed.
 ## Source organization
 
 See [source and data architecture](docs/SOURCE-AND-DATA.md) for the folder map, storage rules, cache policy and safe migration steps. Feature JavaScript now lives under `src/`; legacy public URLs are retained as Vercel rewrites. Entry points and styles remain in their original locations during this first migration.
+
+Notes are now generated into a lightweight catalog and 36 unit files using `node scripts/build-notes-data.mjs`; run `node notes/check-release.mjs` before publishing. See [source and data architecture](docs/SOURCE-AND-DATA.md).

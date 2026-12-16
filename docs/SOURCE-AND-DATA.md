@@ -42,3 +42,11 @@
 5. Measure mobile LCP/INP, payload sizes, offline behavior and API usage before and after. Use real traffic to decide on infrastructure upgrades.
 
 No database schema, student storage keys, academic content or media files are modified by this first migration.
+
+## Phase 2 implementation
+
+- `src/core/` now contains configuration, existing study runtime and navigation; `src/data/` contains syllabus and drive paper configuration; `src/features/home/` contains home dashboard code and its base stylesheet. Classic script order is retained; the existing large runtime is separated from HTML, not yet split into independent internal modules.
+- `notes/data/catalog.js` contains title/ID metadata; `notes/data/units/<subject>/<unit>.json` contains one complete unit. Generate with `node scripts/build-notes-data.mjs`; the release check verifies every chunk against canonical content. The full snapshot remains for studio editing/export and compatibility.
+- Supabase read-only view `academic_note_units` projects published unit data from the existing authoritative table, respects underlying RLS and grants only SELECT to public client roles. No duplicate tables or data backfill needed.
+- Student reader fetches the selected unit, preferring valid current-edition published data and retaining a bundled unit fallback. Personal data keys unchanged. Unit cache retains up to 72 previously fetched public unit URLs across shell updates. Offline reading requires the unit to have been opened previously; full library is not downloaded on initial launch.
+- Existing audio and visual assets remain where they are until storage migration is verified. Existing theme layers remain until visual regression tests establish safe consolidation.
