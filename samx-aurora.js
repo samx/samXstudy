@@ -19,7 +19,7 @@ function snapshot(){
  const seen=new Set(),exams=dates.filter(r=>r.name&&r.date>=now).sort((a,b)=>a.date.localeCompare(b.date)).filter(r=>{const k=r.name.trim().toLowerCase()+'|'+r.date;if(seen.has(k))return false;seen.add(k);return true}).map(r=>{const d=daysTo(r.date);return {name:r.name,dateLabel:nice(r.date),days:d,countdown:d===0?'Today':d===1?'1 day left':d+' days left'}});
  const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
  const week=['M','T','W','T','F','S','S'].map((label,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return {label,done:!!(S.stats[iso(d)]?.sessions)}});
- return {profile:{name:p.name,course:p.course,sem:p.sem,college:p.college,year:p.year},tasks,exams,progress:pr,streak:streak(),week,subjects:S.profile?subjects().map(x=>({name:String(x.name),topics:(x.topics||[]).map(String)})):[],motion:root.dataset.samxMotion!=='off'&&root.dataset.sxGlobalMotion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches};
+ return {theme:root.dataset.mode==='dark'?'dark':'light',profile:{name:p.name,course:p.course,sem:p.sem,college:p.college,year:p.year},tasks,exams,progress:pr,streak:streak(),week,subjects:S.profile?subjects().map(x=>({name:String(x.name),topics:(x.topics||[]).map(String)})):[],motion:root.dataset.samxMotion!=='off'&&root.dataset.sxGlobalMotion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches};
 }
 function navigate(raw){
  const u=new URL(raw,location.href);
@@ -44,6 +44,6 @@ function sync(){
  if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora dashboard unavailable:',e);visibility(false);delete root.dataset.sxHomeLoading;}}
 }
 const previous=render;render=function(){previous();sync();};
-new MutationObserver(()=>{if(onHome()&&loaded)try{frame.contentWindow.samxAuroraRefresh?.()}catch{}}).observe(root,{attributes:true,attributeFilter:['data-samx-motion','data-sx-global-motion']});
+new MutationObserver(()=>{if(onHome()&&loaded)try{frame.contentWindow.samxAuroraRefresh?.()}catch{}}).observe(root,{attributes:true,attributeFilter:['data-samx-motion','data-sx-global-motion','data-mode']});
 sync();
 })();
