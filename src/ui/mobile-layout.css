@@ -1,0 +1,94 @@
+/* Mobile-only final visual layer. Desktop and print are intentionally unaffected. */
+@media screen and (max-width:900px){
+  html[data-samx-app=study],html[data-samx-app=notes],html:has(body>#mobile.mobile-nav){
+    --sx-mobile-top:#171d60;--sx-mobile-bottom:#9786f7;
+    --sx-mobile-bg:radial-gradient(ellipse at 78% 22%,#9d78ea42,transparent 55%),linear-gradient(180deg,#171d60 0%,#3844a9 32%,#615ed4 62%,#9786f7 100%);
+    background-color:var(--sx-mobile-bottom)!important;min-height:100%;
+  }
+  html[data-samx-app=study][data-mode=dark],html[data-samx-app=notes][data-theme=dark]{
+    --sx-mobile-top:#10153f;--sx-mobile-bottom:#50428f;
+    --sx-mobile-bg:linear-gradient(180deg,#10153f,#292d72 54%,#50428f);
+  }
+  html[data-samx-app=study]:not([data-aurora-visible]) body:not(:has(.nf-minimal,.sx-zen)),
+  html[data-samx-app=study][data-mode=dark]:not([data-aurora-visible]) body:not(:has(.nf-minimal,.sx-zen)),
+  html[data-samx-app=notes] body:not(.samx-printing){
+    background:var(--sx-mobile-bg) var(--sx-mobile-bottom) no-repeat!important;
+    background-attachment:scroll!important;min-height:100vh!important;min-height:100dvh!important;
+    box-sizing:border-box!important;
+  }
+  html[data-samx-app=study] body:not(:has(.nf-minimal,.sx-zen))>.wrap,
+  html[data-samx-app=notes] body #ax-notes-shell :is(.ax-layout,.ax-main,.ax-pagebody),
+  html[data-samx-app=notes] body #ax-notes-shell #app{
+    background:transparent!important;
+  }
+  /* Retire old ice/snow caps on mobile without removing buttons, cards or arrows. */
+  html[data-samx-app=study] body:not(.lib) #app :is(.card,.xm-capped,.xm-tile,.sw-frost,.sw-tile,.sx-frost-card)::before,
+  html[data-samx-app=study] body>#nav::before,
+  html[data-samx-app=study] body.r-home::before,
+  html[data-samx-app=study] body.r-home::after,
+  html[data-samx-app=notes] body::before,
+  html[data-samx-app=notes] body::after,
+  html[data-samx-app=notes] #app :is(.subject,.unit,.paper-tile,.sx-frost-card)::before{
+    content:none!important;display:none!important;background:none!important;filter:none!important;
+  }
+  html[data-samx-app=study] #xm-snow{display:none!important}
+  /* Full-size pastel gradient tiles, consistent with the current syllabus palette. */
+  html[data-samx-app=study] #app :is(.sx-syl-page-grid,.sx-pdf-grid,.sx-prefs-grid,.sx-planner-links,.sx-simple-music-list,.nf-preset-grid,.sw-grid,.xm-tiles),
+  html[data-samx-app=notes] body #ax-notes-shell #app :is(.grid,.unit-list){gap:12px!important;grid-auto-rows:auto!important}
+  html[data-samx-app=study] body #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.sf-playlist,.sw-tile,.xm-tile),
+  html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit){
+    --sx-m-hi:#f8f2ff;--sx-m-lo:#c4b0ef;--sx-m-edge:#9e89ce;
+    background:linear-gradient(145deg,var(--sx-m-hi),var(--sx-m-lo))!important;
+    color:#282045!important;border:1px solid #ffffffc9!important;border-radius:20px!important;
+    box-shadow:inset 0 2px 6px #fff9,inset 0 -2px 5px #31205214,0 4px 0 var(--sx-m-edge),0 7px 14px #28205d38!important;
+    min-width:0!important;max-width:100%!important;min-height:76px!important;height:auto!important;
+    padding:12px!important;box-sizing:border-box!important;overflow-wrap:anywhere;
+  }
+  html[data-samx-app=study] body #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.sf-playlist,.sw-tile,.xm-tile):nth-child(4n+2),
+  html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit):nth-child(4n+2){--sx-m-hi:#f1fff7;--sx-m-lo:#a7dfc9;--sx-m-edge:#80bda8}
+  html[data-samx-app=study] body #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.sf-playlist,.sw-tile,.xm-tile):nth-child(4n+3),
+  html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit):nth-child(4n+3){--sx-m-hi:#fff4f8;--sx-m-lo:#edb8d5;--sx-m-edge:#cf91b2}
+  html[data-samx-app=study] body #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.sf-playlist,.sw-tile,.xm-tile):nth-child(4n+4),
+  html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit):nth-child(4n+4){--sx-m-hi:#f1f9ff;--sx-m-lo:#acd2f0;--sx-m-edge:#87afd1}
+  html[data-samx-app=study] body.r-timer #app :is(.nf-tile,.sx-simple-music-row,.sf-playlist)[aria-pressed=true]{
+    outline:2px solid white!important;outline-offset:1px;
+    box-shadow:inset 0 0 10px #fff9,0 4px 0 #9e89ce,0 0 16px #e4cbff!important;
+  }
+  html[data-samx-app=study] body #app :is(.sx-pdf-row,.sx-syl-page-tile,.nf-tile) :is(.grow,.tiletext),
+  html[data-samx-app=notes] #app :is(.ax-note-copy,.unit>div){min-width:0;overflow-wrap:anywhere}
+  html[data-samx-app=study] body:not(.r-home):not(.r-setup):not(:has(.nf-minimal,.sx-zen))>.wrap{
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html[data-samx-app=notes] body #ax-notes-shell #app>:is(.wrap,.reading-layout),
+  html[data-samx-app=notes] body #ax-notes-shell #app[data-sx-chapter]>.reading-layout{
+    padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;
+  }
+  /* Approved Home is its own document: its gradient includes the footer and bottom dock. */
+  html:has(body>#mobile.mobile-nav) body{background:var(--sx-mobile-bottom)!important;margin:0}
+  body:has(>#mobile.mobile-nav) .layout{min-height:100vh;min-height:100dvh;background:var(--sx-mobile-bg)!important}
+  body:has(>#mobile.mobile-nav) .main{min-height:100vh;min-height:100dvh;background:transparent!important;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  body:has(>#mobile.mobile-nav) .footer{margin:0!important;mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)!important;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 76%,transparent)!important}
+  body:has(>#mobile.mobile-nav) .tile{
+    background:linear-gradient(145deg,color-mix(in srgb,var(--bg) 28%,white),var(--bg))!important;
+    border:1px solid #ffffffc9!important;border-radius:19px!important;
+    box-shadow:inset 0 2px 6px #fff9,0 4px 0 color-mix(in srgb,var(--bg) 80%,#4c3c79),0 8px 14px #28205d35!important;
+    min-height:78px!important;
+  }
+  body:has(>#mobile.mobile-nav) .tiletext{min-width:0;flex:1}
+  body:has(>#mobile.mobile-nav) .tiles{gap:12px!important}
+  body:has(>#mobile.mobile-nav) :is(.panel,.progress){border-radius:19px!important}
+  body:has(>#mobile.mobile-nav) .mobile-nav{background:linear-gradient(180deg,#f9f5ff,#e5dcfa)!important}
+}
+@media screen and (max-width:680px){
+  html[data-samx-app=study] body #app :is(.sx-syl-page-grid,.sx-pdf-grid,.sx-prefs-grid,.sx-planner-links,.sx-simple-music-list,.nf-preset-grid),
+  html[data-samx-app=notes] body #ax-notes-shell #app :is(.grid,.unit-list){grid-template-columns:minmax(0,1fr)!important}
+}
+@media screen and (max-width:900px) and (hover:none){
+  html[data-samx-app=study] body #app :is(.sx-syl-page-tile,.sx-pdf-row,.nf-tile):hover,
+  html[data-samx-app=notes] body #app :is(.subject,.unit):hover,
+  body:has(>#mobile.mobile-nav) .tile:hover{transform:none!important}
+}
+@media screen and (max-width:900px) and (prefers-reduced-motion:reduce){
+  html[data-samx-app=study] #app :is(.sx-syl-page-tile,.sx-pdf-row,.nf-tile),
+  html[data-samx-app=notes] #app :is(.subject,.unit),body:has(>#mobile.mobile-nav) .tile{transition:none!important;animation:none!important}
+}
