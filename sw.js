@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-8";
+const CACHE = "samx-release-2026-12-16-mobile-9";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-8",
+  "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
@@ -73,7 +73,7 @@ const FILES = [
   "notes/samx-notes-winter.css?v=balanced-2",
   "notes/visuals.js?v=reader-3",
   "notes/rich-notes.js?v=reader-3",
-  "notes/samx-ecosystem.js?v=channel-nav-2",
+  "notes/samx-ecosystem.js?v=mobile-9",
   "notes/samx-round-icon.svg",
   "notes/reader.css?v=reader-3",
   "src/ui/study-base.css?v=organize-2",
@@ -84,7 +84,7 @@ const FILES = [
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
-  "src/core/navigation.js?v=legacy-pyq-2",
+  "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=unit-loader-1",
   "src/features/home/dashboard.css?v=organize-2",
