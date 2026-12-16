@@ -30,7 +30,7 @@ The current production entry point is `index.html`: it contains the base applica
 | `samx-aurora.html`, `samx-aurora.js` | Winter home dashboard and state bridge |
 | `samx-master.js`, `samx-master.css` | Main shared enhancements and visual system |
 | `samx-aurora-tools.*`, `samx-focus-native.css`, `samx-focus-studio.css` | Current focus experience and shared tools |
-| `samx-planner.*`, `samx-syllabus-interactive.js` | Planner and syllabus enhancements |
+| `src/features/planner/`, `src/features/syllabus/`, `samx-planner.css` | Planner and syllabus enhancements |
 | `samx-workspace.js`, `samx-fullscreen.js`, `samx-five-nav.js` | Navigation, embedded workspaces, fullscreen |
 | `samx-winter.*`, `samx-xmas.*`, `samx-v2.*`, `samx-ecosystem.*` | Existing theme and compatibility layers |
 | `notes/` | Integrated notes reader, content and assets |
@@ -73,3 +73,7 @@ See [maintenance guide](docs/MAINTENANCE.md), [architecture notes](HANDOFF.md), 
 Built and maintained as the SamX student study ecosystem.
 
 Legacy standalone PYQ Studio and unused cinematic focus stylesheet were removed. Old Study paper routes redirect to the Papers companion. Syllabus ratings are advisory; unverified OCR frequency evidence has been removed.
+
+## Source organization
+
+See [source and data architecture](docs/SOURCE-AND-DATA.md) for the folder map, storage rules, cache policy and safe migration steps. Feature JavaScript now lives under `src/`; legacy public URLs are retained as Vercel rewrites. Entry points and styles remain in their original locations during this first migration.

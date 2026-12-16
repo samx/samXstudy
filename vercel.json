@@ -67,5 +67,43 @@
       "destination": "/#pyq",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/samx-library-scope.js",
+      "destination": "/src/features/library/scope.js"
+    },
+    {
+      "source": "/samx-pdf-viewer.js",
+      "destination": "/src/features/library/pdf-viewer.js"
+    },
+    {
+      "source": "/samx-planner.js",
+      "destination": "/src/features/planner/planner.js"
+    },
+    {
+      "source": "/samx-syllabus-interactive.js",
+      "destination": "/src/features/syllabus/interactive.js"
+    },
+    {
+      "source": "/samx-topic-priorities.js",
+      "destination": "/src/features/syllabus/topic-priorities.js"
+    },
+    {
+      "source": "/samx-learn-ai.js",
+      "destination": "/src/features/learning/learn-ai.js"
+    },
+    {
+      "source": "/samx-compact-sections.js",
+      "destination": "/src/ui/compact-sections.js"
+    },
+    {
+      "source": "/samx-page-limits.js",
+      "destination": "/src/ui/page-limits.js"
+    },
+    {
+      "source": "/samx-install.js",
+      "destination": "/src/pwa/install.js"
+    }
   ]
 }

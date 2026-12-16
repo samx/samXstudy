@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-samx-app="study">
-<head><script src="/samx-library-scope.js?v=4"></script><script defer src="/samx-pdf-viewer.js?v=4"></script>
+<head><script src="/src/features/library/scope.js?v=0f07e0f8da95"></script><script defer src="/src/features/library/pdf-viewer.js?v=7af367113282"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style><script>document.documentElement.dataset.sxBoot='1';</script><style>
@@ -164,7 +164,7 @@ html[data-samx-layout="mobile"] body.r-home #app,html[data-samx-layout="mobile"]
 @media(max-width:480px){.sheet{padding:12px 8px}.ql{grid-template-columns:1.8em minmax(0,1fr) auto;gap:5px}.ql.sub{padding-left:1em;grid-template-columns:1.6em minmax(0,1fr) auto}.panel{margin-left:0}.sheet .meta{font-size:.78rem}.layout-controls{margin-bottom:10px}.hero{padding:12px}.cat{max-width:90px}.clock{font-size:clamp(2.7rem,16vw,4.5rem)}.two{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.card{min-width:0}}
 </style>
 
-<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/samx-install.css?v=1"><script defer src="/samx-install.js?v=1"></script>
+<link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/samx-install.css?v=1"><script defer src="/src/pwa/install.js?v=f6d003f26c51"></script>
 <meta name="theme-color" content="#ffbdd6">
 <link rel="icon" type="image/svg+xml" href="samx-round-icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -1898,13 +1898,13 @@ addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.m
 <script src="samx-v2.js"></script>
 <script src="samx-xmas.js?v=6"></script>
 <script src="samx-winter.js?v=6"></script>
-<script src="samx-planner.js"></script>
+<script src="/src/features/planner/planner.js?v=d19e66b1b895"></script>
 <script src="samx-master.js?v=7"></script>
 <script src="samx-aurora-tools.js?v=30"></script>
-<script src="samx-page-limits.js?v=2"></script>
+<script src="/src/ui/page-limits.js?v=3c4c06fc469e"></script>
 <script src="samx-aurora.js?v=21"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/samx-topic-priorities.js?v=4"></script><script src="/samx-learn-ai.js?v=1"></script><script src="/samx-syllabus-interactive.js?v=19"></script><script src="/samx-compact-sections.js?v=6"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=093aecec90b4"></script><script src="/src/features/syllabus/interactive.js?v=a824b04254bf"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>
