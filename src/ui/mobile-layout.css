@@ -238,3 +238,40 @@
   html[data-samx-app=study][data-mode=dark] body>.sx-mobile-settings{background:linear-gradient(145deg,#3d345e,#514378);border-color:#9e8bc16b;color:#fff}
 }
 @media print{.sx-mobile-settings{display:none!important}}
+
+/* Single mobile brand row and midnight aurora theme. */
+@media screen and (max-width:900px){
+  html[data-samx-app=study] body #samx-top{display:none!important}
+  html[data-samx-app=study] body>.sx-home-brand-link{min-height:44px;margin-top:max(8px,env(safe-area-inset-top,0px))!important}
+  html[data-samx-app=study] body>.sx-mobile-settings{
+    display:grid;place-items:center;position:absolute;top:max(8px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));
+    width:44px;height:44px;box-sizing:border-box;border-radius:50%;text-decoration:none;
+    color:#302054;background:linear-gradient(145deg,#f9f5ff,#dcd1fa);border:1px solid #fff9;box-shadow:0 3px 8px #17194d55;z-index:2;
+  }
+  html[data-samx-app=study] body:is(.r-home,.r-setup)>.sx-mobile-settings,
+  html[data-samx-app=study] body:has(.nf-minimal,.sx-zen)>.sx-mobile-settings,
+  html[data-sx-reader-full] body>.sx-mobile-settings,html.sx-reader-active body>.sx-mobile-settings{display:none!important}
+  html[data-samx-app=study][data-mode=dark],html[data-samx-app=notes][data-theme=dark],html[data-sx-home-theme=dark]:has(body>#mobile.mobile-nav){
+    --sx-mobile-top:#10152f;--sx-mobile-bottom:#30234f;
+    --sx-mobile-bg:radial-gradient(ellipse at 90% 15%,#304a754f,transparent 50%),radial-gradient(ellipse at 8% 64%,#65448c40,transparent 54%),linear-gradient(165deg,#10152f 0%,#1c2853 34%,#302752 70%,#30234f 100%);
+    color-scheme:dark;
+  }
+  html[data-samx-app=study][data-mode=dark] body:not(.lib):not(:has(.nf-minimal,.sx-zen)),html[data-samx-app=notes][data-theme=dark] body{background-color:var(--sx-mobile-bottom)!important}
+  html[data-samx-app=study][data-mode=dark] body>.sx-mobile-settings{background:linear-gradient(145deg,#343557,#24243f);color:#eeeaff;border-color:#77709a}
+  html[data-samx-app=study][data-mode=dark] body>#nav,
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav,
+  html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) .mobile-nav{
+    background:linear-gradient(145deg,#302c50,#1c233e)!important;border-color:#70668c!important;box-shadow:0 -4px 18px #080c2680!important;
+  }
+  html[data-samx-app=study][data-mode=dark] body>#nav a,
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav a,
+  html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) .mobile-nav a{color:#e7e1fa!important}
+  html[data-samx-app=study][data-mode=dark] body>#nav a[aria-current=page],
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav a.active,
+  html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) .mobile-nav a:first-child{background:#5b497f!important;color:#fff!important}
+  /* Pastel navigation tiles remain readable and retain the approved Home identity. */
+  html[data-samx-app=study][data-mode=dark] #app :is(.sx-pdf-row,.sx-syl-page-tile,.nf-tile,.sx-simple-music-row,.sx-planner-action),
+  html[data-samx-app=notes][data-theme=dark] #app :is(.subject,.unit),
+  html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) .tile{color:#14123e!important;color-scheme:light}
+  html[data-sx-home-theme=dark] body:has(>#mobile.mobile-nav) :is(.heading h2,.heading small,.greeting h1,.greeting p){color:#f5f1ff!important}
+}
