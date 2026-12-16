@@ -104,6 +104,18 @@
     {
       "source": "/samx-install.js",
       "destination": "/src/pwa/install.js"
+    },
+    {
+      "source": "/notes/samx-ecosystem.css",
+      "destination": "/samx-ecosystem.css"
+    },
+    {
+      "source": "/notes/samx-notes-backup.json",
+      "destination": "/notes/content-backup.json"
+    },
+    {
+      "source": "/syllabus.js",
+      "destination": "/src/data/syllabus-data.js"
     }
   ]
 }

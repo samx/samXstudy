@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-organize-3";
+const CACHE = "samx-release-2026-12-16-organize-4";
 const FILES = [
   "install.html",
   "samx-wordmark.svg",
@@ -67,10 +67,8 @@ const FILES = [
   "src/features/syllabus/interactive.js?v=a824b04254bf",
   "src/ui/compact-sections.js?v=ed6b0778976d",
   "notes/style.css?v=bilingual-471-v1",
-  "notes/samx-ecosystem.css",
   "notes/samx-notes-winter.css?v=balanced-2",
   "notes/visuals.js?v=reader-3",
-  "syllabus.js?v=1",
   "notes/rich-notes.js?v=reader-3",
   "notes/samx-ecosystem.js?v=channel-nav-2",
   "notes/samx-preview-limits.js?v=3",

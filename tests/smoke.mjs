@@ -65,7 +65,7 @@ async function run(label, viewport, mobile) {
     });
     assert.equal(assets,true,'Dashboard artwork loads');
     for (const hash of ['planner','syllabus','prefs','timer']) {
-      await page.evaluate(h => location.hash = h,hash);
+      await page.evaluate(h => window.sxSectionGo('#'+h),hash);
       await page.waitForFunction(h => document.body.classList.contains('r-'+h),hash);
       assert.ok((await page.locator('#app').innerText()).trim().length > 0,hash+' renders');
     }
@@ -89,8 +89,8 @@ async function run(label, viewport, mobile) {
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.body.classList.contains('r-timer'));
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mochi-study-v1')).profile.name),'Smoke Test');
-    await page.evaluate(()=>location.hash='pyq');
-    await page.locator('.sx-pdf-shell').waitFor({state:'visible'});
+    await page.evaluate(()=>window.sxSectionGo('#pyq'));
+    try {await page.locator('.sx-pdf-shell').waitFor({state:'visible',timeout:15000});} catch(e){throw Error('PYQ route diagnostic: '+JSON.stringify(await page.evaluate(()=>({hash:location.hash,body:document.body.className,text:document.querySelector('#app')?.innerText.slice(0,500)})))+'; '+e.message);}
     try { await page.locator('[data-pdf-action="subject"][data-pdf-value="maths-i"]').click({timeout:15000}); } catch(e) { throw Error('PYQ catalog failed: '+await page.locator('.sx-pdf-shell').innerText()+'; '+e.message); }
     await page.locator('[data-pdf-action="year"][data-pdf-value="2025"]').click();
     await page.locator('[data-pdf-action="open"]').click();
@@ -119,7 +119,7 @@ async function run(label, viewport, mobile) {
     await page.evaluate(()=>history.back());
     await page.waitForFunction(()=>location.hash==='#pyq');
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
-    await page.evaluate(()=>location.hash='syllabus');
+    await page.evaluate(()=>window.sxSectionGo('#syllabus'));
     await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
     const subjectCount=await page.locator('.sx-syl-page-tile:not(.sx-balance-add)').count();
     assert.equal(await page.locator('.sx-syl-page-grid .sx-balance-add').count(),subjectCount===0||subjectCount%2===1?1:0,'Odd or empty syllabus gets Add Subject');
@@ -131,7 +131,7 @@ async function run(label, viewport, mobile) {
     await page.locator('.sx-syl-page-grid .sx-syl-page-tile').first().waitFor({state:'visible'});
     await page.evaluate(()=>history.back());
     await page.waitForFunction(()=>location.hash==='#syllabus');
-    await page.evaluate(()=>location.hash='pyq');
+    await page.evaluate(()=>window.sxSectionGo('#pyq'));
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
     assert.equal(await page.locator('[data-pdf-action="year"]').count(),0,'PYQ resets on entering');
     await page.evaluate(()=>window.samxWorkspace.navigate('/notes/#notes'));

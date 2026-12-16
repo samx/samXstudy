@@ -17,7 +17,7 @@ for (const file of [...fs.readdirSync(root).filter(f => f.endsWith(".js")), ...f
 for (const file of ["manifest.json","library.json","samx-settings.json","vercel.json"]) {
   test(file + " JSON", () => JSON.parse(read(file)));
 }
-for (const file of ["index.html","notes/index.html","install.html","samx-aurora.html"]) {
+for (const file of ["index.html","notes/index.html","install.html","samx-aurora.html","notes/sources.html"]) {
   test(file + " local script/style links", () => {
     for (const match of read(file).matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi)) {
       const target = match[1];
@@ -33,7 +33,7 @@ test("service worker precache paths", () => {
   for (const item of JSON.parse(match[1])) exists(item.split("?")[0]);
 });
 test("shared course library scope",()=>{
- const sandbox={window:{}};vm.runInNewContext(read("syllabus.js"),sandbox);vm.runInNewContext(read("src/features/library/scope.js"),sandbox);
+ const sandbox={window:{}};vm.runInNewContext(read("src/data/syllabus-data.js"),sandbox);vm.runInNewContext(read("src/features/library/scope.js"),sandbox);
  const {SamXLibraryScope:a,SYLLABUS:s}=sandbox.window;const ds={course:"B.Tech CSE (Data Science)",sem:1},core={course:"B.Tech CST",sem:1},bca={course:"BCA",sem:1};
  const check=(value,expected)=>{if(value!==expected)throw Error("Scope mismatch")};
  check(a.paperMatches({slug:"chemistry",sem:1},ds,s),true);check(a.paperMatches({slug:"chemistry",sem:1},core,s),false);check(a.paperMatches({slug:"maths-i",sem:1},bca,s),false);check(a.paperMatches({slug:"maths-i",sem:2},core,s),false);check(a.noteMatches({id:"physics",semester:1},core,s),true);check(a.noteMatches({id:"physics",semester:1},ds,s),false);

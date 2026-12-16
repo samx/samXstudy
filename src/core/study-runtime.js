@@ -14,7 +14,7 @@ const UNIVERSITIES = {
       ["Student portal", "https://student.mdu.ac.in/index", ["Student services","Student services"]],
       ["University website", "https://mdu.ac.in", ["Main website","Main website"]]
     ],
-    // Naya course add karna ho to ek line jodo. Syllabus js/data/syllabus.js me jata hai.
+    // Naya course add karna ho to ek line jodo. Syllabus src/data/syllabus-data.js me jata hai.
     courses: {
       "B.Tech CSE (Data Science)": { semesters: 8 },
       "B.Tech CSE (AI/ML)": { semesters: 8 },
@@ -30,7 +30,7 @@ const UNIVERSITIES = {
   }
 };
 
-/* Syllabus js/data/syllabus.js se aata hai */
+/* Syllabus src/data/syllabus-data.js se aata hai */
 const SYL = window.SYLLABUS || {subjects:{}, branches:{}};
 const NEP_PDF = SYL.pdf || "";
 const baseSyllabus = p => ((SYL.branches[p.course]||{})[Number(p.sem)]||[]).map(id=>SYL.subjects[id]).filter(Boolean);
@@ -1139,7 +1139,7 @@ if(S.profile && S.pyq?.length){
   S.oldPyq=S.pyq; S.pyq=[]; save();
 }
 
-/* ===== DRIVE PYQ: papers js/data/pyq-list.js me hain. Add karne ke liye Drive tab ka "Add Drive paper" tool use karo ===== */
+/* ===== DRIVE PYQ: papers src/data/drive-papers.js me hain. Add karne ke liye Drive tab ka "Add Drive paper" tool use karo ===== */
 const asList = v => Array.isArray(v) ? v : [v];
 const driveList = () => Array.isArray(window.DRIVE_PYQS) ? window.DRIVE_PYQS.filter(d=>d && /^https:\/\//.test(d.url||"")) : [];
 const driveFor = (d,p) => { const c=asList(d.course||"all"), m=asList(d.sem||"all"); return (c.includes("all")||c.includes(p.course)) && (m.includes("all")||m.map(Number).includes(Number(p.sem))); };
@@ -1152,7 +1152,7 @@ SCREENS["pyq-drive"] = () => {
   return `${head("PYQ Library")}<div class="row">${[[false,L("My branch and semester","Meri branch aur semester")],[true,L("All papers","Sab papers")]].map(([v,l])=>`<button type="button" class="btn small" data-act="driveAll" data-v="${v}" aria-pressed="${!!lib.driveAll===v}">${l}</button>`).join("")}</div>
   ${show.length?keys.map(sub=>`<section class="card"><h2>${esc(sub)}</h2>${by[sub].sort((a,b)=>(b.year||0)-(a.year||0)).map(d=>`<a class="item" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"><span class="grow">${esc(d.title||sub)}<br><span class="muted">${esc(asList(d.course||"all").join(", ")==="all"?"All branches":asList(d.course).join(", "))} · Sem ${esc(asList(d.sem||"all").join(", "))}${d.year?" · "+esc(d.year):""}</span></span><span class="tag">Drive</span></a>`).join("")}</section>`).join(""):`<p class="card muted">${L("No papers for your branch and semester yet.","Tumhari branch aur semester ke papers abhi nahi hain.")}</p>`}
   ${S.prefs.admin?`<details class="card"><summary>${L("Add Drive paper (owner tool)","Drive paper add karo (owner tool)")}</summary>
-    <p class="muted">${L("Fill it, tap Add line, repeat for more files. Then tap Copy all and paste the lines inside the [ ] of js/data/pyq-list.js on GitHub.","Bharo, Add line dabao, aur files ke liye dohrao. Phir Copy all dabake lines GitHub par js/data/pyq-list.js ke [ ] ke andar paste karo.")}</p>
+    <p class="muted">${L("Fill it, tap Add line, repeat for more files. Then tap Copy all and paste the lines inside the [ ] of src/data/drive-papers.js on GitHub.","Bharo, Add line dabao, aur files ke liye dohrao. Phir Copy all dabake lines GitHub par src/data/drive-papers.js ke [ ] ke andar paste karo.")}</p>
     <div class="stack"><label>Drive link<input id="dg-url" placeholder="https://drive.google.com/file/d/..."></label>
     <label>Title<input id="dg-title" placeholder="Maths-I Dec 2025"></label>
     <div class="two"><label>Branch<select id="dg-course"><option value="all">All branches</option>${courses.map(c=>`<option>${esc(c)}</option>`).join("")}</select></label>
@@ -1194,7 +1194,7 @@ document.addEventListener("change", e=>{
   save(); render();
 });
 
-/* ===== OPTIONAL LOGIN / SYNC (sync.js + Firebase). Login zaruri nahi. ===== */
+/* ===== OPTIONAL LOGIN / SYNC (Firebase). Login zaruri nahi. ===== */
 const syncCard = () => { const y=window.SamxSync;
   if(!y||!y.enabled) return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${L("Optional. Coming soon.","Optional hai. Jaldi aa raha hai.")}</p></section>`;
   return `<section class="card"><h2>${L("Login and sync","Login aur sync")}</h2><p class="muted">${y.user?esc(y.user.email||""):L("Optional. Use it only if you want your data on all devices.","Optional. Sab devices par data chahiye to hi use karo.")}</p>

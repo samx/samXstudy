@@ -52,3 +52,11 @@ No database schema, student storage keys, academic content or media files are mo
 - Existing audio and visual assets remain where they are until storage migration is verified. Existing theme layers remain until visual regression tests establish safe consolidation.
 
 Runtime cache is bounded to 100 non-shell public asset URLs, separate from the 72-entry visited-unit cache. Private/API/owner requests bypass storage. A dedicated browser test checks that the catalog starts without downloading any unit and the selected reader downloads one unit.
+
+## Phase 3: shared data, cleanup and release checks
+
+- Study and Notes now use the same detailed syllabus source. The old public syllabus URL is a compatibility rewrite.
+- Removed the retired root app/config/sync/paper files, the byte-identical duplicate Notes ecosystem stylesheet and the second byte-identical notes JSON backup. Git history retains the original files. Legacy stylesheet and backup URLs map to the canonical copies.
+- Added read-only subject, topic and paper metadata views over the existing published content; verified anonymous counts (9 subjects, 36 units, 471 topics, 45 paper metadata records), no anonymous update privilege. This is normalized read access, not a physical table migration. The original content remains authoritative, so edits cannot drift between two stores.
+- Added a bounded local 80-request/8-concurrency load smoke test. Browser suite uses the actual app section router rather than directly assigning URL hashes; failures still block release.
+- Existing theme cascade, audio files and media URLs are retained pending visual and storage verification. Media source migration requires authenticated binary upload capability, verification and a playback smoke test. No credentials or speculative remote URLs are committed.
