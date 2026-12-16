@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-7";
+const CACHE = "samx-release-2026-12-16-mobile-8";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-7",
+  "src/ui/mobile-layout.css?v=mobile-8",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
