@@ -313,3 +313,7 @@ Use focused branches/commits, preserve existing public routes and local state, i
 **License:** No top-level project LICENSE file was present in the inspected repository. Public visibility does not by itself grant permission to reuse the code or academic/media content. Respect individual source licenses, including the vendored MathJax license and audio attribution.
 
 Built as the SamX student study ecosystem.
+
+## Admin portal
+
+The authenticated content workspace is at `/admin/`. Configure your own Supabase content-admin account using [the activation and security guide](docs/ADMIN-PORTAL.md). Student login is not required.
