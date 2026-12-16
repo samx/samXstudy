@@ -5,3 +5,5 @@ window.SAMX_CONFIG = {
   madeBy: "Made by SamX",   // har page ke neeche dikhne wala text
   firebase: null            // optional login ke liye Firebase config (README dekho)
 };
+
+

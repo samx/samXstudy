@@ -4,7 +4,7 @@ Last consolidation: 2026-12-13. The README is the current file map; older instru
 
 ## Runtime contracts
 
-- Main application: `index.html` (inline state, routes, syllabus, planner and library), with layer scripts loaded in the order declared there. Do not change script ordering casually.
+- Main application: `index.html` (shell), `src/core/study-runtime.js` (state, routes, planner and library), and `src/data/syllabus-data.js` (syllabus), with layer scripts loaded in the order declared there. Do not change script ordering casually.
 - Home: `samx-aurora.html` iframe bridged by `samx-aurora.js` to the parent state.
 - Notes: `/notes/` on the same origin; Papers: companion deployment at `https://samx-papers.vercel.app/pyqs/`.
 - `samx-workspace.js` keeps embedded sections mounted; `samx-fullscreen.js` coordinates fullscreen. Preserve their validated origin checks.

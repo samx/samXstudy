@@ -1,97 +1,112 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-reader-3";
+const CACHE = "samx-release-2026-12-16-organize-4";
 const FILES = [
   "install.html",
-  "samx-install.js?v=1",
-  "samx-install.css?v=1",
   "samx-wordmark.svg",
-  "samx-compact-sections.css?v=2",
-  "samx-compact-sections.js?v=6",
-  "notes/app.js?v=reader-3",
-  "notes/rich-notes.js?v=reader-3",
-  "notes/reader.css?v=reader-3",
-  "samx-learn-ai.js?v=1",
-  "samx-learning-progress.css?v=1",
-  "samx-library-scope.js?v=4",
-  "samx-library-polish.css?v=4",
-  "samx-pdf-viewer.js?v=4",
-  "syllabus.js?v=1",
-  "notes/samx-preview-limits.js?v=3",
-  "samx-page-limits.js?v=2",
-  "samx-cozy-release.css?v=1",
-  "samx-topic-priorities.js?v=4",
-  "samx-syllabus-interactive.js?v=19",
   "notes/index.html",
-  "notes/style.css?v=bilingual-471-v1",
-  "notes/content.js?v=bilingual-471-v1",
-  "notes/visuals.js?v=reader-3",
-  "samx-unified-polish.css?v=14",
-  "samx-syllabus-interactive.js?v=19",
-  "samx-focus-native.css",
-  "samx-syllabus-interactive.js",
-  "samx-workspace.js",
-  "samx-fullscreen.js",
   "focus-girl-art.webp",
   "focus-boy-art.webp",
   "focus-winter-art.webp",
-  "samx-focus-studio.css",
-  "samx-five-nav.js",
   "focus-girl.svg",
   "focus-boy.svg",
   "focus-cabin.svg",
-  "samx-master.js",
-  "samx-master.css",
-  "samx-aurora-tools.js",
-  "samx-aurora-tools.css",
-  "samx-aurora.js",
   "samx-aurora.html",
-  "samx-page-limits.js",
-  "samx-planner.css",
-  "samx-planner.css?v=2",
-  "samx-planner.js",
   "samx-planner-winter.svg",
   "samx-creator-footer.webp",
-  "samx-winter.css",
-  "samx-winter.js",
   "samx-snowcap.svg",
   "samx-winter-landscape.svg",
   "./",
   "index.html",
-  "manifest.json",
-  "samx-round-icon.svg",
   "icon-192.png",
   "icon-512.png",
   "library.json",
-  "samx-v2.css",
-  "samx-v2.js",
-  "samx-xmas.css",
-  "samx-xmas.js",
-  "samx-ecosystem.css",
-  "samx-ecosystem.js",
   "samx-bed.svg",
   "samx-penguin.svg",
   "samx-settings.json",
-  "icon-180.png",
-  "samx-aurora-tools.css?v=3",
-  "samx-master.css?v=6",
-  "samx-focus-studio.css?v=10",
-  "samx-focus-native.css?v=3",
-  "samx-xmas.js?v=6",
-  "samx-winter.js?v=6",
-  "samx-master.js?v=7",
-  "samx-aurora-tools.js?v=30",
-  "samx-aurora.js?v=21",
-  "samx-five-nav.js?v=4",
-  "samx-fullscreen.js?v=7",
-  "samx-workspace.js?v=6",
-  "samx-syllabus-interactive.js?v=1",
   "samx-aurora.html?v=19",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
   "assets/aurora/task-cat.webp",
-  "assets/aurora/footer-art.webp"
+  "assets/aurora/footer-art.webp",
+  "src/features/library/scope.js?v=0f07e0f8da95",
+  "src/features/library/pdf-viewer.js?v=7af367113282",
+  "manifest.json",
+  "samx-install.css?v=1",
+  "src/pwa/install.js?v=f6d003f26c51",
+  "samx-round-icon.svg",
+  "icon-180.png",
+  "samx-v2.css",
+  "samx-xmas.css",
+  "samx-winter.css",
+  "samx-ecosystem.css",
+  "samx-planner.css?v=2",
+  "samx-aurora-tools.css?v=3",
+  "samx-master.css?v=6",
+  "samx-focus-studio.css?v=10",
+  "samx-focus-native.css?v=3",
+  "samx-cozy-release.css?v=1",
+  "samx-compact-sections.css?v=2",
+  "samx-library-polish.css?v=4",
+  "samx-unified-polish.css?v=14",
+  "samx-learning-progress.css?v=1",
+  "samx-v2.js",
+  "samx-xmas.js?v=6",
+  "samx-winter.js?v=6",
+  "src/features/planner/planner.js?v=d19e66b1b895",
+  "samx-master.js?v=7",
+  "samx-aurora-tools.js?v=30",
+  "src/ui/page-limits.js?v=3c4c06fc469e",
+  "samx-aurora.js?v=21",
+  "samx-ecosystem.js",
+  "samx-five-nav.js?v=4",
+  "samx-fullscreen.js?v=7",
+  "samx-workspace.js?v=6",
+  "src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68",
+  "src/features/learning/learn-ai.js?v=093aecec90b4",
+  "src/features/syllabus/interactive.js?v=a824b04254bf",
+  "src/ui/compact-sections.js?v=ed6b0778976d",
+  "notes/style.css?v=bilingual-471-v1",
+  "notes/samx-notes-winter.css?v=balanced-2",
+  "notes/visuals.js?v=reader-3",
+  "notes/rich-notes.js?v=reader-3",
+  "notes/samx-ecosystem.js?v=channel-nav-2",
+  "notes/samx-preview-limits.js?v=3",
+  "notes/samx-round-icon.svg",
+  "samx-master.css?v=5",
+  "samx-focus-studio.css?v=9",
+  "samx-library-polish.css?v=1",
+  "notes/reader.css?v=reader-3",
+  "src/ui/study-base.css?v=organize-2",
+  "src/core/config.js?v=organize-2",
+  "src/data/syllabus-data.js?v=organize-2",
+  "src/data/drive-papers.js?v=organize-2",
+  "src/core/study-runtime.js?v=organize-2",
+  "src/pwa/register.js?v=organize-2",
+  "src/ui/layout.js?v=organize-2",
+  "src/ui/math-render.js?v=organize-2",
+  "src/core/navigation.js?v=organize-2",
+  "notes/data/catalog.js?v=bilingual-471-v1",
+  "notes/app.js?v=unit-loader-1",
+  "src/features/home/dashboard.css?v=organize-2",
+  "src/features/home/dashboard.js?v=organize-2"
 ];
+const UNIT_CACHE = "samx-public-note-units-v1";
+const MAX_UNITS = 72;
+const RUNTIME_CACHE = "samx-public-assets-v1";
+const MAX_RUNTIME = 100;
+const SHELL_URLS = new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
+const boundedPut = async (cache,request,response,limit)=>{await cache.put(request,response);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-limit)))await cache.delete(key)};
+async function unitResponse(request){
+ const cache=await caches.open(UNIT_CACHE);
+ try{
+  const response=await fetch(request,{cache:"no-cache"});
+  if(response.ok&&!response.redirected&&response.headers.get("content-type")?.includes("json")){
+   try{await cache.put(request,response.clone());const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-MAX_UNITS)))await cache.delete(key)}catch(_){}
+  }
+  return response;
+ }catch(_){return await cache.match(request)||new Response("Offline unit unavailable",{status:503})}
+}
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -102,7 +117,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith("samx-") && key !== CACHE) await caches.delete(key);
+      if (key.startsWith("samx-") && key !== CACHE && key !== UNIT_CACHE && key !== RUNTIME_CACHE) await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -113,14 +128,24 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
   if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
+  if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
+  // Do not persist arbitrary routes, private requests or owner/studio navigation.
+  if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||request.headers.has("authorization"))return;
+  const shell = SHELL_URLS.has(url.href);
+  const publicAsset = /^\/(?:src\/|assets\/|notes\/(?:assets\/|data\/|vendor\/)|focus-wallpapers\/)/.test(url.pathname) || /^\/(?:index\.html|notes\/?|samx-[\w.-]+|icon-\d+\.png|manifest\.json|install\.html|library\.json)$/.test(url.pathname) || url.pathname === "/";
+  if(!shell&&!publicAsset)return;
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
-    // Online code is always fetched fresh; the exact cached URL is only an offline fallback.
+    const cache = await caches.open(shell?CACHE:RUNTIME_CACHE);
+    // Only content-hashed feature scripts are immutable. All other app code stays network-first.
+    if (url.pathname.startsWith('/src/') && /^[a-f0-9]{12}$/.test(url.searchParams.get('v') || '') && request.destination === 'script') {
+      const cached = await cache.match(request);
+      if (cached) return cached;
+    }
     try {
       const response = await fetch(request, fresh ? {cache:"no-store"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {
-        try { await cache.put(request, response.clone()); } catch (_) {}
+        try { if(shell)await cache.put(request,response.clone());else await boundedPut(cache,request,response.clone(),MAX_RUNTIME); } catch (_) {}
       }
       return response;
     } catch (_) {

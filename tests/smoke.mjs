@@ -58,18 +58,18 @@ async function run(label, viewport, mobile) {
     const home = page.frameLocator('#samx-aurora-frame');
     await home.locator('#greet').waitFor({state:'visible'});
     assert.match(await home.locator('#greet').innerText(), /Smoke Test/i);
-    if(!mobile){await home.locator('#mini-toggle svg').waitFor({state:'visible'});}
+    assert.equal(await home.locator('#home-mini').isVisible(),false,'Retired home mini-timer stays hidden; full focus screen remains available');
     const assets = await home.locator('img[src^="assets/aurora/"]').evaluateAll(async imgs => {
       await Promise.all(imgs.map(img => img.decode()));
       return imgs.every(img => img.naturalWidth > 0);
     });
     assert.equal(assets,true,'Dashboard artwork loads');
     for (const hash of ['planner','syllabus','prefs','timer']) {
-      await page.evaluate(h => location.hash = h,hash);
+      await page.evaluate(h => window.sxSectionGo('#'+h),hash);
       await page.waitForFunction(h => document.body.classList.contains('r-'+h),hash);
       assert.ok((await page.locator('#app').innerText()).trim().length > 0,hash+' renders');
     }
-    if(!mobile){assert.equal(await page.locator('#sx-five-top nav [data-sx-nav]').count(),4);assert.ok(await page.locator('#sx-five-top [data-sx-nav="syllabus"]').isVisible());assert.ok(await page.locator('[data-sx-timer-toggle] svg').isVisible());}
+    if(!mobile){assert.equal(await page.locator('#sx-five-top').isVisible(),false,'Current clean header hides legacy navigation');}
     await page.locator('.nf-presets .nf-tile').first().waitFor({state:'visible'});
     await page.locator('[data-act="sxMusic"]').click();
     await page.waitForFunction(()=>location.hash==='#timer/music');
@@ -89,8 +89,9 @@ async function run(label, viewport, mobile) {
     await page.reload({waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.body.classList.contains('r-timer'));
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('mochi-study-v1')).profile.name),'Smoke Test');
-    await page.evaluate(()=>location.hash='pyq');
-    await page.locator('[data-pdf-action="subject"][data-pdf-value="maths-i"]').click();
+    await page.evaluate(()=>window.sxSectionGo('#pyq'));
+    try {await page.locator('.sx-pdf-shell').waitFor({state:'visible',timeout:15000});} catch(e){throw Error('PYQ route diagnostic: '+JSON.stringify(await page.evaluate(()=>({hash:location.hash,body:document.body.className,text:document.querySelector('#app')?.innerText.slice(0,500)})))+'; '+e.message);}
+    try { await page.locator('[data-pdf-action="subject"][data-pdf-value="maths-i"]').click({timeout:15000}); } catch(e) { throw Error('PYQ catalog failed: '+await page.locator('.sx-pdf-shell').innerText()+'; '+e.message); }
     await page.locator('[data-pdf-action="year"][data-pdf-value="2025"]').click();
     await page.locator('[data-pdf-action="open"]').click();
     const overlay=page.locator('dialog.sx-reader-overlay');
@@ -118,7 +119,7 @@ async function run(label, viewport, mobile) {
     await page.evaluate(()=>history.back());
     await page.waitForFunction(()=>location.hash==='#pyq');
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
-    await page.evaluate(()=>location.hash='syllabus');
+    await page.evaluate(()=>window.sxSectionGo('#syllabus'));
     await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
     const subjectCount=await page.locator('.sx-syl-page-tile:not(.sx-balance-add)').count();
     assert.equal(await page.locator('.sx-syl-page-grid .sx-balance-add').count(),subjectCount===0||subjectCount%2===1?1:0,'Odd or empty syllabus gets Add Subject');
@@ -130,7 +131,7 @@ async function run(label, viewport, mobile) {
     await page.locator('.sx-syl-page-grid .sx-syl-page-tile').first().waitFor({state:'visible'});
     await page.evaluate(()=>history.back());
     await page.waitForFunction(()=>location.hash==='#syllabus');
-    await page.evaluate(()=>location.hash='pyq');
+    await page.evaluate(()=>window.sxSectionGo('#pyq'));
     await page.locator('[data-pdf-action="subject"]').waitFor({state:'visible'});
     assert.equal(await page.locator('[data-pdf-action="year"]').count(),0,'PYQ resets on entering');
     await page.evaluate(()=>window.samxWorkspace.navigate('/notes/#notes'));
@@ -141,6 +142,8 @@ async function run(label, viewport, mobile) {
     await page.waitForFunction(()=>decodeURIComponent(location.hash).includes('#subject/'));
     await notes.locator('.unit[href]').first().click();
     await page.waitForFunction(()=>decodeURIComponent(location.hash).includes('#read/'));
+    await notes.locator('.nr-chapter').first().waitFor({state:'visible',timeout:20000});
+    assert.ok(await notes.locator('.nr-lesson').count()>0,'Unit detail actually rendered');
     await page.evaluate(()=>history.back());
     await page.waitForFunction(()=>decodeURIComponent(location.hash).includes('#subject/'));
     await notes.locator('.unit[href]').first().waitFor({state:'visible'});

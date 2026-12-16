@@ -22,21 +22,21 @@ This is an independent student project, not an official university service. Acad
 
 ## Architecture
 
-The current production entry point is `index.html`: it contains the base application, core state and routes. Additional scripts and styles layer the current interface on top. No bundler or framework migration is required to deploy.
+The current production entry point is `index.html`: it loads the base application, core state and routes from src/. Additional scripts and styles layer the current interface on top. No bundler or framework migration is required to deploy.
 
 | Path | Responsibility |
 | --- | --- |
-| `index.html` | Entry point, inline application, profile, state and hash routes |
+| `index.html` | Entry point; runtime, profile, state and routes are in src/core/ |
 | `samx-aurora.html`, `samx-aurora.js` | Winter home dashboard and state bridge |
 | `samx-master.js`, `samx-master.css` | Main shared enhancements and visual system |
 | `samx-aurora-tools.*`, `samx-focus-native.css`, `samx-focus-studio.css` | Current focus experience and shared tools |
-| `samx-planner.*`, `samx-syllabus-interactive.js` | Planner and syllabus enhancements |
+| `src/features/planner/`, `src/features/syllabus/`, `samx-planner.css` | Planner and syllabus enhancements |
 | `samx-workspace.js`, `samx-fullscreen.js`, `samx-five-nav.js` | Navigation, embedded workspaces, fullscreen |
 | `samx-winter.*`, `samx-xmas.*`, `samx-v2.*`, `samx-ecosystem.*` | Existing theme and compatibility layers |
 | `notes/` | Integrated notes reader, content and assets |
 | `focus-music/`, `focus-wallpapers/` | Focus assets; retain source attribution |
 | `manifest.json`, `sw.js`, `vercel.json` | PWA and deployment/cache configuration |
-| `app.js`, `app.css`, `config.js`, `syllabus.js`, `pyq-list.js`, `sync.js` | Earlier extracted counterparts; production logic is inline in index.html. Audit before editing or deleting. |
+| `src/data/`, `src/core/` | Canonical syllabus and runtime configuration; retired root counterparts are in Git history. |
 | `check.js`, `.github/workflows/`, `docs/` | Validation, automation and maintenance documentation |
 
 ## Local development
@@ -55,9 +55,9 @@ Open `http://localhost:8000/`. Use a local HTTP server rather than double-clicki
 
 ## Content maintenance
 
-- **Notes:** update the reviewed catalogue under `notes/`; keep the two JSON backups in sync with `notes/content.js`. Run the notes release checker.
+- **Notes:** update the reviewed catalogue under `notes/`; keep `notes/content-backup.json` in sync with `notes/content.js`. Run the notes release checker.
 - **PYQs:** publish companion papers and dates in the [SamX Papers repository](https://github.com/samx/samX-Papers), whose `library.json` is read by the main app. Preserve subject/year/semester metadata and source rights.
-- **Syllabus:** production syllabus data and course mapping are in `index.html`. Verify against the current university syllabus before publishing.
+- **Syllabus:** production syllabus data and course mapping are in `src/data/syllabus-data.js`. Verify against the current university syllabus before publishing.
 - **Focus music:** preserve the existing music preparation workflow and source/license file; audio is not precached by the main service worker.
 
 ## Deployment and updates
@@ -73,3 +73,9 @@ See [maintenance guide](docs/MAINTENANCE.md), [architecture notes](HANDOFF.md), 
 Built and maintained as the SamX student study ecosystem.
 
 Legacy standalone PYQ Studio and unused cinematic focus stylesheet were removed. Old Study paper routes redirect to the Papers companion. Syllabus ratings are advisory; unverified OCR frequency evidence has been removed.
+
+## Source organization
+
+See [source and data architecture](docs/SOURCE-AND-DATA.md) for the folder map, storage rules, cache policy and safe migration steps. Feature JavaScript now lives under `src/`; legacy public URLs are retained as Vercel rewrites. Entry points and styles remain in their original locations during this first migration.
+
+Notes are now generated into a lightweight catalog and 36 unit files using `node scripts/build-notes-data.mjs`; run `node notes/check-release.mjs` before publishing. See [source and data architecture](docs/SOURCE-AND-DATA.md).
