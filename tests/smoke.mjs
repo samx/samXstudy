@@ -93,8 +93,10 @@ async function run(label, viewport, mobile) {
     try {await page.locator('.sx-pdf-shell').waitFor({state:'visible',timeout:15000});} catch(e){throw Error('PYQ route diagnostic: '+JSON.stringify(await page.evaluate(()=>({hash:location.hash,body:document.body.className,text:document.querySelector('#app')?.innerText.slice(0,500)})))+'; '+e.message);}
     // Retired typed/OCR routes must never restore the old paper design.
     for(const legacyHash of ['#pyq-explore','#pyq-insights','#paper-old-draft']){
-      await page.evaluate(h=>{location.hash=h},legacyHash);
-      await page.waitForFunction(h=>location.hash===h&&!!document.querySelector('.sx-pdf-shell'),legacyHash);
+      await page.evaluate(()=>window.sxSectionGo('#syllabus'));
+      await page.waitForFunction(()=>document.body.classList.contains('r-syllabus'));
+      await page.evaluate(h=>window.sxSectionGo(h),legacyHash);
+      await page.waitForFunction(()=>location.hash==='#pyq'&&document.body.classList.contains('r-pyq')&&!!document.querySelector('.sx-pdf-shell'));
       assert.equal(await page.locator('#app .sheet, #app .qcard').count(),0,'Legacy typed UI stays retired');
     }
     await page.evaluate(()=>window.sxSectionGo('#pyq'));
@@ -162,12 +164,20 @@ async function run(label, viewport, mobile) {
     await page.evaluate(()=>window.samxWorkspace.navigate('/notes/#notes'));
     await notes.locator('.subject').first().waitFor({state:'visible'});
     assert.equal(await notes.locator('#semester').inputValue(),'my','Notes returns to default course view');
+    // A bookmarked legacy URL opened in a new tab must resolve to the current PDF library.
+    const legacyPage=await context.newPage();
+    try{
+      await legacyPage.goto(base+'/#paper-old-draft',{waitUntil:'domcontentloaded'});
+      await legacyPage.waitForFunction(()=>location.hash==='#pyq'&&!!document.querySelector('.sx-pdf-shell'));
+      assert.equal(await legacyPage.locator('#app .sheet, #app .qcard').count(),0);
+    }finally{await legacyPage.close()}
     await page.goto(base + '/notes/#notes', {waitUntil:'domcontentloaded'});
     await page.waitForFunction(() => document.querySelector('#app')?.innerText.trim().length > 30);
     assert.deepEqual(pageErrors,[],'Unexpected page errors');
     console.log('PASS',label);
   } catch(error) {
-    failures.push(label + ': ' + error.message + '\nPage errors: ' + pageErrors.join('; '));
+    const diagnostic=await page.evaluate(()=>({hash:location.hash,body:document.body.className,text:document.querySelector('#app')?.innerText.slice(0,500)})).catch(()=>null);
+    failures.push(label + ': ' + (error.stack||error.message) + '\nPage state: ' + JSON.stringify(diagnostic) + '\nPage errors: ' + pageErrors.join('; '));
     await page.screenshot({path:'smoke-'+label+'.png',fullPage:true}).catch(()=>{});
   } finally { await context.close(); }
 }

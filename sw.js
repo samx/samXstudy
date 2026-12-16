@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-midnight-6";
+const CACHE = "samx-release-2026-12-16-mobile-midnight-6-pyq2";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-6",
   "install.html",
@@ -84,7 +84,7 @@ const FILES = [
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
-  "src/core/navigation.js?v=organize-2",
+  "src/core/navigation.js?v=legacy-pyq-2",
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=unit-loader-1",
   "src/features/home/dashboard.css?v=organize-2",
