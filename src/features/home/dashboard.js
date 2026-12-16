@@ -17,7 +17,12 @@ function openModal(title,body){modaltitle.textContent=title;modalbody.innerHTML=
 close.onclick=()=>modal.classList.remove('open');
 modal.onclick=e=>{if(e.target===modal)close.click()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close.click();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();search.focus()}});
+function syncHomeTheme(){
+ try{const root=window.parent!==window?window.parent.document.documentElement:document.documentElement;document.documentElement.dataset.sxHomeTheme=root.dataset.mode==='dark'||root.dataset.theme==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.sxHomeTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+}
+try{if(window.parent!==window)new MutationObserver(syncHomeTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-mode','data-theme']})}catch(_){}
 function renderLive(){
+ syncHomeTheme();
  current=bridge.snapshot();
  const p=current.profile||{}, pr=current.progress||{ok:0,all:0,pct:0};
  document.getElementById('greet').textContent='Hi'+(p.name?', '+p.name:'')+' ! 👋';
