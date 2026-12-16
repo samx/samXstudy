@@ -197,3 +197,44 @@
   html[data-samx-app=study] body:is(.r-syllabus,.r-pyq,.r-planner,.r-prefs,.r-timer,.r-home) #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.nf-approved .nf-preset-grid .nf-tile,.sf-playlist,.sw-tile,.xm-tile,.sx-planner-action),html[data-samx-app=notes] body #ax-notes-shell #app :is(.subject,.unit),html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit){padding:10px!important;gap:8px!important}
   html[data-samx-app=study] body:is(.r-syllabus,.r-pyq,.r-planner,.r-prefs,.r-timer,.r-home) #app :is(.sx-syl-page-tile,.sx-pdf-row,.sx-simple-music-row,.nf-tile,.nf-approved .nf-preset-grid .nf-tile,.sf-playlist,.sw-tile,.xm-tile,.sx-planner-action) :is(strong,b),html[data-samx-app=notes] body #ax-notes-shell #app :is(.subject,.unit) :is(h3,b),html[data-samx-app=notes][data-ax-catalogue=on] body #ax-notes-shell #app :is(.subject,.unit) :is(h3,b){font-size:15px!important}
 }
+
+/* Single mobile brand and dark Aurora gradient. */
+@media screen and (max-width:900px){
+  html[data-samx-app=study] #samx-top{display:none!important}
+  html[data-samx-app=study] body>.sx-home-brand-link{display:inline-flex;vertical-align:middle}
+  html[data-samx-app=study] body>.sx-mobile-settings{
+    display:inline-grid;place-items:center;float:right;width:44px;height:44px;
+    margin:6px max(12px,env(safe-area-inset-right,0px)) 0 0;
+    border-radius:50%;border:1px solid #fff9;background:#f9f6ff;color:#302054;
+    box-shadow:0 2px 8px #16134d50;text-decoration:none;touch-action:manipulation;
+  }
+  html[data-samx-app=study] body>.wrap{clear:both}
+  html[data-samx-app=study] body:is(.r-home,.r-setup)>.sx-mobile-settings,
+  html[data-samx-app=study] body:has(.nf-minimal,.sx-zen)>.sx-mobile-settings,
+  html[data-samx-app=study][data-sx-reader-full] body>.sx-mobile-settings,
+  html[data-samx-app=study].sx-reader-active body>.sx-mobile-settings{display:none!important}
+  html[data-samx-app=study] body>.sx-mobile-settings:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  html[data-samx-app=study][data-mode=dark],
+  html[data-samx-app=notes][data-theme=dark],
+  html[data-mode=dark]:has(body>#mobile.mobile-nav){
+    --sx-mobile-top:#0d1230;--sx-mobile-bottom:#392f70;
+    --sx-mobile-bg:radial-gradient(ellipse at 85% 18%,#6551ac38,transparent 48%),radial-gradient(ellipse at 8% 60%,#265d8840,transparent 52%),linear-gradient(175deg,#0d1230 0%,#20234f 32%,#30295f 65%,#392f70 100%);
+    background-color:var(--sx-mobile-bottom)!important;
+    color-scheme:dark;
+  }
+  html[data-samx-app=study][data-mode=dark] body:not(:has(.nf-minimal,.sx-zen))>#nav,
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav,
+  html[data-mode=dark] body:has(>#mobile.mobile-nav) .mobile-nav{
+    background:linear-gradient(145deg,#282445,#39305c)!important;
+    border:1px solid #9e8bc16b!important;
+    color:#f2ebff!important;box-shadow:0 4px 18px #08071f66!important;
+  }
+  html[data-samx-app=study][data-mode=dark] body>#nav a,
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav a,
+  html[data-mode=dark] body:has(>#mobile.mobile-nav) .mobile-nav a{color:#e5dff5!important}
+  html[data-samx-app=study][data-mode=dark] body>#nav a[aria-current=page],
+  html[data-samx-app=notes][data-theme=dark] body #ax-notes-shell .ax-mobile-nav a.active,
+  html[data-mode=dark] body:has(>#mobile.mobile-nav) .mobile-nav a:first-child{background:#605098!important;color:#fff!important}
+  html[data-samx-app=study][data-mode=dark] body>.sx-mobile-settings{background:linear-gradient(145deg,#3d345e,#514378);border-color:#9e8bc16b;color:#fff}
+}
+@media print{.sx-mobile-settings{display:none!important}}
