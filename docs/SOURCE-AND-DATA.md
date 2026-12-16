@@ -50,3 +50,5 @@ No database schema, student storage keys, academic content or media files are mo
 - Supabase read-only view `academic_note_units` projects published unit data from the existing authoritative table, respects underlying RLS and grants only SELECT to public client roles. No duplicate tables or data backfill needed.
 - Student reader fetches the selected unit, preferring valid current-edition published data and retaining a bundled unit fallback. Personal data keys unchanged. Unit cache retains up to 72 previously fetched public unit URLs across shell updates. Offline reading requires the unit to have been opened previously; full library is not downloaded on initial launch.
 - Existing audio and visual assets remain where they are until storage migration is verified. Existing theme layers remain until visual regression tests establish safe consolidation.
+
+Runtime cache is bounded to 100 non-shell public asset URLs, separate from the 72-entry visited-unit cache. Private/API/owner requests bypass storage. A dedicated browser test checks that the catalog starts without downloading any unit and the selected reader downloads one unit.

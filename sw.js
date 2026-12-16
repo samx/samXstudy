@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-organize-2";
+const CACHE = "samx-release-2026-12-16-organize-3";
 const FILES = [
   "install.html",
   "samx-wordmark.svg",
@@ -95,6 +95,10 @@ const FILES = [
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
+const RUNTIME_CACHE = "samx-public-assets-v1";
+const MAX_RUNTIME = 100;
+const SHELL_URLS = new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
+const boundedPut = async (cache,request,response,limit)=>{await cache.put(request,response);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-limit)))await cache.delete(key)};
 async function unitResponse(request){
  const cache=await caches.open(UNIT_CACHE);
  try{
@@ -115,7 +119,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith("samx-") && key !== CACHE && key !== UNIT_CACHE) await caches.delete(key);
+      if (key.startsWith("samx-") && key !== CACHE && key !== UNIT_CACHE && key !== RUNTIME_CACHE) await caches.delete(key);
     }
     await self.clients.claim();
   })());
@@ -129,9 +133,12 @@ self.addEventListener("fetch", event => {
   if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
   // Do not persist arbitrary routes, private requests or owner/studio navigation.
   if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||request.headers.has("authorization"))return;
+  const shell = SHELL_URLS.has(url.href);
+  const publicAsset = /^\/(?:src\/|assets\/|notes\/(?:assets\/|data\/|vendor\/)|focus-wallpapers\/)/.test(url.pathname) || /^\/(?:index\.html|notes\/?|samx-[\w.-]+|icon-\d+\.png|manifest\.json|install\.html|library\.json)$/.test(url.pathname) || url.pathname === "/";
+  if(!shell&&!publicAsset)return;
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
-    const cache = await caches.open(CACHE);
+    const cache = await caches.open(shell?CACHE:RUNTIME_CACHE);
     // Only content-hashed feature scripts are immutable. All other app code stays network-first.
     if (url.pathname.startsWith('/src/') && /^[a-f0-9]{12}$/.test(url.searchParams.get('v') || '') && request.destination === 'script') {
       const cached = await cache.match(request);
@@ -140,7 +147,7 @@ self.addEventListener("fetch", event => {
     try {
       const response = await fetch(request, fresh ? {cache:"no-store"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {
-        try { await cache.put(request, response.clone()); } catch (_) {}
+        try { if(shell)await cache.put(request,response.clone());else await boundedPut(cache,request,response.clone(),MAX_RUNTIME); } catch (_) {}
       }
       return response;
     } catch (_) {
