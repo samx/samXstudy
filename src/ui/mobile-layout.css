@@ -304,3 +304,40 @@
   }
   body:has(>#mobile.mobile-nav) .footer{margin-bottom:0!important}
 }
+
+/* Stable Notes canvas: do not resize/repaint the gradient when routes, address bar or
+   lazy-loaded chapters change document height. Keep the existing mobile palette. */
+@media screen and (max-width:900px){
+  html[data-samx-app=notes]{
+    min-height:100%;
+    background-color:var(--sx-mobile-bottom)!important;
+    background-image:var(--sx-mobile-bg)!important;
+    background-position:top center!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 100vh!important;
+    background-size:100% 100svh!important;
+    background-attachment:scroll!important;
+    transition:none!important;
+  }
+  html[data-samx-app=notes] body:not(.samx-printing){
+    min-height:100vh!important;min-height:100svh!important;
+    background:transparent!important;
+    transition:none!important;
+  }
+  html[data-samx-app=notes] body #ax-notes-shell #app{
+    opacity:1!important;transform:none!important;
+    animation:none!important;transition:none!important;
+  }
+  html[data-samx-app=notes] #sx-notes-loading{
+    background:var(--sx-mobile-bg) var(--sx-mobile-bottom) no-repeat!important;
+    background-size:100% 100svh!important;
+  }
+  #sx-back-exit-toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%);z-index:2147483647;max-width:calc(100% - 32px);
+    padding:12px 18px;border-radius:18px;background:#24214a;color:#fff;
+    font:700 14px/1.4 Nunito,system-ui,sans-serif;text-align:center;
+    box-shadow:0 4px 18px #14112e66;pointer-events:none;
+  }
+  #sx-back-exit-toast[hidden]{display:none!important}
+}
