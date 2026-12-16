@@ -31,7 +31,19 @@ SCREENS.planner=()=>{if(full)return timer0();return `<div class="samx-focus-grid
 SCREENS.prefs=()=>prefs0()+`<section class="card"><h2>Workspace motion</h2><div class="samx-actions">${btn('Animations on','motion','data-value="on"')}${btn('Animations off','motion','data-value="off"')}</div><p class="muted">Auto / Mobile / Desktop layout is available at the top. Your device accessibility preference is respected.</p><p class="muted">Notes and Studio drafts use separate device storage; legacy backup does not include attachments. Export important work from each screen.</p></section>`+community();
 ICONS.notes=['Notes','<path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h4M3 7h4M3 12h4M3 17h4"/>'];
 ICONS['pyq-studio']=['PYQ Studio','<path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>'];
-const top=document.createElement('header');top.id='samx-top';top.innerHTML=`<span class="brand">✳ <img class="sx-wordmark" src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147" style="display:inline-block!important;width:6.4em!important;height:1.58em!important;max-width:100%;object-fit:contain;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.40))"></span><div class="tools"></div>`;const controls=$v('.layout-controls');if(controls)top.querySelector('.tools').append(controls);top.querySelector('.tools').insertAdjacentHTML('beforeend','<a class="btn small" href="#prefs" aria-label="Settings">⚙</a>');app.before(top);
+const top=document.createElement('header');top.id='samx-top';top.innerHTML=`<span class="brand">✳ <img class="sx-wordmark" src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147" style="display:inline-block!important;width:6.4em!important;height:1.58em!important;max-width:100%;object-fit:contain;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 0 rgba(255,255,255,.40))"></span><div class="tools"></div>`;const controls=$v('.layout-controls');if(controls)top.querySelector('.tools').append(controls);top.querySelector('.tools').insertAdjacentHTML('beforeend','<a class="btn small" href="#prefs" aria-label="Settings">⚙</a>');
+// Mobile uses the single primary wordmark. Never mount the old app-switcher row there.
+const mobileHeader=matchMedia('(max-width: 900px)');
+const mobileSettings=document.createElement('a');
+mobileSettings.className='sx-mobile-settings';mobileSettings.href='#prefs';
+mobileSettings.setAttribute('aria-label','Settings');
+mobileSettings.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/><circle cx="12" cy="12" r="8"/></svg>';
+function mountHeader(){
+  const brand=document.querySelector('body>.sx-home-brand-link');
+  if(mobileHeader.matches&&brand){top.remove();if(!mobileSettings.isConnected)brand.after(mobileSettings)}
+  else{mobileSettings.remove();if(!top.isConnected)app.before(top)}
+}
+mobileHeader.addEventListener('change',mountHeader);mountHeader();
 try{root.dataset.samxMotion=localStorage.getItem('samx-motion')||'on'}catch(e){}
 function island(){if(!S.profile)return;const label=$v('#samx-island-label'), t=$v('#samx-island-time'), i=$v('#samx-island');if(!i)return;label.textContent=S.timer.mode==='focus'?'Focus':'Break';t.textContent=fmt(remaining());i.dataset.running=String(!!S.timer.end);}
 setInterval(island,500);
