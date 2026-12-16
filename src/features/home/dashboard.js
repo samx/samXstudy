@@ -24,6 +24,7 @@ try{if(window.parent!==window)new MutationObserver(syncHomeTheme).observe(window
 function renderLive(){
  syncHomeTheme();
  current=bridge.snapshot();
+ document.documentElement.dataset.mode=current.theme==='dark'?'dark':'light';
  const p=current.profile||{}, pr=current.progress||{ok:0,all:0,pct:0};
  document.getElementById('greet').textContent='Hi'+(p.name?', '+p.name:'')+' ! 👋';
  document.getElementById('profiledetails').textContent=[p.course,p.sem?'Sem '+p.sem:'',p.college].filter(Boolean).join(' · ');
