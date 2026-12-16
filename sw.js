@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-mobile-5";
+const CACHE = "samx-release-2026-12-16-maintenance-1";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-5",
+  "src/ui/mobile-layout.css?v=maintenance-1",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
@@ -128,10 +128,10 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
+  // Do not persist arbitrary routes, private requests or owner/studio navigation.
+  if(url.searchParams.has("owner")||/^\/api(?:\/|$)/i.test(url.pathname)||/^\/admin(?:\/|$)/i.test(url.pathname)||request.headers.has("authorization"))return;
   if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
   if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
-  // Do not persist arbitrary routes, private requests or owner/studio navigation.
-  if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||/^\/admin(?:\/|$)/.test(url.pathname)||request.headers.has("authorization"))return;
   const shell = SHELL_URLS.has(url.href);
   const publicAsset = /^\/(?:src\/|assets\/|notes\/(?:assets\/|data\/|vendor\/)|focus-wallpapers\/)/.test(url.pathname) || /^\/(?:index\.html|notes\/?|samx-[\w.-]+|icon-\d+\.png|manifest\.json|install\.html|library\.json)$/.test(url.pathname) || url.pathname === "/";
   if(!shell&&!publicAsset)return;
