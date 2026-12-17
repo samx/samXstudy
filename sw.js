@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-17-semester-exam-1";
+const CACHE = "samx-release-2026-12-17-semester-exam-2";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
@@ -13,6 +13,7 @@ const FILES = [
   "focus-cabin.svg",
   "samx-aurora.html",
   "samx-semester-exam.html",
+  "maths-pyq-archive.html",
   "samx-planner-winter.svg",
   "samx-creator-footer.webp",
   "samx-snowcap.svg",
@@ -81,7 +82,7 @@ const FILES = [
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=organize-2",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=organize-2",
+  "src/core/study-runtime.js?v=exam-pyq-2",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
@@ -89,7 +90,7 @@ const FILES = [
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=unit-loader-2",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=semester-1"
+  "src/features/home/dashboard.js?v=semester-2"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
