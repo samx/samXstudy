@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-16-reader-4";
+const CACHE = "samx-release-2026-12-17-reader-landscape-1";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
@@ -31,7 +31,7 @@ const FILES = [
   "assets/aurora/task-cat.webp",
   "assets/aurora/footer-art.webp",
   "src/features/library/scope.js?v=0f07e0f8da95",
-  "src/features/library/pdf-viewer.js?v=7af367113282",
+  "src/features/library/pdf-viewer.js?v=15e5217e0f88",
   "manifest.json",
   "samx-install.css?v=1",
   "src/pwa/install.js?v=f6d003f26c51",
@@ -48,7 +48,7 @@ const FILES = [
   "samx-focus-native.css?v=3",
   "samx-cozy-release.css?v=1",
   "samx-compact-sections.css?v=2",
-  "samx-library-polish.css?v=4",
+  "samx-library-polish.css?v=a181feaa24ca",
   "samx-unified-polish.css?v=14",
   "samx-learning-progress.css?v=1",
   "samx-v2.js?v=mobile-7",

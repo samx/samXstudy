@@ -4,6 +4,25 @@
 const CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/';
 let dialog,scroller,status,session=null,library=null,previousFocus=null,backPending=false,opening=false,ownsFullscreen=false,wasFullscreen=false,openSequence=0;
 const marker='samxPdfReader';
+let orientationOwned=false;
+function isPhoneReader(){
+ return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=767&&Math.max(screen.width,screen.height)<=1200;
+}
+function unlockReader(){
+ if(!orientationOwned)return;orientationOwned=false;
+ try{screen.orientation?.unlock?.()}catch{}
+}
+function requestLandscape(id){
+ if(!isPhoneReader())return;
+ dialog.classList.add('sx-reader-phone');
+ try{
+  if(typeof screen.orientation?.lock!=='function')return;
+  Promise.resolve(screen.orientation.lock('landscape')).then(()=>{
+   if(id===openSequence&&dialog?.open)orientationOwned=true;
+   else if(!dialog?.open&&!opening){try{screen.orientation?.unlock?.()}catch{}}
+  }).catch(()=>{});
+ }catch{}
+}
 function make(){
  if(dialog)return;
  dialog=document.createElement('dialog');dialog.className='sx-reader-overlay';dialog.setAttribute('aria-label','Question paper reader');
@@ -20,7 +39,7 @@ function release(){
 }
 function hide(){
  ++openSequence;opening=false;wasFullscreen=false;
- release();if(dialog?.open)dialog.close();document.documentElement.classList.remove('sx-reader-active');
+ release();if(dialog?.open)dialog.close();unlockReader();dialog?.classList.remove('sx-reader-phone');document.documentElement.classList.remove('sx-reader-active');
  if(scroller){scroller.replaceChildren(status);status.textContent=''}
  if(ownsFullscreen){ownsFullscreen=false;if(document.fullscreenElement===document.documentElement)try{Promise.resolve(document.exitFullscreen()).catch(()=>{})}catch{}}
  if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});previousFocus=null;
@@ -107,7 +126,7 @@ window.SamXPdfViewer={open(raw,title){
  const show=()=>{
   if(id!==openSequence)return;opening=false;
   dialog.showModal();root.classList.add('sx-reader-active');try{history.pushState({...history.state,[marker]:true},'',location.href)}catch{}
-  dialog.setAttribute('aria-label',title||'Question paper reader');wasFullscreen=!!document.fullscreenElement;scroller.focus({preventScroll:true});start(url.href,title);
+  dialog.setAttribute('aria-label',title||'Question paper reader');wasFullscreen=!!document.fullscreenElement;requestLandscape(id);scroller.focus({preventScroll:true});start(url.href,title);
  };
  // Request fullscreen directly during the paper click, before loading PDF.js or opening the modal.
  // A dialog itself cannot be fullscreened; the document root can.

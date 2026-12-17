@@ -36,3 +36,11 @@ html[data-samx-app] dialog.sx-reader-overlay{position:fixed!important;inset:0!im
 .sx-reader-status p{flex-basis:100%}
 
 .sx-reader-scroll::-webkit-scrollbar{display:none}.sx-reader-scroll:focus{outline:none}.sx-reader-page canvas{margin:0!important;padding:0!important;border:0!important;border-radius:0!important}
+
+/* Mobile-only landscape fallback when native orientation locking is unavailable. */
+@media (orientation:portrait){
+ html[data-samx-app] dialog.sx-reader-phone .sx-reader-scroll{
+  inset:auto;top:0;left:0;width:100vh;width:100dvh;height:100vw;height:100dvw;
+  transform-origin:top left;transform:translateX(100vw) rotate(90deg);transform:translateX(100dvw) rotate(90deg);
+ }
+}
