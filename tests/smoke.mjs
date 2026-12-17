@@ -21,6 +21,13 @@ async function run(label, viewport, mobile) {
   // Exercise native fullscreen on desktop and rejected fullscreen fallback on mobile.
   await context.addInitScript(({mobile})=>{
     window.__pdfFullscreenRequests=0;
+    window.__pdfLandscapeRequests=0;
+    if(mobile&&screen.orientation){
+      Object.defineProperty(screen.orientation,'lock',{configurable:true,value:function(orientation){
+        if(orientation==='landscape')window.__pdfLandscapeRequests++;
+        return Promise.reject(new DOMException('Orientation lock blocked for fallback test','NotAllowedError'));
+      }});
+    }
     const native=Element.prototype.requestFullscreen;
     if(native)Element.prototype.requestFullscreen=function(options){
       if(this===document.documentElement&&location.hash.startsWith('#pyq')){
@@ -114,13 +121,24 @@ async function run(label, viewport, mobile) {
     assert.equal(screen.native,!mobile,'Native fullscreen or denied fallback');
     assert.equal(await overlay.locator('button:visible').count(),0,'No viewer buttons');
     const paper=await overlay.locator('canvas').boundingBox();
-    assert.ok(Math.abs(paper.width-bounds.width)<2,'PDF is edge-to-edge');
-    assert.ok(Math.abs(paper.x-bounds.x)<2&&Math.abs(paper.y-bounds.y)<2,'No side or top padding');
+    if(mobile&&screen.height>screen.width){
+      const layout=await overlay.evaluate(d=>({phone:d.classList.contains('sx-reader-phone'),scrollerWidth:d.querySelector('.sx-reader-scroll').clientWidth,scrollerHeight:d.querySelector('.sx-reader-scroll').clientHeight,requests:window.__pdfLandscapeRequests,hasLock:!!window.screen.orientation}));
+      assert.equal(layout.phone,true,'Phone-only landscape fallback active');
+      if(layout.hasLock)assert.equal(layout.requests,1,'Native landscape requested before fallback');
+      assert.ok(Math.abs(layout.scrollerWidth-bounds.height)<2&&Math.abs(layout.scrollerHeight-bounds.width)<2,'Virtual landscape viewport fills phone');
+      assert.ok(Math.abs(paper.height-bounds.height)<2,'Rotated paper fits landscape width');
+      assert.ok(Math.abs(paper.x+paper.width-bounds.x-bounds.width)<2&&Math.abs(paper.y-bounds.y)<2,'Rotated PDF has no top or leading padding');
+    }else{
+      assert.ok(Math.abs(paper.width-bounds.width)<2,'PDF is edge-to-edge');
+      assert.ok(Math.abs(paper.x-bounds.x)<2&&Math.abs(paper.y-bounds.y)<2,'No side or top padding');
+      if(!mobile)assert.equal(await overlay.evaluate(d=>d.classList.contains('sx-reader-phone')),false,'Desktop orientation unchanged');
+    }
     const pixel=await overlay.locator('canvas').evaluate(c=>Array.from(c.getContext('2d').getImageData(Math.floor(c.width*.25),Math.floor(c.height*.7),1,1).data));
     assert.ok(pixel[2]>pixel[0]&&pixel[0]<100,'Actual PDF page rendered');
     if(mobile)await page.evaluate(()=>history.back());
     else await page.evaluate(()=>document.exitFullscreen());
     await overlay.waitFor({state:'hidden'});
+    assert.equal(await overlay.evaluate(d=>d.classList.contains('sx-reader-phone')),false,'Phone rotation removed after close');
     await page.waitForFunction(()=>!document.fullscreenElement&&!history.state?.samxPdfReader);
     assert.ok(await page.locator('[data-pdf-action="open"]').isVisible(),'Returns to same paper list');
     await page.evaluate(()=>history.back());
