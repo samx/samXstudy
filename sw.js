@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-17-semester-exam-3";
+const CACHE = "samx-release-2026-12-17-semester-exam-4";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
@@ -13,6 +13,7 @@ const FILES = [
   "focus-cabin.svg",
   "samx-aurora.html",
   "samx-semester-exam.html",
+  "exam-paper-image.html",
   "maths-pyq-archive.html",
   "samx-planner-winter.svg",
   "samx-creator-footer.webp",
@@ -82,7 +83,7 @@ const FILES = [
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=organize-2",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=exam-pyq-2",
+  "src/core/study-runtime.js?v=exam-pyq-3",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
