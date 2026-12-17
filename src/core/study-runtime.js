@@ -1318,6 +1318,16 @@ window.addEventListener("samx-sync", () => render());
     if(!m)return null;
     return {name,sem:Number(m[1]),slug:m[2].toLowerCase(),year:Number(m[3]),month:Number(m[4]),code:m[5],variant:m[6].toLowerCase()};
   }
+  // Local reconstructed papers are distinct sessions, not additional design variants.
+  const reconstructedPapers=['2021-03','2022-02','2022-12','2023-11','2024-12','2025-12'].map(session=>({...parse('sem1__maths-i__'+session+'__'+(session==='2025-12'?'25BSC-MATH-103-H':'BSC-MATH-103-G')+'__reconstructed.pdf'),session,reconstructed:true}));
+  function cleanPaperCatalog(items){
+    const unique=[...new Map(items.map(p=>[p.name,p])).values()];
+    // These known designs are alternate layouts of the same legacy paper.
+    const key=p=>[p.sem,p.slug,p.year,p.month,p.code.toLowerCase()].join('|');
+    const preferred=new Set(unique.filter(p=>p.slug==='maths-i'&&['snowy-village','original'].includes(p.variant)).map(key));
+    const filtered=unique.filter(p=>!(p.slug==='maths-i'&&p.variant==='winter-reference'&&preferred.has(key(p))));
+    return filtered.sort((a,b)=>b.year-a.year||b.month-a.month||a.slug.localeCompare(b.slug)||Number(b.variant==='original')-Number(a.variant==='original')||a.code.localeCompare(b.code)||a.variant.localeCompare(b.variant));
+  }
   function refresh(){if(route==='pyq'&&S.profile)render()}
   async function load(){
     if(loading)return;
@@ -1333,13 +1343,13 @@ window.addEventListener("samx-sync", () => render());
           if(batch.length<100)break;
         }
       }finally{clearTimeout(timer)}
-      rows=[...new Map(next.map(p=>[p.name,p])).values()].sort((a,b)=>b.year-a.year||b.month-a.month||a.slug.localeCompare(b.slug)||Number(b.variant==='original')-Number(a.variant==='original')||a.code.localeCompare(b.code)||a.variant.localeCompare(b.variant));loaded=true;
-    }catch(e){error='Could not load the PDF library. Check your connection and retry.'}
+      rows=cleanPaperCatalog([...next,...reconstructedPapers]);loaded=true;
+    }catch(e){rows=cleanPaperCatalog([...rows,...reconstructedPapers]);loaded=true;error='Could not load the online PDF library. Local reconstructed papers are available; retry to refresh online files.'}
     finally{loading=false;if(selected&&!rows.some(p=>p.name===selected))selected=null;refresh()}
   }
   const url=p=>base+'/public/pyqs/'+encodeURIComponent(p.name);
   const label=p=>subjectsBySlug[p.slug]||p.slug.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
-  const variant=p=>p.variant==='original'?'Original PDF':p.variant.replace(/-/g,' ');
+  const variant=p=>p.reconstructed?'Reconstructed · Print / Save PDF':p.variant==='original'?'Original PDF':p.variant.replace(/-/g,' ');
   const btn=(action,text,value='')=>'<button type="button" class="btn small" data-pdf-action="'+action+'" data-pdf-value="'+esc(value)+'">'+text+'</button>';
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6m-6 4h6"/></svg>';
   let lastPath="";
@@ -1361,17 +1371,17 @@ window.addEventListener("samx-sync", () => render());
     const limit=list=>list;
     const more=()=>'';
     let body='';
-    if(error)body='<p role="alert" class="muted">'+esc(error)+'</p>'+btn('reload','Retry');
-    else if(!loaded||loading)body='<p role="status" class="muted">Loading question papers…</p>';
+    if(!loaded||loading)body='<p role="status" class="muted">Loading question papers…</p>';
     else if(!visible.length)body='<p class="muted">'+(scope==='my'&&!mapped.length?'No verified syllabus mapping is available for this course and semester.':'No matching PDFs have been published yet.')+'</p>'+(scope==='my'?btn('scope','Browse all available papers','all'):'');
     else if(chosenSubject===null){
-      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' PDF files',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<button type="button" class="sx-pdf-row sx-balance-add" data-pdf-action="scope" data-pdf-value="'+(scope==='my'?'all':'my')+'"><span class="sx-pdf-icon">⋯</span><span class="grow"><strong>More</strong><small>'+(scope==='my'?'All available papers':'My course papers')+'</small></span><span>›</span></button>':'')+'</div>'+more(slugs);
+      body='<h2>Choose a subject</h2><div class="sx-pdf-grid">'+limit(slugs).map(s=>row('subject',s,label({slug:s}),visible.filter(p=>p.slug===s).length+' papers',esc(subjectIcons[s]||'PDF'))).join('')+(slugs.length%2===1?'<button type="button" class="sx-pdf-row sx-balance-add" data-pdf-action="scope" data-pdf-value="'+(scope==='my'?'all':'my')+'"><span class="sx-pdf-icon">⋯</span><span class="grow"><strong>More</strong><small>'+(scope==='my'?'All available papers':'My course papers')+'</small></span><span>›</span></button>':'')+'</div>'+more(slugs);
     }else if(chosenYear===null){
-      body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' PDF files',icon)).join('')+'</div>'+more(ys);
+      body=btn('subjects','← All subjects')+'<h2>'+esc(label({slug:chosenSubject}))+'</h2><div class="sx-pdf-grid">'+limit(ys).map(y=>row('year',y,String(y),subjectPapers.filter(p=>p.year===y).length+' papers',icon)).join('')+'</div>'+more(ys);
     }else{
       const papers=subjectPapers.filter(p=>p.year===chosenYear);
       body=btn('years','← All years')+'<h2>'+esc(label({slug:chosenSubject}))+' · '+chosenYear+'</h2><div class="sx-pdf-grid sx-pdf-docs">'+limit(papers).map(p=>row('open',p.name,months[p.month]+' '+p.year+(p.code==='unknown'?'':' · '+p.code),variant(p)+(scope==='all'?' · Sem '+p.sem:''),icon)).join('')+'</div>'+more(papers);
     }
+    if(error)body='<p role="alert" class="muted">'+esc(error)+'</p>'+btn('reload','Retry')+body;
     if(chosenSubject===null){body='<a class="sx-pdf-row" href="/pyq-studio.html" style="text-decoration:none;margin-bottom:16px;min-height:74px;background:linear-gradient(135deg,rgba(127,190,163,.19),rgba(170,143,220,.19),rgba(245,195,157,.13));"><span class="sx-pdf-icon" aria-hidden="true">✦</span><span class="grow"><strong>PYQ Studio</strong><small>Interactive paper workspace · Sample preview</small></span><span aria-hidden="true">›</span></a>'+body;}
     return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · Semester '+semester):'All available courses & semesters')+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div></section>';
   };
@@ -1386,7 +1396,7 @@ window.addEventListener("samx-sync", () => render());
       case 'subject':step(pathFor(scope,v));return;
       case 'years':step(pathFor(scope,chosenSubject),true);return;
       case 'subjects':step(pathFor(scope),true);return;
-      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL))){if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
+      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL))){if(p.reconstructed){location.href='/maths-pyq-archive.html?paper='+encodeURIComponent(p.session)+'&scope='+encodeURIComponent(scope);return}if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
       case 'back':selected=null;break;
       case 'more':expanded=!expanded;break;
     }
