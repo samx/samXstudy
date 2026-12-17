@@ -1154,7 +1154,7 @@ window.addEventListener("samx-sync", () => render());
       localStorage.setItem(ownerKey,url.searchParams.get('owner')==='1'?'1':'0');
       url.searchParams.delete('owner'); history.replaceState(null,'',url);
     }
-    owner=localStorage.getItem(ownerKey)==='1';
+    owner=false; // Retired local owner workspace; keep published datesheet bridge.
   } catch(e) {}
   S.prefs.admin=owner;
   const style=document.createElement('style');
@@ -1318,8 +1318,6 @@ window.addEventListener("samx-sync", () => render());
     if(!m)return null;
     return {name,sem:Number(m[1]),slug:m[2].toLowerCase(),year:Number(m[3]),month:Number(m[4]),code:m[5],variant:m[6].toLowerCase()};
   }
-  // Local reconstructed papers are distinct sessions, not additional design variants.
-  const reconstructedPapers=['2021-03','2022-02','2022-12','2023-11','2024-12','2025-12'].map(session=>({...parse('sem1__maths-i__'+session+'__'+(session==='2025-12'?'25BSC-MATH-103-H':'BSC-MATH-103-G')+'__reconstructed.pdf'),session,reconstructed:true}));
   function cleanPaperCatalog(items){
     const unique=[...new Map(items.map(p=>[p.name,p])).values()];
     // These known designs are alternate layouts of the same legacy paper.
@@ -1343,8 +1341,8 @@ window.addEventListener("samx-sync", () => render());
           if(batch.length<100)break;
         }
       }finally{clearTimeout(timer)}
-      rows=cleanPaperCatalog([...next,...reconstructedPapers]);loaded=true;
-    }catch(e){rows=cleanPaperCatalog([...rows,...reconstructedPapers]);loaded=true;error='Could not load the online PDF library. Local reconstructed papers are available; retry to refresh online files.'}
+      rows=cleanPaperCatalog(next);loaded=true;
+    }catch(e){rows=cleanPaperCatalog(rows);loaded=true;error='Could not load the online PDF library. Retry to refresh published files.'}
     finally{loading=false;if(selected&&!rows.some(p=>p.name===selected))selected=null;refresh()}
   }
   const url=p=>base+'/public/pyqs/'+encodeURIComponent(p.name);
@@ -1382,7 +1380,6 @@ window.addEventListener("samx-sync", () => render());
       body=btn('years','← All years')+'<h2>'+esc(label({slug:chosenSubject}))+' · '+chosenYear+'</h2><div class="sx-pdf-grid sx-pdf-docs">'+limit(papers).map(p=>row('open',p.name,months[p.month]+' '+p.year+(p.code==='unknown'?'':' · '+p.code),variant(p)+(scope==='all'?' · Sem '+p.sem:''),icon)).join('')+'</div>'+more(papers);
     }
     if(error)body='<p role="alert" class="muted">'+esc(error)+'</p>'+btn('reload','Retry')+body;
-    if(chosenSubject===null){body='<a class="sx-pdf-row" href="/pyq-studio.html" style="text-decoration:none;margin-bottom:16px;min-height:74px;background:linear-gradient(135deg,rgba(127,190,163,.19),rgba(170,143,220,.19),rgba(245,195,157,.13));"><span class="sx-pdf-icon" aria-hidden="true">✦</span><span class="grow"><strong>PYQ Studio</strong><small>Interactive paper workspace · Sample preview</small></span><span aria-hidden="true">›</span></a>'+body;}
     return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · Semester '+semester):'All available courses & semesters')+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div></section>';
   };
   document.addEventListener('click',e=>{

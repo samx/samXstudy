@@ -10,7 +10,7 @@ let lastScopeKey=window.SamXLibraryScope.key(window.SamXLibraryScope.profile());
 function syncCourseScope(){const p=window.SamXLibraryScope.profile(),k=window.SamXLibraryScope.key(p);if(k!==lastScopeKey){lastScopeKey=k;filter=p?'my':'all';query='';}return p}
 const route=(...p)=>'#'+p.map(encodeURIComponent).join('/');
 const get=(id)=>data.find(s=>s.id===id), uid=(s,u)=>s.id+'/'+u.id;
-const ownerMode=new URLSearchParams(location.search).get('owner')==='1';
+const ownerMode=false; // Public reader only.
 const studioNav=document.querySelector('[data-nav="studio"]');if(studioNav)studioNav.hidden=!ownerMode;
 if(!Array.isArray(saved))saved=[];if(!progress||typeof progress!=='object'||Array.isArray(progress))progress={};
 let resume=read('resume-bilingual-471-v1',null);

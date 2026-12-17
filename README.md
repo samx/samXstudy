@@ -35,7 +35,7 @@
 | Planner | Tasks, deadlines, datesheet, exam planning and study-session tools |
 | Focus | Focus/break timer, themed templates, wallpapers, procedural focus soundscapes, variants, rain mixing and volume |
 | Learn with AI | Opens a contextual ChatGPT prompt for the selected topic; not an embedded AI model or paid API |
-| Owner tools | Local Notes/PYQ Studio and datesheet editing/export workflows; **not authenticated online administration** |
+| Semester Exam | Subject shortcuts to the published PDF library |
 | PWA | Installable web app, responsive layouts, cached shell and previously opened units when available offline |
 
 Study and Notes share course scope and theme preferences. The root application owns embedded Notes navigation; the PDF viewer supports browser Back/Escape and requests fullscreen where supported. Browser and OS restrictions can prevent fullscreen or status-bar hiding. The historical [SamX Papers companion](https://github.com/samx/samX-Papers) remains a separate project; the primary student PYQ entry is now the native library in Study.
@@ -159,7 +159,7 @@ The codebase is partly modularized. Root theme and workspace scripts are still a
 
 The database views project existing published JSON content; they are not a separate duplicated physical content store. The SQL migrations use invoker-security views and grant SELECT to public client roles. Underlying table policies must permit only appropriate published reads. Migrations here assume the existing Supabase schema and do **not** bootstrap a brand-new project from scratch.
 
-The reader loads compact catalogue metadata first, then fetches one selected unit. Remote content must match the expected edition and chapter IDs/titles; bundled unit data supplies a fallback. Full content remains available for Studio editing/export and compatibility.
+The reader loads compact catalogue metadata first, then fetches one selected unit. Remote content must match the expected edition and chapter IDs/titles; bundled unit data supplies a fallback. Full content is retained as a source backup for content maintenance.
 
 ### Backend setup for maintainers
 
@@ -218,15 +218,15 @@ sem1__maths-i__2025-12__24002__original.pdf
 
 The second line is an example filename format, not a claim about an actual available paper. Use lowercase names, double-underscore separators and the correct semester, subject, session and code. Do not label converted study copies as original scans. Refresh the PYQ library, select the course/subject/year and verify the file opens on desktop and mobile. See [PDF library guide](docs/PDF-LIBRARY.md).
 
-### Datesheets, assets and Studio
+### Datesheets and assets
 
 - Publish dates only after checking the official notice, course, semester, paper code, date and time; keep source provenance.
-- Owner Studio saves/exports local edits. Publishing to everyone requires a reviewed repository update or authorized backend write; a browser owner flag does not grant backend permissions.
+- Publish using reviewed repository updates or authorized backend access. The public app no longer exposes owner editors.
 - Keep audio, font and image licenses with the assets. Focus sounds are generated locally by the Web Audio engine; no bundled MP3s or external audio service.
 
 ## Caching and PWA
 
-- HTML/documents and mutable shell resources favor network freshness with exact-URL offline fallback. Versioned assets may use cache-first behavior.
+- HTML/documents favor network freshness with exact-URL offline fallback. Versioned JS/CSS in the current release shell use cache-first behavior; bump asset versions when editing them.
 - `sw.js` owns the shell release cache and maintains separate bounded caches for **72 visited unit URLs** and **100 other runtime asset URLs**.
 - Initial catalogue loading does not fetch every unit. Offline unit access depends on prior successful loading/caching; the entire library is not available offline by default.
 - Cross-origin requests, non-GET requests, legacy audio URLs and range requests bypass the service worker.
@@ -288,7 +288,7 @@ The [validation workflow](.github/workflows/validate.yml) runs on pushes to main
 
 | Area | Remaining work / verification |
 | --- | --- |
-| Admin | Authenticated owner portal, role-based permissions, draft/publish workflow and audit log |
+| Admin | Frontend retired; backend migrations retained |
 | Architecture | Consolidate remaining inline/classic runtime and theme layers after regression tests |
 | Academic content | Expand verified course/semester coverage, provenance, and actual PYQ-to-topic mapping |
 | Mobile | Real-device responsive, accessibility, fullscreen and touch testing |
@@ -316,4 +316,4 @@ Built as the SamX student study ecosystem.
 
 ## Admin portal
 
-The authenticated content workspace is at `/admin/`. Configure your own Supabase content-admin account using [the activation and security guide](docs/ADMIN-PORTAL.md). Student login is not required.
+The standalone admin frontend has been retired. Existing database migrations and published records are retained. Manage content through authorized backend access.

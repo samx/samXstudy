@@ -341,3 +341,16 @@
   }
   #sx-back-exit-toast[hidden]{display:none!important}
 }
+
+/* Current Focus layout: equal mode tiles, compact stats, no theme changes. */
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-secondary{min-width:0;align-content:start!important;gap:12px!important}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-presets{padding:0!important;height:auto!important;gap:10px!important;min-width:0}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:12px!important}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid .nf-tile{grid-column:auto!important;min-width:0!important;min-height:88px!important;height:100%!important;padding:12px!important;box-sizing:border-box;align-items:center}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-tile>span:last-child{min-width:0;overflow-wrap:anywhere}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-daily{min-height:0!important;padding:14px!important;margin:0!important}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-daily-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+html[data-samx-app=study] body.r-timer #app .nf-approved .nf-daily-values>span{min-width:0}
+@media(min-width:901px){html[data-samx-app=study]:not([data-samx-layout=mobile]) body.r-timer #app .nf-workspace.nf-approved{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;gap:16px!important}}
+@media(max-width:600px){html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid .nf-tile{min-height:76px!important;padding:9px!important;gap:6px!important}html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid{gap:9px!important}}
+@media(max-width:340px){html[data-samx-app=study] body.r-timer #app .nf-approved .nf-preset-grid{grid-template-columns:minmax(0,1fr)!important}}

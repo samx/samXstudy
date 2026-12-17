@@ -39,7 +39,6 @@ jobs:
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           node tests/static-load.mjs
           node tests/notes-loading.mjs
-          node tests/admin-smoke.mjs
           node tests/smoke.mjs
       - uses: actions/upload-artifact@v4
         if: failure()

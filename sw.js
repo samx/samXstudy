@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-17-semester-exam-4";
+const CACHE = "samx-release-2026-12-17-clean-focus-1";
 const FILES = [
-  "src/ui/mobile-layout.css?v=mobile-9",
+  "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
@@ -14,7 +14,6 @@ const FILES = [
   "samx-aurora.html",
   "samx-semester-exam.html",
   "exam-paper-image.html",
-  "maths-pyq-archive.html",
   "samx-planner-winter.svg",
   "samx-creator-footer.webp",
   "samx-snowcap.svg",
@@ -83,19 +82,19 @@ const FILES = [
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=organize-2",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=exam-pyq-3",
+  "src/core/study-runtime.js?v=exam-pyq-4",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=unit-loader-2",
+  "notes/app.js?v=unit-loader-3",
   "src/features/home/dashboard.css?v=organize-2",
   "src/features/home/dashboard.js?v=semester-2"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
-const RUNTIME_CACHE = "samx-public-assets-v2";
+const RUNTIME_CACHE = "samx-public-assets-v3";
 const MAX_RUNTIME = 100;
 const SHELL_URLS = new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 const boundedPut = async (cache,request,response,limit)=>{await cache.put(request,response);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-limit)))await cache.delete(key)};
@@ -129,7 +128,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin ||
       url.pathname.startsWith("/focus-music/") || request.headers.has("range")) return;
-  if (/^\/smart-pyq(?:\/|$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
+  if (/^\/(?:smart-pyq(?:\/|$)|pyq-studio\.html$|maths-pyq-archive\.html$)/i.test(url.pathname)) { event.respondWith(Response.redirect(new URL('/#pyq',self.location.origin).href, 302)); return; }
   if(/^\/notes\/data\/units\/[a-z0-9_-]+\/u[0-9]+\.json$/.test(url.pathname)&&url.searchParams.get("v")==="bilingual-471-v1"){event.respondWith(unitResponse(request));return;}
   // Do not persist arbitrary routes, private requests or owner/studio navigation.
   if(url.searchParams.has("owner")||url.pathname.startsWith("/api/")||/^\/admin(?:\/|$)/.test(url.pathname)||request.headers.has("authorization"))return;
@@ -139,13 +138,13 @@ self.addEventListener("fetch", event => {
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(shell?CACHE:RUNTIME_CACHE);
-    // Only content-hashed feature scripts are immutable. All other app code stays network-first.
-    if (url.pathname.startsWith('/src/') && /^[a-f0-9]{12}$/.test(url.searchParams.get('v') || '') && request.destination === 'script') {
+    // Release-scoped precached versioned JS/CSS can be reused without a network round trip.
+    if (shell && url.searchParams.has('v') && /\.(?:js|css)$/.test(url.pathname)) {
       const cached = await cache.match(request);
       if (cached) return cached;
     }
     try {
-      const response = await fetch(request, fresh ? {cache:"no-store"} : {});
+      const response = await fetch(request, fresh ? {cache:"no-cache"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {
         try { if(shell)await cache.put(request,response.clone());else await boundedPut(cache,request,response.clone(),MAX_RUNTIME); } catch (_) {}
       }
