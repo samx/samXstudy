@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-17-semester-exam-2";
+const CACHE = "samx-release-2026-12-17-semester-exam-3";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-9",
   "install.html",
