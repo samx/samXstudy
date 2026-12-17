@@ -1349,7 +1349,7 @@ window.addEventListener("samx-sync", () => render());
   }
   const url=p=>base+'/public/pyqs/'+encodeURIComponent(p.name);
   const label=p=>subjectsBySlug[p.slug]||p.slug.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
-  const variant=p=>p.reconstructed?'Reconstructed · Print / Save PDF':p.variant==='original'?'Original PDF':p.variant.replace(/-/g,' ');
+  const variant=p=>p.reconstructed?'Reconstructed · PNG paper':p.variant==='original'?'Original PDF':p.variant.replace(/-/g,' ');
   const btn=(action,text,value='')=>'<button type="button" class="btn small" data-pdf-action="'+action+'" data-pdf-value="'+esc(value)+'">'+text+'</button>';
   const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="28" height="28" aria-hidden="true"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h5M9 12h6m-6 4h6"/></svg>';
   let lastPath="";
@@ -1396,7 +1396,7 @@ window.addEventListener("samx-sync", () => render());
       case 'subject':step(pathFor(scope,v));return;
       case 'years':step(pathFor(scope,chosenSubject),true);return;
       case 'subjects':step(pathFor(scope),true);return;
-      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL))){if(p.reconstructed){location.href='/maths-pyq-archive.html?paper='+encodeURIComponent(p.session)+'&scope='+encodeURIComponent(scope);return}if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
+      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL))){if(p.reconstructed){location.href='/exam-paper-image.html?kind=maths-i&paper='+encodeURIComponent(p.session)+'&scope='+encodeURIComponent(scope)+'&from=pyq';return}if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
       case 'back':selected=null;break;
       case 'more':expanded=!expanded;break;
     }
