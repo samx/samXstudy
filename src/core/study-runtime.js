@@ -412,7 +412,7 @@ function go(){
   lib.msg=""; lib.sure=null;
   // Papers aur Explorer ke filters alag rahen
   if((route==="pyq"||route==="pyq-explore") && lib.filterPage!==route){ ACTIONS.clearFilters(); lib.filterPage=route; }
-  draft = null; editId = route==="planner" ? location.hash.match(/^#planner\/task\/([a-z0-9]+)$/)?.[1]||null : null; askReset = false; askRestore = false;
+  if(route!=="setup"||previousRoute!=="setup")draft = null; editId = route==="planner" ? location.hash.match(/^#planner\/task\/([a-z0-9]+)$/)?.[1]||null : null; askReset = false; askRestore = false;
   render(); window.scrollTo(0,0);
   $("#app").classList.remove("enter");
   if(route==="paper") setTimeout(scrollJump,60);
@@ -511,20 +511,29 @@ document.addEventListener("click", e=>{
 document.addEventListener("toggle", e=>{ const d=e.target.dataset?.subject; if(d===undefined) return;
   if(e.target.open) openSubject=+d; else if(openSubject===+d) openSubject=null; }, true);
 
+// Keep the draft current on native input as well as change. Mobile selectors
+// may receive both events; ignore detached controls and duplicate values.
+function updateSetup(el){
+  if(route!=="setup"||!draft||!el.isConnected)return false;
+  if(el.dataset.paperId){
+    const ids=new Set(draft.paperIds||[]);if(el.checked)ids.add(el.dataset.paperId);else ids.delete(el.dataset.paperId);
+    draft.paperIds=[...ids];const error=document.getElementById('sx-paper-error');if(error)error.hidden=true;return true;
+  }
+  if(!el.dataset.draft)return false;
+  const k=el.dataset.draft,v=el.value;
+  if(String(draft[k]??"")===v)return true;
+  draft[k]=v;
+  if(k==="uni"){const u=UNIVERSITIES[v];if(!u)return true;draft.college=u.colleges[0];draft.course=Object.keys(u.courses)[0];}
+  if(k==="program")draft.course=Object.keys(UNIVERSITIES[draft.uni].courses).find(c=>c.split(" ")[0]===v);
+  if(k==="uni"||k==="course"||k==="program")draft.sem=isAllCourses(draft)?0:Math.max(1,Math.min(Number(draft.sem)||1,UNIVERSITIES[draft.uni].courses[draft.course].semesters));
+  if(["uni","program","course","sem"].includes(k))delete draft.paperIds;
+  if(["uni","program","course","college","year","sem","group"].includes(k)){render();document.getElementById(el.id)?.focus();}
+  return true;
+}
+document.addEventListener("input",e=>{updateSetup(e.target)},true);
 document.addEventListener("change", e=>{
   const el=e.target;
-  if(el.dataset.paperId&&draft){
-    const ids=new Set(draft.paperIds||[]);if(el.checked)ids.add(el.dataset.paperId);else ids.delete(el.dataset.paperId);
-    draft.paperIds=[...ids];const error=document.getElementById('sx-paper-error');if(error)error.hidden=true;return;
-  }
-  if(el.dataset.draft){
-    const k=el.dataset.draft; draft[k]=el.value;
-    if(k==="uni"){ const u=UNIVERSITIES[el.value]; draft.college=u.colleges[0]; draft.course=Object.keys(u.courses)[0]; }
-    if(k==="program"){ draft.course=Object.keys(UNIVERSITIES[draft.uni].courses).find(c=>c.split(" ")[0]===el.value); }
-    if(k==="uni"||k==="course"||k==="program") draft.sem=isAllCourses(draft)?0:Math.max(1,Math.min(Number(draft.sem)||1, UNIVERSITIES[draft.uni].courses[draft.course].semesters));
-    if(["uni","program","course","sem"].includes(k))delete draft.paperIds;
-    if(["uni","program","course","college","year","sem","group"].includes(k)){ render(); document.getElementById(el.id)?.focus(); }
-  }
+  if(updateSetup(el))return;
   if(el.id==="timer-task"){ S.timer.task=el.value; save(); }
   if(el.dataset.pref){
     const k=el.dataset.pref;

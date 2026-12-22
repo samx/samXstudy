@@ -16,6 +16,7 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  const go=async hash=>{await page.evaluate(h=>window.sxSectionGo(h),hash);await page.waitForFunction(h=>location.hash===h,hash)};
  const setup=page.locator('form[data-form="setup"]');
  await setup.locator('#s-uni').selectOption('kumaun');
+ await page.waitForFunction(()=>document.querySelector('#s-college')?.value==='M.B.P.G. College'&&document.querySelector('#s-course')?.value==='B.Sc');
  assert.equal(await setup.locator('#s-college').inputValue(),'M.B.P.G. College');
  assert.equal(await setup.locator('#s-course').inputValue(),'B.Sc');
  await setup.locator('button[type="submit"]').click();

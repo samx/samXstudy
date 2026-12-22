@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-22-university-scope-2";
+const CACHE = "samx-release-2026-12-22-university-scope-3";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
@@ -85,7 +85,7 @@ const FILES = [
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=profile-2",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=profile-2",
+  "src/core/study-runtime.js?v=profile-3",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
