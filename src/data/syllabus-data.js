@@ -92,44 +92,57 @@ window.SYLLABUS.dsaTopicIds = {
     "role": "DSC",
     "discipline": "Mathematics",
     "date": "2027-01-05",
-    "source": "https://sdsuv.ac.in/Upload/Syllabus_2025/Maths/UG_PG%20Math%20Syllabus%20NEP-2020%20new%20format.pdf",
-    "status": "outline",
+    "source": "/notes/assets/kumaun/fundamental-mathematics-i.pdf",
+    "status": "learner-supplied revision",
     "topics": [
       "# Unit 1: Theory of Equations",
-      "Relationships between polynomial roots and coefficients",
-      "Transforming polynomial equations",
-      "Descartes’ sign rule",
-      "Solving cubic equations",
-      "Solving biquadratic equations",
+      "Polynomials, roots and multiplicity",
+      "Vieta's relations: quadratic and cubic",
+      "Symmetric expressions and quartic roots",
+      "Transforming equations",
+      "Descartes' rule of signs",
+      "Reducing a cubic to depressed form",
+      "Cardano's solution of a cubic",
+      "Biquadratic and general quartic equations",
       "# Unit 2: Matrices",
-      "Matrix fundamentals and types",
-      "Transpose and trace",
-      "Determinants",
-      "Elementary row operations and RREF",
+      "Matrices and matrix types",
+      "Matrix arithmetic and multiplication",
+      "Transpose, trace and special identities",
+      "Determinants and cofactors",
+      "Elementary operations and determinant rules",
+      "Row echelon and reduced echelon form",
       "Rank and normal form",
-      "Matrix inverse",
-      "Systems of linear equations",
-      "Characteristic polynomial, eigenvalues and eigenvectors",
-      "Cayley–Hamilton theorem",
+      "Adjugate and inverse",
+      "Gauss-Jordan inverse",
+      "Linear systems and consistency",
+      "Matrix methods and Cramer's rule",
+      "Characteristic equation and eigenvalues",
+      "Eigenvectors and eigenspaces",
+      "Cayley-Hamilton theorem and applications",
       "# Unit 3: Trigonometry",
-      "Complex numbers and their properties",
-      "De Moivre’s theorem",
-      "Exponential and Euler formulas",
-      "Complex circular and hyperbolic functions and inverses",
-      "Complex logarithms",
-      "Gregory series",
-      "Summation of trigonometric series",
-      "# Unit 4: Vector Calculus",
-      "Scalar and vector products; geometry",
-      "Scalar and vector triple products",
-      "Reciprocal vectors",
-      "Differentiating vectors",
-      "Del, gradient, divergence and curl",
-      "Line, surface and volume integrals",
-      "Gauss divergence theorem",
-      "Green’s theorem",
-      "Stokes’ theorem"
-    ]
+      "Complex numbers and their geometry",
+      "Polar form and arguments",
+      "De Moivre's theorem and roots",
+      "Complex exponential and Euler's formula",
+      "Complex circular functions",
+      "Hyperbolic functions",
+      "Complex logarithms and branches",
+      "Inverse circular and hyperbolic functions",
+      "Gregory's series",
+      "Summing trigonometric series",
+      "# Unit 4: Elements of Number Theory",
+      "Number systems and their relationships",
+      "Divisibility and its basic properties",
+      "The division algorithm",
+      "Greatest common divisor and LCM",
+      "Euclidean algorithm for GCD",
+      "Bézout identity and extended Euclid",
+      "Prime and composite numbers",
+      "Euclid's lemma and infinitely many primes",
+      "Fundamental Theorem of Arithmetic",
+      "Applications of unique factorization"
+    ],
+    "note": "Updated book uses Elements of Number Theory in Unit IV. The published common outline differs; confirm the revised unit with your college."
   },
   "ku_physics_dsc": {
     "title": "Mechanics & Theory of Oscillations",
@@ -448,8 +461,24 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Geography",
     "date": "2027-01-09",
     "source": "https://kunainital.ac.in/faculties/faculty-of-arts/geography-department",
-    "status": "pending",
-    "topics": []
+    "status": "reference outline",
+    "topics": [
+      "# Unit 1: Geomorphology and approaches",
+      "Scope and evolution of geomorphology",
+      "Uniformitarianism",
+      "Cycles of erosion: Davis, Penck and King",
+      "# Unit 2: Earth processes",
+      "Crustal deformation",
+      "Continental drift",
+      "Sea-floor spreading and mantle convection",
+      "# Unit 3: Slope and landforms",
+      "Mass movement",
+      "Fluvial processes and landforms",
+      "Aeolian processes and landforms",
+      "# Unit 4: Cold-environment landforms",
+      "Glacial processes and landforms",
+      "Periglacial landforms"
+    ]
   },
   "ku_econ_ge": {
     "title": "Fundamentals of Economics",
@@ -471,17 +500,39 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "English",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Reading and literature",
+      "Reading prose and poetry",
+      "Theme, tone and literary devices",
+      "Reading comprehension",
+      "# Study theme 2: Language and communication",
+      "Vocabulary in context",
+      "Grammar and sentence structure",
+      "Paragraph writing and discussion"
+    ]
   },
   "ku_aec_hindi": {
     "title": "हिन्दी भाषा: व्याकरण (खंड-अ)",
     "role": "AEC",
     "discipline": "Hindi",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Hindi/Ability%20Enhancement%20Course%20HINDI.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: वर्ण विचार",
+      "स्वर एवं व्यंजन",
+      "उच्चारण और वर्ण वर्गीकरण",
+      "# Unit 2: वर्तनी",
+      "वर्तनी का मानकीकरण",
+      "वर्तनी की त्रुटियों का सुधार",
+      "# Unit 3: विराम चिह्न",
+      "विराम चिह्नों के प्रकार",
+      "विराम चिह्नों का प्रयोग",
+      "# Unit 4: पारिभाषिक शब्दावली",
+      "तात्पर्य और परिभाषा",
+      "पारिभाषिक शब्दों का प्रयोग"
+    ]
   },
   "ku_aec_sanskrit": {
     "title": "संस्कृत भाषा एवं साहित्य",
@@ -489,80 +540,159 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Sanskrit",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: संस्कृत भाषा",
+      "वर्ण एवं उच्चारण",
+      "शब्द रूप और धातु रूप",
+      "# Study theme 2: संस्कृत साहित्य",
+      "सरल संस्कृत वाचन",
+      "साहित्य का परिचय",
+      "सरल अनुवाद"
+    ]
   },
   "ku_sec_1": {
     "title": "Mushroom Cultivation I",
     "role": "SEC",
     "discipline": "Botany",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Botany/SEC%20Botany.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Mushrooms and their significance",
+      "Types of mushrooms in academic classification",
+      "Economic and nutritional significance",
+      "Role of fungi in ecosystems",
+      "# Unit 2: Cultivation concepts",
+      "Cultivation terminology and lifecycle",
+      "Hygiene and supervised laboratory observation",
+      "Environmental requirements in theory"
+    ]
   },
   "ku_sec_2": {
     "title": "Introduction to Chemistry Laboratory",
     "role": "SEC",
     "discipline": "Chemistry",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Chemistry/Chemistry_Skill_Enhancement_Courses__SEC__NEP_2020_Final.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Laboratory safety",
+      "Hazard symbols and laboratory rules",
+      "Ventilation and housekeeping",
+      "Chemical storage principles",
+      "# Unit 2: Laboratory apparatus",
+      "Glassware and volumetric apparatus",
+      "Measurement instruments and pH concepts",
+      "Recording laboratory observations"
+    ]
   },
   "ku_sec_3": {
     "title": "Personal financial planning",
     "role": "SEC",
     "discipline": "Commerce",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Commerce/Combined%20Draft%20of%20B.COM.-M.COM%202025%20%28NEP%29.pdf#page=85",
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Financial awareness",
+      "Financial goals and budgeting",
+      "Savings and time value of money",
+      "Concepts of risk and return",
+      "# Study theme 2: Personal finance concepts",
+      "Insurance and social security concepts",
+      "Tax literacy",
+      "Long-term financial planning"
+    ]
   },
   "ku_sec_4": {
     "title": "Regional Economics and Urbanization in Uttarakhand",
     "role": "SEC",
     "discipline": "Economics",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://assets.sdsuv.ac.in/uploads/4914f9cb-39e5-4520-b6f3-3099d6e4e815-Economics-Syllabus-SKill.PDF",
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Regional economics",
+      "Regional economic development and disparities",
+      "Uttarakhand economic structure",
+      "Local resources and employment",
+      "# Study theme 2: Urbanization",
+      "Urbanization and migration",
+      "Urban infrastructure and services",
+      "Urban planning and sustainable development"
+    ]
   },
   "ku_sec_5": {
     "title": "Computer in Education",
     "role": "SEC",
     "discipline": "Education",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Education/SEC%20NEP%20SYLLABUS%20%20EDUCATION.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Computer fundamentals",
+      "Computer components",
+      "Hardware and software",
+      "Data and information",
+      "# Unit 2: Productivity tools",
+      "Document editing and formatting",
+      "Tables in word processors",
+      "Spreadsheet sorting and filtering",
+      "Graphs, histograms and pie charts"
+    ]
   },
   "ku_sec_6": {
     "title": "Public Speaking and Leadership Skills",
     "role": "SEC",
     "discipline": "English",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/English/Fin.%20ENGLISH%20NEP%20SEC%202025.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Oral communication",
+      "Speech preparation and organization",
+      "Audience awareness and rhetoric",
+      "Ethical public speaking",
+      "# Unit 2: Presentation and leadership",
+      "Speech delivery and rehearsal",
+      "Academic and social leadership",
+      "Presentation practice"
+    ]
   },
   "ku_sec_7": {
     "title": "Basic Concept of Disaster Management",
     "role": "SEC",
     "discipline": "Geography",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://kunainital.ac.in/faculties/faculty-of-arts/geography-department",
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Disaster fundamentals",
+      "Hazard, risk and vulnerability",
+      "Natural hazards in the Himalayan region",
+      "# Study theme 2: Disaster management",
+      "Preparedness and mitigation",
+      "Community response and recovery",
+      "Role of institutions"
+    ]
   },
   "ku_sec_8": {
     "title": "Art Appreciation: Art and Architecture in Ancient and Early Medieval India",
     "role": "SEC",
     "discipline": "History",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/Syllabus_2025/History/SEC/SEC%204%20%20FINAL%20HISTORY%2007.05.2025.pdf",
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Early art and architecture",
+      "Indus and Mauryan architecture",
+      "Rock-cut architecture and stupas",
+      "# Study theme 2: Classical traditions",
+      "Prehistoric and cave art",
+      "Buddhist and Brahmanical traditions",
+      "Nagara, Dravida and Vesara temple styles"
+    ]
   },
   "ku_sec_9": {
     "title": "House Keeping",
@@ -570,8 +700,16 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Home Science",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Household organization",
+      "Hygiene and sanitation",
+      "Cleaning and maintenance concepts",
+      "Fabric and furnishing care",
+      "# Study theme 2: Resource management",
+      "Household storage and organization",
+      "Waste segregation and sustainability"
+    ]
   },
   "ku_sec_10": {
     "title": "Basic Knowledge of Hindustani Music Vocal-01",
@@ -579,44 +717,94 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Music",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Hindustani music fundamentals",
+      "Swara and saptak",
+      "Laya and tala",
+      "Raga concepts",
+      "# Study theme 2: Vocal theory",
+      "Basic notation",
+      "Musical terminology",
+      "Listening and vocal study"
+    ]
   },
   "ku_sec_11": {
     "title": "Basic Instrumentation Skills-I",
     "role": "SEC",
     "discipline": "Physics",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Physics/14-05-2025%20NEP%20Draft_Physics.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Measurement basics",
+      "Precision, accuracy and least count",
+      "Measurement errors",
+      "Types of measuring instruments",
+      "# Unit 2: Instrumentation concepts",
+      "Electrical measurement terminology",
+      "Wires, cables and connectors in theory",
+      "Laboratory safety and supervised observation"
+    ]
   },
   "ku_sec_12": {
     "title": "Introduction to Politics and Political Processes",
     "role": "SEC",
     "discipline": "Political Science",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Political%20Science/NEP%20Syllabus_POL_SC_2025.pdf",
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Politics and institutions",
+      "Meaning and scope of politics",
+      "Power, authority and legitimacy",
+      "Political institutions",
+      "# Study theme 2: Political processes",
+      "Political participation",
+      "Elections and representation",
+      "Citizenship and civic roles"
+    ]
   },
   "ku_sec_13": {
     "title": "Personal Growth and Life Skills",
     "role": "SEC",
     "discipline": "Psychology",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://sdsuv.ac.in/Upload/syllabus_2025/Psychology/NEP_PSYCHOLOGY%20ppt_SEC%20SYLLABUS%20%281%29.pdf",
+    "status": "draft outline",
+    "topics": [
+      "# Unit 1: Personality and development",
+      "Personality and its determinants",
+      "Personal development challenges",
+      "# Unit 2: Self-awareness",
+      "Reflection and self-awareness",
+      "Johari window and SWOT concepts",
+      "# Unit 3: Emotional and cognitive skills",
+      "Emotion and cognition",
+      "Healthy coping and problem solving",
+      "# Unit 4: Interpersonal skills",
+      "Verbal and nonverbal communication",
+      "Active listening"
+    ]
   },
   "ku_sec_14": {
     "title": "Techniques of Social Research-I",
     "role": "SEC",
     "discipline": "Sociology",
     "date": null,
-    "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "source": "https://kunainital1973.s3.ap-south-1.amazonaws.com/uploads/syllabus/SEC%20COURSE%202025-1753529987.pdf",
+    "status": "outline",
+    "topics": [
+      "# Unit 1: Social research fundamentals",
+      "Research questions and variables",
+      "Data classification",
+      "Ethics in research",
+      "# Unit 2: Research techniques",
+      "Observation and questionnaires",
+      "Interviews and case studies",
+      "Digital research tools",
+      "Strengths and limitations of methods"
+    ]
   },
   "ku_sec_15": {
     "title": "Vermiculture – Theory",
@@ -624,8 +812,16 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Zoology",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Earthworm biology",
+      "Earthworm diversity and ecology",
+      "Role in soil ecosystems",
+      "# Study theme 2: Vermiculture theory",
+      "Vermicompost and soil fertility",
+      "Organic waste recycling",
+      "Environmental conditions and sustainability"
+    ]
   },
   "ku_vac": {
     "title": "Environment Studies and Value Education",
@@ -633,8 +829,17 @@ window.SYLLABUS.dsaTopicIds = {
     "discipline": "Botany",
     "date": null,
     "source": "https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf",
-    "status": "pending",
-    "topics": []
+    "status": "study checklist",
+    "topics": [
+      "# Study theme 1: Environmental studies",
+      "Ecosystems and food chains",
+      "Biodiversity and conservation",
+      "Natural resources and pollution",
+      "# Study theme 2: Value education",
+      "Sustainable development",
+      "Environmental responsibility",
+      "Civic values and ethical decision-making"
+    ]
   }
 };
  for(const [id,p] of Object.entries(papers))s.subjects[id]=[p.title,p.topics];

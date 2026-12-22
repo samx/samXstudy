@@ -1,11 +1,11 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-22-university-scope-3";
+const CACHE = "samx-release-2026-12-22-academic-4";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
   "samx-wordmark.svg",
   "notes/index.html",
-  "notes/data/kumaun-maths.js?v=1",
+  "notes/data/kumaun-maths.js?v=2",
   "focus-girl-art.webp",
   "focus-boy-art.webp",
   "focus-winter-art.webp",
@@ -34,7 +34,10 @@ const FILES = [
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
   "assets/aurora/task-cat.webp",
-  "assets/aurora/footer-art.webp",
+  "assets/aurora/creator-banner-v2.webp",
+  "src/ui/academic-polish.css?v=1",
+  "src/ui/subject-art.js?v=1",
+  "src/features/syllabus/ku-book-progress.js?v=1",
   "src/features/library/scope.js?v=profile-2",
   "src/features/library/pdf-viewer.js?v=15e5217e0f88",
   "manifest.json",
@@ -72,7 +75,7 @@ const FILES = [
   "samx-workspace.js?v=6",
   "src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68",
   "src/features/learning/learn-ai.js?v=093aecec90b4",
-  "src/features/syllabus/interactive.js?v=profile-2",
+  "src/features/syllabus/interactive.js?v=academic-4",
   "src/ui/compact-sections.js?v=ed6b0778976d",
   "notes/style.css?v=bilingual-471-v1",
   "notes/samx-notes-winter.css?v=balanced-2",
@@ -83,15 +86,15 @@ const FILES = [
   "notes/reader.css?v=reader-4",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
-  "src/data/syllabus-data.js?v=profile-2",
+  "src/data/syllabus-data.js?v=academic-4",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=profile-3",
+  "src/core/study-runtime.js?v=academic-4",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=profile-2",
+  "notes/app.js?v=academic-4",
   "src/features/home/dashboard.css?v=organize-2",
   "src/features/home/dashboard.js?v=profile-2"
 ];

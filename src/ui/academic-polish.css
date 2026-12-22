@@ -1,0 +1,34 @@
+/* Academic cards: keep the winter palette, with readable, discipline-specific marks. */
+.sx-discipline-icon{display:inline-grid;place-items:center;width:100%;height:100%;min-width:0;border-radius:inherit;color:var(--disc-ink);background:linear-gradient(145deg,#fff9,var(--disc-bg));box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #6a54a215;flex-shrink:0}
+.sx-discipline-icon svg{display:block;width:66%;height:66%;max-width:34px;max-height:34px}
+.sx-pdf-icon:has(.sx-discipline-icon),.subject-icon:has(.sx-discipline-icon){padding:0!important;overflow:hidden;background:transparent!important;box-shadow:none!important}
+.sx-paper-option>.sx-discipline-icon{width:38px;height:38px;border-radius:11px;align-self:center}.sx-paper-option>.sx-discipline-icon svg{width:65%;height:65%}.sx-paper-option>span:last-child{min-width:0;overflow-wrap:anywhere}
+#app .sx-academic-source{border:1px solid #9d88dc6b!important;border-left:4px solid #9d88dc!important;padding:14px 16px!important;border-radius:16px!important;display:grid;gap:6px;line-height:1.5}
+.sx-academic-source>span{font-size:.81rem;font-weight:800;letter-spacing:.045em;text-transform:uppercase}.sx-academic-source p{margin:0;font-size:.93rem}.sx-academic-source a{font-weight:800;justify-self:start}
+#app#app .sx-syl-page-grid{gap:14px!important}
+#app#app .sx-syl-page-tile{min-height:94px!important;border-radius:18px!important;border:1px solid #a597e45e!important;box-shadow:0 3px 0 #aa96d444,0 7px 18px #4a37700d!important;transition:transform .15s,box-shadow .15s}
+#app#app .sx-syl-page-tile .grow{min-width:0}#app#app .sx-syl-page-tile strong{white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;line-height:1.3!important}
+#app#app .sx-syl-page-tile .sx-pdf-icon{width:54px;height:54px;flex-basis:54px;border-radius:15px}
+#app#app .sx-topic-page{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:13px!important}
+#app#app .sx-topic-page .sx-topic-heading{padding:4px 1px!important;margin:0!important}
+#app#app .sx-topic-page .sx-topic-row{display:flex!important;flex-wrap:wrap;align-items:center!important;min-width:0!important;gap:12px!important;padding:15px!important;margin:0!important;border:1px solid #a597e46b!important;border-radius:17px!important;background:var(--card,#f7f2ff)!important;box-shadow:0 3px 0 #a793d343,0 5px 18px #4a37700c!important}
+#app#app .sx-topic-row>label{flex:1 1 180px!important;min-width:0!important;display:flex!important;align-items:center!important;gap:11px!important}
+#app#app .sx-topic-row .sx-topic-title{font-weight:750!important;line-height:1.4!important;overflow-wrap:anywhere!important;white-space:normal!important}
+#app#app .sx-topic-row .sx-syl-meta{margin-left:auto!important;display:flex!important;align-items:center!important;flex-wrap:wrap;gap:7px!important}
+#app#app .sx-topic-row.sx-topic-complete{border-color:#66af9899!important;box-shadow:0 3px 0 #66af9843!important}
+#app#app .sx-topic-row a{min-height:36px!important;display:inline-flex;align-items:center}
+.ku-book-overview{margin:16px 0 26px;padding:clamp(17px,3vw,30px);border:1px solid #aca0de;border-radius:24px;color:#27274e;background:linear-gradient(130deg,#eee9ff,#e3f1ff 75%,#eadff8);box-shadow:0 5px 0 #9888cb55,0 14px 32px #50469f19;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(180px,1fr);gap:22px;}
+.ku-book-copy{min-width:0}.ku-book-copy h2{margin:8px 0;font-size:clamp(25px,3.4vw,38px);line-height:1.15;color:#3b326b}.ku-book-copy p{line-height:1.55;margin:8px 0;color:#46446f}
+.ku-book-stats{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.ku-book-stats span{display:grid;gap:2px;min-width:72px;padding:10px 12px;border-radius:13px;background:#ffffffad;border:1px solid #a99ad35c;font-size:12px;font-weight:700;color:#4b4378;line-height:1.1}.ku-book-stats strong{font-size:1.6rem;color:#53429d;font-variant-numeric:tabular-nums}
+.ku-book-note{font-size:.82rem}.ku-book-actions{display:grid;align-content:start;gap:9px;min-width:0}.ku-book-actions .btn{justify-content:center;text-align:center;white-space:normal;min-height:43px}
+html[data-theme=dark] .ku-book-overview{background:linear-gradient(130deg,#252742,#353455);color:#f4eaff;border-color:#8178b2}.ku-book-overview .eyebrow{color:inherit}.ku-book-copy h2{color:inherit}html[data-theme=dark] .ku-book-copy p{color:#ded9f7}
+html[data-samx-app=notes] body #app#app .reading .nr-chapter.ku-lesson-tile{border-radius:20px!important;border-color:#a597e466!important;margin-bottom:15px!important;box-shadow:0 4px 0 #aa96d44d,0 9px 22px #43317011!important}
+.ku-topic-preview{display:block;line-height:1.45;font-size:.84rem;margin-top:7px;font-weight:600;opacity:.8;max-width:70ch}
+.ku-lesson-summary{font-size:1rem;line-height:1.6;margin:12px 0}
+.ku-lesson-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0}.ku-lesson-toolbar>span{font-size:.8rem;line-height:1.5;flex:1 1 180px}.ku-lesson-toolbar .btn{white-space:nowrap;min-height:40px}
+.ku-paper-scroll{max-width:100%;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;background:#e1e5ef;border-radius:12px;border:1px solid #c9c5dc;box-shadow:0 3px 10px #3229491a}
+html[data-samx-app=notes] #app .ku-paper-scroll img.ku-lesson-page{display:block!important;width:100%!important;height:auto!important;max-width:837px!important;margin:0 auto!important;border:0!important;border-radius:0!important;object-fit:contain!important}
+html[data-samx-app=notes] #app .ku-paper-scroll.is-zoomed img.ku-lesson-page{width:837px!important;min-width:837px!important;max-width:none!important;margin:0!important}
+@media(max-width:600px){.ku-book-overview{grid-template-columns:minmax(0,1fr);gap:14px;border-radius:18px}.ku-book-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.ku-book-actions .btn:first-child{grid-column:1/-1}#app#app .sx-syl-page-tile{min-height:78px!important}#app#app .sx-syl-page-tile .sx-pdf-icon{width:44px;height:44px;flex-basis:44px}#app#app .sx-topic-page .sx-topic-row{padding:12px!important;gap:9px!important}#app#app .sx-topic-row .sx-syl-meta{margin-left:auto!important}.ku-lesson-toolbar>span{flex-basis:100%}}
+@media(hover:hover){#app#app .sx-syl-page-tile:hover{transform:translateY(-2px);box-shadow:0 5px 0 #a68bc755,0 9px 24px #4a377022!important}}
+@media(prefers-reduced-motion:reduce){#app#app .sx-syl-page-tile{transition:none!important}}

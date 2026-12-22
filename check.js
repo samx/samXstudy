@@ -71,11 +71,15 @@ test("Kumaun maths notes and date paper IDs",()=>{
  const sandbox={window:{SAMX_CONTENT:[]}};for(const f of ["src/data/syllabus-data.js","src/features/library/scope.js","notes/data/kumaun-maths.js"])vm.runInNewContext(read(f),sandbox);
  const {SYLLABUS:s,SAMX_CONTENT:[n],SamXLibraryScope:a}=sandbox.window,assert=require("node:assert/strict"),k=s.universities.kumaun;
  assert.equal(Object.keys(k.papers).length,34);assert.equal(k.exams.length,15);assert.equal(n.units.length,4);
- assert.equal(n.units.flatMap(u=>u.chapters).length,30);
+ assert.equal(n.units.flatMap(u=>u.chapters).length,42);
  assert.equal(JSON.stringify(n.units.flatMap(u=>u.chapters.map(c=>c.title))),JSON.stringify(s.subjects.ku_math_dsc[1].filter(t=>!t.startsWith("# "))));
  const profile={uni:"kumaun",course:"B.Sc",sem:1,paperIds:["ku_math_dsc","ku_physics_ge"]};
  assert.equal(k.exams.filter(e=>a.ids(profile,s).includes(e.sub)).length,2);
- assert.ok(n.units.every(u=>u.chapters.every(c=>c.english&&c.hinglish&&c.examples.length)));
+ assert.ok(Object.values(k.papers).every(p=>p.topics.length>0&&p.source&&p.status!=='pending'));
+ assert.equal(n.units[3].title,"Elements of Number Theory");
+ assert.equal(n.units.flatMap(u=>u.chapters).reduce((sum,c)=>sum+c.practiceCount,0),126);
+ for(const c of n.units.flatMap(u=>u.chapters)){assert.ok(c.english&&c.hinglish&&c.bookPage>0);exists("notes/assets/kumaun/lesson-"+String(c.bookLesson).padStart(2,"0")+".webp")}
+ exists("notes/assets/kumaun/fundamental-mathematics-i.pdf");exists("assets/aurora/creator-banner-v2.webp");
 });
 console.log(failures ? failures + " checks failed." : "All static checks passed.");
 process.exitCode = failures ? 1 : 0;

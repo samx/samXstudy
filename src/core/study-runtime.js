@@ -174,7 +174,11 @@ function unfilteredSubjects(){
 // Filter only the visible catalog; never rewrite stored checkmarks when a paper is hidden.
 function subjects(){
  const p=S.profile;if(!p)return [];
- const scope=window.SamXLibraryScope, all=unfilteredSubjects();
+ const scope=window.SamXLibraryScope;
+ let all=unfilteredSubjects();
+ // Published Kumaun paper outlines are versioned centrally; retain local custom data,
+ // but show current catalog topics for recognized titles.
+ if(p.uni==='kumaun'){const catalog=new Map(baseSyllabus(p));all=all.map(s=>catalog.has(s.name)?{...s,topics:[...catalog.get(s.name)]}:s);for(const [name,topics] of catalog)if(!all.some(x=>x.name===name))all.push({name,topics:[...topics]})}
  if(scope.allCourses(p)||(!Array.isArray(p.paperIds)&&p.uni!=='kumaun'))return all;
  const names=new Set(scope.catalogIds(p,SYL).map(id=>SYL.subjects[id]?.[0]));
  // New catalogue entries must remain available even when a legacy custom list exists.
@@ -284,7 +288,7 @@ const SCREENS = {
     if(!isAllCourses(draft)&&!Array.isArray(draft.paperIds))draft.paperIds=draft.uni==='kumaun'?[]:[...available];
     const selected=new Set(draft.paperIds||[]);
     const categories=[...new Set(available.map(id=>meta[id]?.role||'Core papers'))];
-    const paperPicker=isAllCourses(draft)?'<p class="muted">All available papers from this university will be shown.</p>':available.length?`<fieldset class="sx-paper-picker"><legend>My subjects</legend><p class="muted">Select the papers you study. Your syllabus, notes and home datesheet will follow this selection.</p>${draft.uni==='kumaun'?'<p class="muted">NEP: choose your allotted DSC, GE, AEC, SEC and VAC papers. Match your college examination form.</p>':''}${categories.map(role=>`<section class="sx-paper-group"><h3>${esc(role)}</h3><div class="sx-paper-grid">${available.filter(id=>(meta[id]?.role||'Core papers')===role).map(id=>`<label class="sx-paper-option"><input type="checkbox" data-paper-id="${esc(id)}" ${selected.has(id)?'checked':''}><span><strong>${esc(meta[id]?.discipline?meta[id].discipline+' · '+SYL.subjects[id][0]:SYL.subjects[id][0])}</strong>${meta[id]?.status==='pending'?'<small>Topics awaiting verification</small>':''}</span></label>`).join('')}</div></section>`).join('')}</fieldset>`:'<p class="muted">No published papers for this semester yet. You can update your profile when they become available.</p>';
+    const paperPicker=isAllCourses(draft)?'<p class="muted">All available papers from this university will be shown.</p>':available.length?`<fieldset class="sx-paper-picker"><legend>My subjects</legend><p class="muted">Select the papers you study. Your syllabus, notes and home datesheet will follow this selection.</p>${draft.uni==='kumaun'?'<p class="muted">NEP: choose your allotted DSC, GE, AEC, SEC and VAC papers. Match your college examination form.</p>':''}${categories.map(role=>`<section class="sx-paper-group"><h3>${esc(role)}</h3><div class="sx-paper-grid">${available.filter(id=>(meta[id]?.role||'Core papers')===role).map(id=>`<label class="sx-paper-option"><input type="checkbox" data-paper-id="${esc(id)}" ${selected.has(id)?'checked':''}>${window.SamXSubjectArt?.icon(id)||""}<span><strong>${esc(meta[id]?.discipline?meta[id].discipline+' · '+SYL.subjects[id][0]:SYL.subjects[id][0])}</strong>${meta[id]?.status==='study checklist'?'<small>Study guide · official units unverified</small>':meta[id]?.status==='draft outline'?'<small>Draft syllabus · confirm with college</small>':''}</span></label>`).join('')}</div></section>`).join('')}</fieldset>`:'<p class="muted">No published papers for this semester yet. You can update your profile when they become available.</p>';
     return `${themeBtn()}<div class="hero">${cat("happy")}<div class="grow"><span class="sx-section-kicker">❄ Winter · Study Season</span><h1>${S.profile?L("Your profile","Tumhari profile"):L("Set up your profile","Apni profile banao")}</h1><p>${L("Choose your study details.","Apni padhai ki details chuno.")}</p></div></div>
     <div class="row"><span class="muted">Language</span>${[["en","English"],["hi","Hinglish"]].map(([v,l])=>`<button type="button" class="btn small" data-act="pref" data-k="lang" data-v="${v}" aria-pressed="${S.prefs.lang===v}">${l}</button>`).join("")}</div>
     <form class="card" data-form="setup">

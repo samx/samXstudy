@@ -35,9 +35,15 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  assert.equal(await page.locator('.sx-syl-page-tile').count(),4);
  await page.locator('.sx-syl-page-tile').first().click();
  await page.locator('.sx-group-check').first().check();
- assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('samx:progress-bilingual-471-v1'))['ku_math_dsc/u1'].includes(0)),true);
+ assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('samx:progress-bilingual-471-v1'))['ku_math_dsc_r2/u1'].includes(0)),true);
  const notes=await ctx.newPage();await notes.goto(base+'/notes/#read/ku_math_dsc/u1/0',{waitUntil:'domcontentloaded'});
  await notes.locator('[data-complete="0"]').waitFor();
+ await notes.locator('.sx-chapter-current .ku-lesson-page').waitFor();
+ await notes.waitForFunction(()=>document.querySelector('.sx-chapter-current .ku-lesson-page')?.naturalWidth>0);
+ assert.equal(await notes.locator('.sx-chapter-current .ku-lesson-page').getAttribute('src'),'/notes/assets/kumaun/lesson-01.webp');
+ await notes.locator('.sx-chapter-current [data-ku-zoom]').click();
+ assert.equal(await notes.locator('.sx-chapter-current [data-ku-zoom]').getAttribute('aria-pressed'),'true');
+ await notes.locator('.sx-chapter-current [data-ku-zoom]').click();
  assert.equal(await notes.locator('[data-complete="0"]').getAttribute('aria-pressed'),'true');
  await notes.locator('[data-complete="0"]').click();
  await page.waitForFunction(()=>!document.querySelector('.sx-group-check').checked);
