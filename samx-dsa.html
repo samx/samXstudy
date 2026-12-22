@@ -19,7 +19,7 @@
 @media(max-width:850px){.reader-shell>.main-reader>.dsa-syllabus{order:-1;margin:0}.reader-shell>.sidebar{order:0}.reader-shell>.main-reader>.dsa-questions-title{order:1;margin:12px 3px 0;width:auto}.unit+.unit{margin-top:76px;padding-top:26px}.dsa-mobile-note{display:block}}
 @media(max-width:590px){.syllabus-grid{grid-template-columns:1fr;gap:10px}.syllabus-unit{padding:11px}.dsa-syllabus{border-radius:24px}.unit+.unit{margin-top:66px;padding-top:22px}.dsa-section-head{gap:6px}.dsa-section-head h2{font-size:23px}}
 @media print{.syllabus-label{color:#20294c}.dsa-syllabus{break-inside:avoid}.syllabus-unit{border-color:#b4c6d7}}
-</style></head><body>
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;600;700;800&amp;display=swap"><link rel="stylesheet" href="/src/ui/exam-theme.css?v=profile-1"><script src="/src/features/library/scope.js?v=profile-1"></script><script src="/src/data/syllabus-data.js?v=profile-1"></script></head><body>
 <header class="topbar"><div class="top-inner"><a class="brand" href="/#home" target="_top"><img src="/samx-round-icon.svg" alt="">samXstudy</a><span class="top-section">Semester Exam · DSA</span><div class="top-actions"><a class="pill-button" href="samx-semester-exam.html">← Exams</a><button id="theme" class="icon-button" type="button" aria-label="Toggle theme" aria-pressed="false">☀</button></div></div></header>
 <main class="reader"><div class="reader-shell">
 <aside class="sidebar"><section class="sidebar-card progress-card glass"><p class="eyebrow">Question progress</p><div class="progress-display"><div class="ring" id="ring"><div class="ring-inner" id="ring-text">0%</div></div><div><strong data-qprogress>0 / 53</strong><small>Questions practised</small></div></div></section><nav class="sidebar-card nav-card glass" aria-label="Jump to syllabus or units"><div class="eyebrow">Jump to</div><div class="unit-nav"><a class="unit-jump" href="#syllabus"><span class="jump-icon">✓</span><span>Syllabus<small>Topic checklist</small></span><span class="jump-count" id="nav-syllabus">0/41</span></a><a class="unit-jump" href="#unit-1"><span class="jump-icon" aria-hidden="true">▦</span><span>Unit I<small>Foundations &amp; Searching</small></span><span class="jump-count" data-qcount="1">0/13</span></a><a class="unit-jump" href="#unit-2"><span class="jump-icon" aria-hidden="true">≡</span><span>Unit II<small>Stacks &amp; Queues</small></span><span class="jump-count" data-qcount="2">0/13</span></a><a class="unit-jump" href="#unit-3"><span class="jump-icon" aria-hidden="true">♧</span><span>Unit III<small>Linked Lists &amp; Trees</small></span><span class="jump-count" data-qcount="3">0/15</span></a><a class="unit-jump" href="#unit-4"><span class="jump-icon" aria-hidden="true">◇</span><span>Unit IV<small>Sorting, Hashing &amp; Graphs</small></span><span class="jump-count" data-qcount="4">0/12</span></a></div></nav></aside>
@@ -40,8 +40,13 @@
   const parseSet=key=>{try{const data=JSON.parse(read(key,'[]'));return new Set(Array.isArray(data)?data:[])}catch{return new Set()}};
   const THEME='samx-revision-theme', SK='samx-dsa-syllabus-progress-v1', QK='samx-dsa-question-progress-v1';
   const theme=$('#theme'); function applyTheme(t){root.dataset.theme=t;theme.textContent=t==='dark'?'☀':'☾';theme.setAttribute('aria-pressed',String(t==='light'))}
-  applyTheme(read(THEME,'dark')==='light'?'light':'dark');
-  theme.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t);write(THEME,t)});
+  let appTheme;try{appTheme=JSON.parse(read('mochi-study-v1','{}')).prefs?.theme}catch{}
+  applyTheme(appTheme==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):appTheme==='light'||appTheme==='dark'?appTheme:read(THEME,matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+  const profile=window.SamXLibraryScope.profile();
+  if(profile&&!window.SamXLibraryScope.examMatches('dsa',profile,window.SYLLABUS)){
+   const main=document.querySelector('main');main.innerHTML='<section class="landing"><div class="exam-empty glass"><h2>DSA is not in your selected course and semester</h2><p>Choose an MDU CSE Semester III profile, or All courses.</p><a class="pill-button" href="/#setup">Change profile</a> <a class="pill-button" href="samx-semester-exam.html">Semester Exam</a></div></section>';return;
+  }
+  theme.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';applyTheme(t);write(THEME,t);try{const app=JSON.parse(read('mochi-study-v1','null'));if(app?.prefs){app.prefs.theme=t;write('mochi-study-v1',JSON.stringify(app))}}catch{}});
   const checks=$$('[data-sid]'), cards=$$('[data-qid]'), sdone=parseSet(SK), qdone=parseSet(QK);
   const validS=new Set(checks.map(c=>c.dataset.sid)),validQ=new Set(cards.map(c=>c.dataset.qid));
   for(const id of sdone)if(!validS.has(id))sdone.delete(id);for(const id of qdone)if(!validQ.has(id))qdone.delete(id);
@@ -55,5 +60,6 @@
   $('#search').addEventListener('input',applyFilter);for(const button of $$('[data-filter]'))button.addEventListener('click',()=>{filter=button.dataset.filter;$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));applyFilter()});
   for(const a of $$('.unit-jump'))a.addEventListener('click',()=>{if(a.hash.startsWith('#unit-')){$('#search').value='';filter='all';$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='all')));applyFilter()}});
   syllabusProgress();questionProgress();applyFilter();
+  addEventListener('storage',e=>{if(e.key!==SK)return;const latest=parseSet(SK);sdone.clear();for(const c of checks){c.checked=latest.has(c.dataset.sid);if(c.checked)sdone.add(c.dataset.sid)}syllabusProgress()});
 })();
 </script></body></html>

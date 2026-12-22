@@ -27,7 +27,7 @@ function renderLive(){
  document.documentElement.dataset.mode=current.theme==='dark'?'dark':'light';
  const p=current.profile||{}, pr=current.progress||{ok:0,all:0,pct:0};
  document.getElementById('greet').textContent='Hi'+(p.name?', '+p.name:'')+' ! 👋';
- document.getElementById('profiledetails').textContent=[p.course,p.sem?'Sem '+p.sem:'',p.college].filter(Boolean).join(' · ');
+ document.getElementById('profiledetails').textContent=[p.course,p.course==='All'?'All semesters':p.sem?'Sem '+p.sem:'',p.college].filter(Boolean).join(' · ');
 
  const ts=current.tasks||[];
  tasks.innerHTML=ts.slice(0,4).map((t,i)=>'<div class="task"><input id="task'+i+'" type="checkbox" '+(t.done?'checked':'')+' data-i="'+i+'"><label for="task'+i+'" title="'+escapeText(t.name)+'">'+escapeText(t.name)+'</label><span class="category">'+escapeText(t.tag)+'</span></div>').join('')||( '<p class="empty-state">No tasks for today.</p>');
@@ -65,5 +65,7 @@ window.samxAuroraRefresh=renderLive;
 function miniTick(){if(!bridge.timerStatus)return;const t=bridge.timerStatus();const m=document.getElementById('home-mini');m.hidden=true;document.getElementById('mini-clock').textContent=t.clock;document.getElementById('mini-mode').textContent=(t.mode==='focus'?'Focus':'Break')+(t.running?' · Running':t.paused?' · Paused':' · Ready');const b=document.getElementById('mini-toggle');const icon=t.running?'pause':'play';if(b.dataset.icon!==icon){b.innerHTML=t.running?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"4\" width=\"4.5\" height=\"16\" rx=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"13.5\" y=\"4\" width=\"4.5\" height=\"16\" rx=\"1.6\" fill=\"currentColor\" stroke=\"none\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 4.8a1.5 1.5 0 0 0-2.3 1.3v11.8A1.5 1.5 0 0 0 8 19.2l10-5.9a1.5 1.5 0 0 0 0-2.6z\" fill=\"currentColor\" stroke=\"none\"/></svg>";b.dataset.icon=icon}b.dataset.running=String(t.running);b.setAttribute('aria-label',t.running?'Pause timer':t.paused?'Resume timer':'Start timer');b.title=b.getAttribute('aria-label')}
 document.getElementById('mini-toggle').onclick=()=>{bridge.timerToggle?.();miniTick()};setInterval(miniTick,500);miniTick();
 renderLive();bridge.ready();
+function refreshUpcoming(){if(JSON.stringify(current.exams)!==JSON.stringify(bridge.snapshot().exams))renderLive()}
+setInterval(refreshUpcoming,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshUpcoming()});
 }
 

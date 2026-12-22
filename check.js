@@ -38,5 +38,32 @@ test("shared course library scope",()=>{
  const check=(value,expected)=>{if(value!==expected)throw Error("Scope mismatch")};
  check(a.paperMatches({slug:"chemistry",sem:1},ds,s),true);check(a.paperMatches({slug:"chemistry",sem:1},core,s),false);check(a.paperMatches({slug:"maths-i",sem:1},bca,s),false);check(a.paperMatches({slug:"maths-i",sem:2},core,s),false);check(a.noteMatches({id:"physics",semester:1},core,s),true);check(a.noteMatches({id:"physics",semester:1},ds,s),false);
 });
+test("university scope and DSA checklist parity",()=>{
+ const sandbox={window:{}};vm.runInNewContext(read("src/data/syllabus-data.js"),sandbox);vm.runInNewContext(read("src/features/library/scope.js"),sandbox);
+ const {SamXLibraryScope:a,SYLLABUS:s}=sandbox.window;const assert=require("node:assert/strict");
+ const cse={uni:"mdu",course:"B.Tech CSE (Core)",sem:3},all={uni:"mdu",course:"All",sem:0},bsc={uni:"kumaun",course:"B.Sc",sem:1},kuAll={uni:"kumaun",course:"All",sem:0};
+ assert.equal(a.catalogIds(cse,s).join(","),"dsa");
+ assert.equal(a.catalogIds(all,s).includes("maths1"),true);assert.equal(a.catalogIds(all,s).includes("dsa"),true);
+ for(const p of [bsc,kuAll]){
+  assert.equal(a.ids(p,s).length,0);assert.equal(a.sameUniversity({uni:"mdu"},p),false);
+  assert.equal(a.noteMatches({id:"maths1",semester:1},p,s),false);assert.equal(a.paperMatches({slug:"maths-i",sem:1},p,s),false);assert.equal(a.examMatches("dsa",p,s),false);
+ }
+ assert.equal(a.examMatches("dsa",cse,s),true);assert.equal(a.examMatches("maths1",cse,s),false);assert.equal(a.examMatches("maths1",all,s),true);
+ const htmlIds=[...read("samx-dsa.html").matchAll(/data-sid="(s[1-4]-\d+-\d+)"/g)].map(m=>m[1]);
+ assert.equal(htmlIds.length,41);assert.deepEqual(htmlIds,Array.from(Object.values(s.dsaTopicIds)));
+ assert.equal(s.subjects.dsa[1].filter(t=>t.startsWith("# ")).length,4);
+ assert.equal(s.subjects.dsa[1].filter(t=>!t.startsWith("# ")).length,41);
+});
+test("same-day exam expiry in IST",()=>{
+ const code=read("src/core/study-runtime.js").match(/function upcomingExam\(r,now=Date.now\(\)\)\{[\s\S]*?\n\}/)[0];
+ const sandbox={};vm.runInNewContext('const pad=n=>String(n).padStart(2,"0");'+code,sandbox);
+ const now=Date.parse("2026-12-22T17:00:00+05:30"),assert=require("node:assert/strict"),math={date:"2026-12-22",name:"Maths 1"};
+ assert.equal(sandbox.upcomingExam(math,now-1),true);assert.equal(sandbox.upcomingExam(math,now),false);
+ assert.equal(sandbox.upcomingExam({date:"2026-12-22",name:"Physics",time:"2 PM – 5 PM"},now),false);
+ assert.equal(sandbox.upcomingExam({date:"2026-12-22",name:"Physics",time:""},now),true);
+ assert.equal(sandbox.upcomingExam({date:"2026-12-22",name:"Physics"},Date.parse("2026-12-23T00:00:00+05:30")),false);
+ assert.equal(sandbox.upcomingExam({date:"2026-12-23",name:"Physics"},now),true);
+});
+for(const file of ["samx-dsa.html","samx-semester-exam.html"])test(file+" inline script syntax",()=>{for(const m of read(file).matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1],{filename:file});});
 console.log(failures ? failures + " checks failed." : "All static checks passed.");
 process.exitCode = failures ? 1 : 0;

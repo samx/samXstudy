@@ -40,6 +40,7 @@ jobs:
           node tests/static-load.mjs
           node tests/notes-loading.mjs
           node tests/smoke.mjs
+          node tests/profile-scope.mjs
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

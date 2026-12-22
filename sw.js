@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-17-clean-focus-1";
+const CACHE = "samx-release-2026-12-22-university-scope-1";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
@@ -13,6 +13,8 @@ const FILES = [
   "focus-cabin.svg",
   "samx-aurora.html",
   "samx-semester-exam.html",
+  "samx-dsa.html",
+  "src/ui/exam-theme.css?v=profile-1",
   "exam-paper-image.html",
   "samx-planner-winter.svg",
   "samx-creator-footer.webp",
@@ -32,7 +34,7 @@ const FILES = [
   "assets/aurora/mascot.webp",
   "assets/aurora/task-cat.webp",
   "assets/aurora/footer-art.webp",
-  "src/features/library/scope.js?v=0f07e0f8da95",
+  "src/features/library/scope.js?v=profile-1",
   "src/features/library/pdf-viewer.js?v=15e5217e0f88",
   "manifest.json",
   "samx-install.css?v=1",
@@ -62,14 +64,14 @@ const FILES = [
   "src/features/focus/noise-worklet.js?v=1",
   "samx-aurora-tools.js?v=31",
   "src/ui/page-limits.js?v=3c4c06fc469e",
-  "samx-aurora.js?v=mobile-7",
+  "samx-aurora.js?v=profile-1",
   "samx-ecosystem.js",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
   "samx-workspace.js?v=6",
   "src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68",
   "src/features/learning/learn-ai.js?v=093aecec90b4",
-  "src/features/syllabus/interactive.js?v=a824b04254bf",
+  "src/features/syllabus/interactive.js?v=profile-1",
   "src/ui/compact-sections.js?v=ed6b0778976d",
   "notes/style.css?v=bilingual-471-v1",
   "notes/samx-notes-winter.css?v=balanced-2",
@@ -80,17 +82,17 @@ const FILES = [
   "notes/reader.css?v=reader-4",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
-  "src/data/syllabus-data.js?v=organize-2",
+  "src/data/syllabus-data.js?v=profile-1",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=exam-pyq-4",
+  "src/core/study-runtime.js?v=profile-1",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=unit-loader-3",
+  "notes/app.js?v=profile-1",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=semester-2"
+  "src/features/home/dashboard.js?v=profile-1"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;

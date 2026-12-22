@@ -15,11 +15,11 @@ function visibility(show){
 function snapshot(){
  const now=today(),p=S.profile||{},pr=S.profile?progress(subjects()):{ok:0,all:0,pct:0};
  const tasks=(S.tasks||[]).filter(t=>t.due===now||(!t.done&&t.due<now)).map(t=>({id:t.id,name:t.title,tag:t.subject||'Task',done:!!t.done}));
- const dates=[...(window.samxWinterDates?.()||[]).map(r=>({name:r.subject,date:r.date})),...(S.profile?myExams():[]).filter(r=>!r.sample).map(r=>({name:r.name,date:r.date}))];
- const seen=new Set(),exams=dates.filter(r=>r.name&&r.date>=now).sort((a,b)=>a.date.localeCompare(b.date)).filter(r=>{const k=r.name.trim().toLowerCase()+'|'+r.date;if(seen.has(k))return false;seen.add(k);return true}).map(r=>{const d=daysTo(r.date);return {name:r.name,dateLabel:nice(r.date),days:d,countdown:d===0?'Today':d===1?'1 day left':d+' days left'}});
+ const dates=[...(window.samxWinterDates?.()||[]).map(r=>({...r,name:r.subject})),...(S.profile?myExams():[]).filter(r=>!r.sample).map(r=>({...r,uni:p.uni}))];
+ const seen=new Set(),exams=dates.filter(r=>r.name&&upcomingExam(r)).sort((a,b)=>a.date.localeCompare(b.date)).filter(r=>{const k=r.name.trim().toLowerCase()+'|'+r.date;if(seen.has(k))return false;seen.add(k);return true}).map(r=>{const d=daysTo(r.date);return {name:r.name,dateLabel:nice(r.date),days:d,countdown:d===0?'Today':d===1?'1 day left':d+' days left'}});
  const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
  const week=['M','T','W','T','F','S','S'].map((label,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return {label,done:!!(S.stats[iso(d)]?.sessions)}});
- return {theme:root.dataset.mode==='dark'?'dark':'light',profile:{name:p.name,course:p.course,sem:p.sem,college:p.college,year:p.year},tasks,exams,progress:pr,streak:streak(),week,subjects:S.profile?subjects().map(x=>({name:String(x.name),topics:(x.topics||[]).map(String)})):[],motion:root.dataset.samxMotion!=='off'&&root.dataset.sxGlobalMotion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches};
+ return {theme:root.dataset.mode==='dark'?'dark':'light',profile:{name:p.name,uni:p.uni,course:p.course,sem:p.sem,college:p.college,year:p.year},tasks,exams,progress:pr,streak:streak(),week,subjects:S.profile?subjects().map(x=>({name:String(x.name),topics:(x.topics||[]).map(String)})):[],motion:root.dataset.samxMotion!=='off'&&root.dataset.sxGlobalMotion!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches};
 }
 function navigate(raw){
  const u=new URL(raw,location.href);

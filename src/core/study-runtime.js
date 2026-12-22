@@ -25,16 +25,29 @@ const UNIVERSITIES = {
       "B.Tech Mechanical": { semesters: 8 },
       "B.Tech Civil": { semesters: 8 },
       "BCA": { semesters: 6 },
-      "BBA": { semesters: 6 }
+      "BBA": { semesters: 6 },
+      "All": { semesters: 8 }
     }
+  },
+  kumaun: {
+    name: "Kumaun University",
+    colleges: ["M.B.P.G. College"],
+    links: [["University website", "https://www.kunainital.ac.in/", ["Main website","Main website"]]],
+    courses: {"B.Sc": {semesters: 8}, "All": {semesters: 8}}
   }
 };
 
 /* Syllabus src/data/syllabus-data.js se aata hai */
 const SYL = window.SYLLABUS || {subjects:{}, branches:{}};
 const NEP_PDF = SYL.pdf || "";
-const baseSyllabus = p => ((SYL.branches[p.course]||{})[Number(p.sem)]||[]).map(id=>SYL.subjects[id]).filter(Boolean);
+const baseSyllabus = p => window.SamXLibraryScope.catalogIds(p,SYL).map(id=>SYL.subjects[id]).filter(Boolean);
 const hasBase = p => baseSyllabus(p).length > 0;
+const isAllCourses = p => window.SamXLibraryScope.allCourses(p);
+const semesterLabel = p => isAllCourses(p) ? "All semesters" : "Semester "+p.sem;
+const DSA_KEY = "samx-dsa-syllabus-progress-v1", dsaName=SYL.subjects.dsa?.[0];
+const dsaIds=SYL.dsaTopicIds||{}, dsaPrefix="mdu|dsa|3|";
+const dsaKey=(t)=>dsaPrefix+dsaIds[t];
+const isDsaKey=k=>typeof k==="string"&&k.startsWith(dsaPrefix)&&Object.values(dsaIds).includes(k.slice(dsaPrefix.length));
 
 /* ===== 4. APP KA CODE (isse chhedne ki zarurat nahi) ===== */
 const KEY = "mochi-study-v1";
@@ -47,7 +60,23 @@ try { const saved = JSON.parse(localStorage.getItem(KEY)) || {};
   S.prefs = {...DEFAULTS.prefs, ...saved.prefs}; S.timer = {...DEFAULTS.timer, ...saved.timer};
 } catch(e) { S = structuredClone(DEFAULTS); }
 let storageOk = true;
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; }catch(e){ storageOk = false; } }
+let lastDsaProgress;
+function syncDsaProgress(){
+ try{
+  const raw=localStorage.getItem(DSA_KEY);if(raw===null)return;
+  const v=JSON.parse(raw);if(!Array.isArray(v))return;
+  const selected=new Set(v);
+  for(const [topic,id] of Object.entries(dsaIds)){const k=dsaKey(topic);if(selected.has(id))S.done[k]=true;else delete S.done[k];}
+  lastDsaProgress=JSON.stringify(Object.values(dsaIds).filter(id=>selected.has(id)));
+ }catch{}
+}
+syncDsaProgress();
+function save(){ try{
+ localStorage.setItem(KEY, JSON.stringify(S));
+ const next=JSON.stringify(Object.values(dsaIds).filter(id=>S.done[dsaPrefix+id]));
+ if(next!==lastDsaProgress){localStorage.setItem(DSA_KEY,next);lastDsaProgress=next;}
+ storageOk = true;
+ }catch(e){ storageOk = false; } }
 
 const $ = s => document.querySelector(s);
 // L("English text", "Hinglish text")
@@ -59,6 +88,19 @@ const today = () => iso(new Date());
 const plus = n => { const d = new Date(); d.setDate(d.getDate()+n); return iso(d); };
 const nice = s => new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
 const daysTo = s => Math.round((new Date(s+"T00:00") - new Date(today()+"T00:00"))/864e5);
+function upcomingExam(r,now=Date.now()){
+ const date=String(r.date||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+ const indianDate=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const todayIST=["year","month","day"].map(k=>indianDate.find(v=>v.type===k).value).join("-");
+ if(date!==todayIST)return date>todayIST;
+ let end=String(r.time||"").split(/(?:[–—-]|\bto\b)/i).at(-1)?.trim()||"";
+ const range=String(r.time||"").match(/(?:[–—-]|\bto\b)/i);
+ const m=range&&end.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?\b/i);
+ let hour,minute;
+ if(m){hour=Number(m[1]);minute=Number(m[2]||0);const suffix=m[3]?.toUpperCase();if(suffix&&hour>=1&&hour<=12)hour=hour%12+(suffix==="PM"?12:0);else if(suffix||hour>=1&&hour<=12&&!end.includes(":"))hour=NaN;}
+ if(!(hour>=0&&hour<24&&minute>=0&&minute<60)&&date==="2026-12-22"&&(!r.uni||r.uni==="mdu")&&/math(?:ematics|s)?[\s-]*(?:i\b|1\b)/i.test(r.subject||r.name||"")){hour=17;minute=0;}
+ return !(hour>=0&&hour<24&&minute>=0&&minute<60)||now<Date.parse(date+"T"+pad(hour)+":"+pad(minute)+":00+05:30");
+}
 const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 const uni = () => UNIVERSITIES[S.profile.uni];
@@ -100,6 +142,10 @@ function subjects(){
     S.syllabusRevision ||= {};S.syllabusRevision[key+'|course-scope-v3']=true;S.syllabusRevision[key+'|nine-catalogue-repair']=true;S.syllabusRevision[key+'|course-scope-v2']=true;save();
   }
   const ex = S.extra[key] || {subjects:[], topics:{}};
+  if(!S.syllabusRevision?.[key+'|dsa-catalog-v1']&&baseSyllabus(S.profile).some(([name])=>name===dsaName)){
+    if(Array.isArray(ex.list)&&!ex.list.some(s=>s.name===dsaName))ex.list.push({name:dsaName,topics:[...SYL.subjects.dsa[1]]});
+    S.syllabusRevision ||= {};S.syllabusRevision[key+'|dsa-catalog-v1']=true;save();
+  }
   if(ex.list){
     if(canonical && !S.syllabusRevision?.[key+'|course-scope-v2']){
       const nine=['maths1','physics','beee','chem','wt','uhv','pps','iot','english'].map(id=>SYL.subjects[id]);
@@ -125,7 +171,7 @@ function subjects(){
   return [...list.map(([n,t])=>({name:n, topics:[...t, ...(ex.topics[n]||[])]})),
           ...ex.subjects.map(n=>({name:n, custom:true, topics:ex.topics[n]||[]}))];
 }
-const tkey = (s,t) => pkey()+"|"+s+"|"+t;
+const tkey = (s,t) => S.profile.uni==="mdu"&&s===dsaName&&Object.hasOwn(dsaIds,t)?dsaKey(t):pkey()+"|"+s+"|"+t;
 const isH = t => String(t).startsWith("# ");
 const unitCount = (s,j) => { let a=0,k=0; for(let x=j+1;x<s.topics.length&&!isH(s.topics[x]);x++){ a++; if(S.done[tkey(s.name,s.topics[x])]) k++; } return k+"/"+a; };
 function progress(list){
@@ -159,7 +205,7 @@ function cleanBackup(text){
   if(!p || !Object.hasOwn(UNIVERSITIES, p.uni) || !Object.hasOwn(UNIVERSITIES[p.uni].courses, p.course) || !Array.isArray(b.tasks)) throw new Error("bad");
   const num = (v,def,max) => Math.min(max, Math.max(1, Math.round(Number(v))||def));
   const out = structuredClone(DEFAULTS), D = DEFAULTS.prefs, q = b.prefs||{};
-  out.profile = {group:p.group==="B"?"B":"A", basic:String(p.basic||""), uni:p.uni, course:p.course, college:UNIVERSITIES[p.uni].colleges[0], name:String(p.name||""), sem:num(p.sem,1,8), year:num(p.year,2025,2100)};
+  out.profile = {group:p.group==="B"?"B":"A", basic:String(p.basic||""), uni:p.uni, course:p.course, college:UNIVERSITIES[p.uni].colleges[0], name:String(p.name||""), sem:isAllCourses(p)?0:num(p.sem,1,UNIVERSITIES[p.uni].courses[p.course].semesters), year:num(p.year,2025,2100)};
   out.tasks = b.tasks.filter(t=>t && okId(t.id) && okDate(t.due)).map(t=>({id:t.id, title:String(t.title), subject:String(t.subject||""), due:t.due, done:!!t.done, pomo:Math.min(20,Math.max(0,Math.round(Number(t.pomo))||0)), pomoDone:Math.max(0,Math.round(Number(t.pomoDone))||0)}));
   out.exams = (Array.isArray(b.exams)?b.exams:[]).filter(e=>e && okId(e.id) && okDate(e.date)).map(e=>({id:e.id, name:String(e.name), date:e.date, key:String(e.key), sample:!!e.sample}));
   out.done = {...b.done};
@@ -230,7 +276,7 @@ const SCREENS = {
       <label>Course and branch<select id="s-course" data-draft="course">${opts(names.map(k=>[k,k]), draft.course)}</select></label>
       <div class="two">
         <label>Admission year<select id="s-year" data-draft="year">${opts(Array.from({length:7},(_,i)=>[y-i,y-i]), draft.year)}</select></label>
-        <label>Semester<select id="s-sem" data-draft="sem">${opts(Array.from({length:c.semesters},(_,i)=>[i+1,"Semester "+(i+1)]), draft.sem)}</select></label>
+        <label>Semester<select id="s-sem" data-draft="sem">${opts(isAllCourses(draft)?[[0,"All semesters"]]:Array.from({length:c.semesters},(_,i)=>[i+1,"Semester "+(i+1)]), draft.sem)}</select></label>
       </div>
       <button class="btn main" type="submit">Save and start</button>
     </form>`;
@@ -239,11 +285,11 @@ const SCREENS = {
     const p = S.profile, pr = progress(subjects()), st = todayStats();
     const tasks = S.tasks.filter(t=>t.due===today() || (!t.done && t.due<today()));
     const left = tasks.filter(t=>!t.done).length;
-    const ex = myExams().find(e=>e.date>=today());
+    const ex = myExams().find(e=>upcomingExam({...e,uni:p.uni}));
     const mood = tasks.length && !left ? "happy" : "normal";
     const msg = !tasks.length ? L("Add your first task for today?","Aaj ka pehla task add karein?") : left ? L(`${left} ${left===1?"task":"tasks"} left today. One at a time!`, `Aaj ${left} task baaki. Ek ek karke!`) : L("All done. Great job!","Sab ho gaya. Shabaash!");
     const d = ex && daysTo(ex.date);
-    return `${themeBtn(true)}<div class="hero">${cat(mood)}<div class="grow"><h1>Hi${p.name?", "+esc(p.name):""}!</h1><p>${msg}</p><p class="muted">${esc(p.course)} · Sem ${p.sem} · ${esc(p.college)}</p></div></div>
+    return `${themeBtn(true)}<div class="hero">${cat(mood)}<div class="grow"><h1>Hi${p.name?", "+esc(p.name):""}!</h1><p>${msg}</p><p class="muted">${esc(p.course)} · ${semesterLabel(p)} · ${esc(p.college)}</p></div></div>
     <section class="card"><div class="row between"><h2>${L("Today's tasks","Aaj ke tasks")}</h2><a class="btn small" href="#planner">Add / edit</a></div>
       ${tasks.length ? tasks.map(t=>taskRow(t,false)).join("") : `<p class="muted">${L("No tasks for today.","Aaj ke liye koi task nahi hai.")}</p>`}</section>
     <section class="card"><div class="row between"><h2>Next exam</h2></div>
@@ -257,8 +303,8 @@ const SCREENS = {
   },
   syllabus(){
     const list = subjects(), pr = progress(list), ed = sylEdit;
-    const pdfLink = hasBase(S.profile)&&NEP_PDF ? `<p class="muted">${L("Topics are shortened from the MDU syllabus. Before exams, check the","Topics MDU syllabus ka chhota roop hain, exam se pehle")} <a style="color:var(--accent)" href="${NEP_PDF}" target="_blank" rel="noopener noreferrer">original PDF</a>${L(".",". se milao.")}</p>` : "";
-    return `<div class="row between sx-section-hero"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Syllabus</h1><p>Semester ${S.profile.sem}</p></div><button class="btn small" data-act="sylEdit" aria-pressed="${ed}">${ed?L("Done","Ho gaya"):L("Edit syllabus","Syllabus edit karo")}</button></div>
+    const pdfLink = S.profile.uni==="mdu"&&Number(S.profile.sem)===1&&hasBase(S.profile)&&NEP_PDF ? `<p class="muted">${L("Topics are shortened from the MDU syllabus. Before exams, check the","Topics MDU syllabus ka chhota roop hain, exam se pehle")} <a style="color:var(--accent)" href="${NEP_PDF}" target="_blank" rel="noopener noreferrer">original PDF</a>${L(".",". se milao.")}</p>` : "";
+    return `<div class="row between sx-section-hero"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Syllabus</h1><p>${semesterLabel(S.profile)}</p></div><button class="btn small" data-act="sylEdit" aria-pressed="${ed}">${ed?L("Done","Ho gaya"):L("Edit syllabus","Syllabus edit karo")}</button></div>
     ${ed?pdfLink:""}
     ${list.length?`<section class="card sx-syllabus-progress"><b>Study progress</b><strong>${pr.pct}%</strong><div class="bar"><i style="width:${pr.pct}%"></i></div><small>${pr.ok}/${pr.all} topics</small></section>`:`<p class="card muted">${L("No syllabus for this course and semester yet. Add your subjects below.","Is course aur semester ka syllabus abhi nahi hai. Neeche se subject add karo.")}</p>`}
     ${list.map((s,i)=>{const p=progress([s]);return `<details class="card" data-subject="${i}" ${openSubject===i||ed&&list.length===1?"open":""}><summary>${esc(s.name)} <span class="muted">${p.ok}/${p.all}</span></summary>
@@ -314,7 +360,7 @@ const SCREENS = {
     return `<div class="sx-section-hero"><div class="grow"><span class="sx-section-kicker">❄ Winter · Study Season</span><h1>Settings</h1><p>${L("Make SamX Study yours.","SamX Study ko apne hisaab se set karo.")}</p></div><a class="btn small" href="#setup">Profile</a></div>
     <section class="card"><h2>Language</h2>${seg("lang",[["en","English"],["hi","Hinglish"]])}<h2>Theme</h2>${seg("theme",[["auto","Auto"],["light","Light"],["dark","Dark"]])}<h2>Font size</h2>${seg("font",[["14","Small"],["16","Normal"],["18","Large"],["20","Extra large"]])}</section>
     <section class="card"><h2>Timer</h2>${check("sound",L("Sound when time is up","Time khatam hone par awaaz"))}${check("autoStart",L("Start the next focus / break automatically","Agla focus / break apne aap start ho"))}<a class="btn small" href="#timer">${L("Change focus / break minutes","Focus / break minutes badlo")}</a></section>
-    <section class="card"><h2>${L("My details","Meri details")}</h2><p class="muted">${esc(uni().name)} · ${esc(S.profile.college)} · ${esc(S.profile.course)} · Admission ${S.profile.year} · Sem ${S.profile.sem}</p><a class="btn" href="#setup">${L("Change setup","Setup badlo")}</a></section>
+    <section class="card"><h2>${L("My details","Meri details")}</h2><p class="muted">${esc(uni().name)} · ${esc(S.profile.college)} · ${esc(S.profile.course)} · Admission ${S.profile.year} · ${semesterLabel(S.profile)}</p><a class="btn" href="#setup">${L("Change setup","Setup badlo")}</a></section>
     <section class="card"><h2>Backup</h2><p class="muted">${L("Before changing phone or clearing your browser, copy a backup and keep it in WhatsApp or Notes.","Phone badalne ya browser saaf karne se pehle backup copy karke WhatsApp ya Notes mein rakh lo.")}</p>
       <button class="btn" data-act="copyBackup">${L("Copy backup","Backup copy karo")}</button>
       <label>${L("Restore: paste your backup here","Restore: backup yahan paste karo")}<textarea id="backup" rows="3"></textarea></label>
@@ -451,7 +497,7 @@ document.addEventListener("change", e=>{
     const k=el.dataset.draft; draft[k]=el.value;
     if(k==="uni"){ const u=UNIVERSITIES[el.value]; draft.college=u.colleges[0]; draft.course=Object.keys(u.courses)[0]; }
     if(k==="program"){ draft.course=Object.keys(UNIVERSITIES[draft.uni].courses).find(c=>c.split(" ")[0]===el.value); }
-    if(k==="uni"||k==="course"||k==="program") draft.sem=Math.min(draft.sem, UNIVERSITIES[draft.uni].courses[draft.course].semesters);
+    if(k==="uni"||k==="course"||k==="program") draft.sem=isAllCourses(draft)?0:Math.max(1,Math.min(Number(draft.sem)||1, UNIVERSITIES[draft.uni].courses[draft.course].semesters));
     if(["uni","program","course","college","year","sem","group"].includes(k)){ render(); document.getElementById(el.id)?.focus(); }
   }
   if(el.id==="timer-task"){ S.timer.task=el.value; save(); }
@@ -468,7 +514,7 @@ document.addEventListener("submit", e=>{
   const f=e.target, d=Object.fromEntries(new FormData(f)), kind=f.dataset.form;
   if(kind==="setup"){
     const {program, other, ...rest} = draft;
-    S.profile={...rest, sem:+draft.sem, year:+draft.year};
+    S.profile={...rest, sem:isAllCourses(draft)?0:+draft.sem, year:+draft.year};
     
     save(); if(location.hash==="#home") go(); else window.sxSectionGo("#home");
     return;
@@ -761,7 +807,7 @@ function sheet(p, live){
 
 function paperCard(p){
   return `<a class="card paper-card" href="#paper-${p.id}"><div class="row between"><h3 class="grow">${esc(p.subject)}</h3>${S.bm.papers.includes(p.id)?PAW:""}${p.sample?'<span class="tag">Sample</span>':""}${p.ocrDraft?'<span class="chip">OCR draft</span>':""}</div>
-    <p>${esc(examName(p))}${p.code?" · "+esc(p.code):""}</p><p class="muted">${esc(p.course)} · Sem ${p.sem} · ${p.marks||"-"} marks · ${esc(p.duration||"-")} · ${items([p],false).length} questions</p></a>`;
+    <p>${esc(examName(p))}${p.code?" · "+esc(p.code):""}</p><p class="muted">${esc(p.course)} · ${semesterLabel(p)} · ${p.marks||"-"} marks · ${esc(p.duration||"-")} · ${items([p],false).length} questions</p></a>`;
 }
 function filterBar(keys){
   const papers=published(), pool=items(papers,false), f=lib.f;
@@ -1277,22 +1323,22 @@ window.addEventListener("samx-sync", () => render());
   const blankDates=()=>({title:'Exam datesheet',pdf:'',rows:[]});
   const validDate=x=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const d=new Date(x+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x;};
   const safeLink=x=>{try{const u=new URL(String(x));return u.protocol==='https:'?u.href:'';}catch(e){return '';}};
-  const cleanDates=x=>({title:String(x?.title||'Exam datesheet').slice(0,160),pdf:safeLink(x?.pdf),rows:(Array.isArray(x?.rows)?x.rows:[]).filter(r=>r&&validDate(String(r.date))&&String(r.subject||'').trim()).map(r=>({id:okId(r.id)?r.id:uid(),date:String(r.date),subject:String(r.subject).slice(0,180),time:String(r.time||'').slice(0,100),course:String(r.course||'all'),sem:Number(r.sem)||0,code:String(r.code||'').slice(0,80),sub:String(r.sub||'').slice(0,20)})).sort((a,b)=>a.date.localeCompare(b.date))});
-  let sharedDates=cleanDates({title:'First-year exam datesheet',pdf:'',rows:[['2026-12-22','Maths 1','maths1'],['2026-12-28','Physics','physics'],['2026-12-31','Chemistry','chem'],['2027-01-04','PPS','pps'],['2027-01-07','BEEE','beee'],['2027-01-09','WT','wt'],['2027-01-12','English','english'],['2027-01-14','UHV','uhv'],['2027-01-16','IoT','iot']].map(([date,subject,sub],i)=>({id:'d'+i,date,subject,sub,course:'all',sem:1}))}), localDates=null,dateEdit=null,dateMsg='';
+  const cleanDates=x=>({title:String(x?.title||'Exam datesheet').slice(0,160),pdf:safeLink(x?.pdf),rows:(Array.isArray(x?.rows)?x.rows:[]).filter(r=>r&&validDate(String(r.date))&&String(r.subject||'').trim()).map(r=>({id:okId(r.id)?r.id:uid(),date:String(r.date),subject:String(r.subject).slice(0,180),time:String(r.time||'').slice(0,100),uni:String(r.uni||'mdu'),course:String(r.course||'all'),sem:Number(r.sem)||0,code:String(r.code||'').slice(0,80),sub:String(r.sub||'').slice(0,20)})).sort((a,b)=>a.date.localeCompare(b.date))});
+  let sharedDates=cleanDates({title:'First-year exam datesheet',pdf:'',rows:[['2026-12-22','Maths 1','maths1'],['2026-12-28','Physics','physics'],['2026-12-31','Chemistry','chem'],['2027-01-04','PPS','pps'],['2027-01-07','BEEE','beee'],['2027-01-09','WT','wt'],['2027-01-12','English','english'],['2027-01-14','UHV','uhv'],['2027-01-16','IoT','iot']].map(([date,subject,sub],i)=>({id:'d'+i,date,subject,sub,time:sub==='maths1'?'2:00 PM – 5:00 PM':'',course:'all',sem:1}))}), localDates=null,dateEdit=null,dateMsg='';
   try{const v=localStorage.getItem(dateKey);if(v)localDates=cleanDates(JSON.parse(v));}catch(e){}
   function publicDates(){return owner&&localDates?localDates:sharedDates;}
   let winterRemoteDates=[];
-  window.samxRemoteDates=list=>{winterRemoteDates=Array.isArray(list)?list:[];const rem=(Array.isArray(list)?list:[]).map((d,i)=>({id:'pr'+i+String(d.id||'').slice(0,20),date:String(d.date||''),subject:String(d.subject||''),time:String(d.time||''),course:String(d.course||'all'),sem:Number(d.sem)||0,code:String(d.code||''),sub:winterSubjectKey(d.subject)})).filter(r=>validDate(r.date)&&r.subject);if(!rem.length)return;const key=r=>winterSubjectKey(r.subject)+'|'+r.course+'|'+Number(r.sem||0);const keys=new Set(rem.map(key));sharedDates=cleanDates({...sharedDates,rows:[...sharedDates.rows.filter(r=>!keys.has(key(r))),...rem]});};
-  const SUBRX={maths1:/maths?[- ]?(i\b|1)/i,maths2:/maths?[- ]?(ii\b|2)/i,physics:/physics/i,chem:/chemistry/i,pps:/programming|\bpps\b/i,beee:/beee|basic electrical/i,wt:/workshop|\bwt\b/i,english:/english/i,uhv:/human values|\buhv\b/i,iot:/internet of things|\biot\b/i};
+  window.samxRemoteDates=list=>{winterRemoteDates=Array.isArray(list)?list:[];const rem=(Array.isArray(list)?list:[]).map((d,i)=>({id:'pr'+i+String(d.id||'').slice(0,20),date:String(d.date||''),subject:String(d.subject||''),time:String(d.time||''),uni:String(d.uni||'mdu'),course:String(d.course||'all'),sem:Number(d.sem)||0,code:String(d.code||''),sub:winterSubjectKey(d.subject)})).filter(r=>validDate(r.date)&&r.subject);if(!rem.length)return;const key=r=>r.uni+'|'+winterSubjectKey(r.subject)+'|'+r.course+'|'+Number(r.sem||0);const keys=new Set(rem.map(key));sharedDates=cleanDates({...sharedDates,rows:[...sharedDates.rows.filter(r=>!keys.has(key(r))),...rem]});};
+  const SUBRX={dsa:/data structures|\bdsa\b/i,maths1:/maths?[- ]?(i\b|1)/i,maths2:/maths?[- ]?(ii\b|2)/i,physics:/physics/i,chem:/chemistry/i,pps:/programming|\bpps\b/i,beee:/beee|basic electrical/i,wt:/workshop|\bwt\b/i,english:/english/i,uhv:/human values|\buhv\b/i,iot:/internet of things|\biot\b/i};
   function mySubs(){const out=new Set();try{subjects().forEach(s=>{for(const k in SUBRX)if(SUBRX[k].test(s.name))out.add(k);});}catch(e){}return out;}
   /* samx-winter-date-bridge */
   function winterSubjectKey(s){const v=String(s||'').trim();if(/(?:math(?:ematics|s)?)[\s-]*(?:ii\b|2\b)/i.test(v))return 'maths2';if(/(?:math(?:ematics|s)?)[\s-]*(?:i\b|1\b)/i.test(v))return 'maths1';for(const k in SUBRX)if(k!=='maths1'&&k!=='maths2'&&SUBRX[k].test(v))return k;return v.toLowerCase().replace(/[^a-z0-9]/g,'');}
-  function matchesProfile(r){if(!S.profile)return false;const p=S.profile,course=String(r.course||'all');const scope=course.toLowerCase()==='all'||course==='B.Tech'&&p.course.startsWith('B.Tech')||course===p.course;if(!scope||r.sem&&Number(r.sem)!==Number(p.sem))return false;const key=winterSubjectKey(r.subject)||r.sub;return !!key&&subjects().some(s=>winterSubjectKey(s.name)===key);}
-  window.samxWinterDates=()=>{const groups=new Map();const weight=r=>(r.course===S.profile.course?4:r.course==='B.Tech'?2:0)+(Number(r.sem)===Number(S.profile.sem)?1:0);for(const r of publicDates().rows.filter(matchesProfile)){const k=winterSubjectKey(r.subject),group=groups.get(k)||[];group.push(r);groups.set(k,group);}const out=[];for(const group of groups.values()){const highest=Math.max(...group.map(weight));let chosen=group.filter(r=>weight(r)===highest);if(chosen.some(r=>r.id.startsWith('pr')))chosen=chosen.filter(r=>r.id.startsWith('pr'));const seen=new Set();for(const r of chosen){const k=r.date+'|'+r.code;if(!seen.has(k)){seen.add(k);out.push(r);}}}return out.sort((a,b)=>a.date.localeCompare(b.date));};
+  function matchesProfile(r){if(!S.profile||!window.SamXLibraryScope.sameUniversity(r,S.profile))return false;const p=S.profile,course=String(r.course||'all');if(isAllCourses(p))return true;const scope=course.toLowerCase()==='all'||course==='B.Tech'&&p.course.startsWith('B.Tech')||course===p.course;if(!scope||r.sem&&Number(r.sem)!==Number(p.sem))return false;const key=winterSubjectKey(r.subject)||r.sub;return !!key&&subjects().some(s=>winterSubjectKey(s.name)===key);}
+  window.samxWinterDates=()=>{const groups=new Map();const weight=r=>(r.course===S.profile.course?4:r.course==='B.Tech'?2:0)+(Number(r.sem)===Number(S.profile.sem)?1:0);for(const r of publicDates().rows.filter(matchesProfile)){const k=winterSubjectKey(r.subject)+(isAllCourses(S.profile)?'|'+r.course+'|'+r.sem:'');const group=groups.get(k)||[];group.push(r);groups.set(k,group);}const out=[];for(const group of groups.values()){const highest=Math.max(...group.map(weight));let chosen=group.filter(r=>weight(r)===highest);if(chosen.some(r=>r.id.startsWith('pr')))chosen=chosen.filter(r=>r.id.startsWith('pr'));const seen=new Set();for(const r of chosen){const k=r.date+'|'+r.code;if(!seen.has(k)){seen.add(k);out.push(r);}}}return out.sort((a,b)=>a.date.localeCompare(b.date));};
   function writeDates(d){localDates=cleanDates(d);try{localStorage.setItem(dateKey,JSON.stringify(localDates));dateMsg='Saved on this device. Export to publish.';}catch(e){dateMsg='Browser storage failed. Export your datesheet before leaving.';}}
-  function dateRows(rows,editing){return rows.length?rows.map(r=>`<div class="sx-date-row"><div class="sx-date-day"><strong>${r.date.slice(8)}</strong>${esc(new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</div><div class="grow"><b>${esc(r.subject)}</b><div class="sx-date-meta">${[r.time,r.code,editing?(r.course==='all'?'All branches':r.course):'',editing&&r.sem?'Sem '+r.sem:''].filter(Boolean).map(esc).join(' · ')||''}</div></div>${editing?`<div class="stack" style="gap:4px"><button class="btn small" data-act="sxDateEdit" data-id="${r.id}">Edit</button><button class="btn small" data-act="sxDateDel" data-id="${r.id}">Remove</button></div>`:''}</div>`).join(''):'<p class="muted">No dates added for this view yet.</p>';}
+  function dateRows(rows,editing){return rows.length?rows.map(r=>`<div class="sx-date-row"><div class="sx-date-day"><strong>${r.date.slice(8)}</strong>${esc(new Date(r.date+'T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</div><div class="grow"><b>${esc(r.subject)}</b><div class="sx-date-meta">${[r.time,r.code,(editing||isAllCourses(S.profile))?(r.course==='all'?'All branches':r.course):'',(editing||isAllCourses(S.profile))&&r.sem?'Sem '+r.sem:''].filter(Boolean).map(esc).join(' · ')||''}</div></div>${editing?`<div class="stack" style="gap:4px"><button class="btn small" data-act="sxDateEdit" data-id="${r.id}">Edit</button><button class="btn small" data-act="sxDateDel" data-id="${r.id}">Remove</button></div>`:''}</div>`).join(''):'<p class="muted">No dates added for this view yet.</p>';}
   let allDates=false;
-  SCREENS.datesheet=()=>{const d=publicDates(),rows=allDates?d.rows:window.samxWinterDates();const r=dateEdit||{id:'',subject:'',date:'',time:'',course:S.profile.course,sem:S.profile.sem,code:''};return `<div class="row between"><h1>Datesheet</h1><a class="btn small" href="#exams">Exam links</a></div><section class="card"><h2>${esc(d.title)}</h2><p class="muted">Check the original university notice for changes.</p>${d.pdf?`<a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener noreferrer">Open original notice / PDF</a>`:''}<div class="row"><button class="btn small" data-act="sxDateFilter" aria-pressed="${!allDates}" data-v="my">My semester</button><button class="btn small" data-act="sxDateFilter" aria-pressed="${allDates}" data-v="all">All exams</button></div>${dateRows(rows,false)}</section>${owner?`<section class="card"><h2>Datesheet editor</h2><p class="muted">Owner-only controls (local, not a login).</p>${dateMsg?`<p role="status">${esc(dateMsg)}</p>`:''}<label>Notice title<input id="sx-d-title" value="${esc(d.title)}"></label><label>Original PDF / notice URL (HTTPS)<input id="sx-d-pdf" type="url" value="${esc(d.pdf)}" placeholder="https://…"></label><button class="btn small" data-act="sxDateMeta">Save notice details</button><hr><h3>${r.id?'Edit exam':'Add exam'}</h3><label>Subject<input id="sx-d-sub" value="${esc(r.subject)}"></label><div class="two"><label>Date<input id="sx-d-date" type="date" value="${esc(r.date)}"></label><label>Time<input id="sx-d-time" value="${esc(r.time)}" placeholder="9:30 AM – 12:30 PM"></label><label>Course / branch<select id="sx-d-course">${option([['all','All branches'],...Object.keys(UNIVERSITIES.mdu.courses)],r.course)}</select></label><label>Semester<select id="sx-d-sem">${option([[0,'All semesters'],1,2,3,4,5,6,7,8],r.sem)}</select></label></div><label>Paper code (optional)<input id="sx-d-code" value="${esc(r.code)}"></label><div class="row"><button class="btn main" data-act="sxDateSave">${r.id?'Update exam':'+ Add exam'}</button>${r.id?'<button class="btn" data-act="sxDateCancel">Cancel</button>':''}</div>${dateRows(d.rows,true)}<button class="btn main" data-act="sxDateExport">Download datesheet.json</button><p class="muted">Push this file beside index.html to share the schedule with students.</p></section>`:''}`;};
+  SCREENS.datesheet=()=>{const d=S.profile.uni==='mdu'?publicDates():{...blankDates(),rows:publicDates().rows.filter(r=>window.SamXLibraryScope.sameUniversity(r,S.profile))},rows=allDates?d.rows.filter(r=>window.SamXLibraryScope.sameUniversity(r,S.profile)):window.samxWinterDates();const r=dateEdit||{id:'',subject:'',date:'',time:'',course:S.profile.course,sem:S.profile.sem,code:''};return `<div class="row between"><h1>Datesheet</h1><a class="btn small" href="#exams">Exam links</a></div><section class="card"><h2>${esc(d.title)}</h2><p class="muted">Check the original university notice for changes.</p>${d.pdf?`<a class="btn" href="${esc(d.pdf)}" target="_blank" rel="noopener noreferrer">Open original notice / PDF</a>`:''}<div class="row"><button class="btn small" data-act="sxDateFilter" aria-pressed="${!allDates}" data-v="my">My semester</button><button class="btn small" data-act="sxDateFilter" aria-pressed="${allDates}" data-v="all">All exams</button></div>${dateRows(rows,false)}</section>${owner?`<section class="card"><h2>Datesheet editor</h2><p class="muted">Owner-only controls (local, not a login).</p>${dateMsg?`<p role="status">${esc(dateMsg)}</p>`:''}<label>Notice title<input id="sx-d-title" value="${esc(d.title)}"></label><label>Original PDF / notice URL (HTTPS)<input id="sx-d-pdf" type="url" value="${esc(d.pdf)}" placeholder="https://…"></label><button class="btn small" data-act="sxDateMeta">Save notice details</button><hr><h3>${r.id?'Edit exam':'Add exam'}</h3><label>Subject<input id="sx-d-sub" value="${esc(r.subject)}"></label><div class="two"><label>Date<input id="sx-d-date" type="date" value="${esc(r.date)}"></label><label>Time<input id="sx-d-time" value="${esc(r.time)}" placeholder="9:30 AM – 12:30 PM"></label><label>Course / branch<select id="sx-d-course">${option([['all','All branches'],...Object.keys(UNIVERSITIES.mdu.courses)],r.course)}</select></label><label>Semester<select id="sx-d-sem">${option([[0,'All semesters'],1,2,3,4,5,6,7,8],r.sem)}</select></label></div><label>Paper code (optional)<input id="sx-d-code" value="${esc(r.code)}"></label><div class="row"><button class="btn main" data-act="sxDateSave">${r.id?'Update exam':'+ Add exam'}</button>${r.id?'<button class="btn" data-act="sxDateCancel">Cancel</button>':''}</div>${dateRows(d.rows,true)}<button class="btn main" data-act="sxDateExport">Download datesheet.json</button><p class="muted">Push this file beside index.html to share the schedule with students.</p></section>`:''}`;};
   const oldExams=SCREENS.exams;SCREENS.exams=()=>`<section class="card"><div class="row between"><h2>Datesheet</h2><a class="btn main" href="#datesheet">Open</a></div><p class="muted">Published schedule, exam dates and original notice.</p></section>`+oldExams();
   const prefsWithOwner=SCREENS.prefs;SCREENS.prefs=()=>prefsWithOwner()+(owner?'<section class="card"><h2>Datesheet</h2><a class="btn" href="#datesheet">Manage datesheet</a></section>':'');
   ACTIONS.sxDateFilter=el=>{allDates=el.dataset.v==='all';};
@@ -1359,7 +1405,7 @@ window.addEventListener("samx-sync", () => render());
     const semester=Number(S.profile?.sem)||1;
     const profileKey=window.SamXLibraryScope.key(S.profile);
     if(profileKey!==lastProfile){lastProfile=profileKey;selected=null;expanded=false;}
-    const visible=rows.filter(p=>scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL));
+    const visible=rows.filter(p=>window.SamXLibraryScope.sameUniversity(p,S.profile)&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL)));
     const slugs=[...new Set(visible.map(p=>p.slug))].sort((a,b)=>label({slug:a}).localeCompare(label({slug:b})));
     const subjectPapers=visible.filter(p=>p.slug===chosenSubject);
     const ys=[...new Set(subjectPapers.map(p=>p.year))];
@@ -1380,7 +1426,7 @@ window.addEventListener("samx-sync", () => render());
       body=btn('years','← All years')+'<h2>'+esc(label({slug:chosenSubject}))+' · '+chosenYear+'</h2><div class="sx-pdf-grid sx-pdf-docs">'+limit(papers).map(p=>row('open',p.name,months[p.month]+' '+p.year+(p.code==='unknown'?'':' · '+p.code),variant(p)+(scope==='all'?' · Sem '+p.sem:''),icon)).join('')+'</div>'+more(papers);
     }
     if(error)body='<p role="alert" class="muted">'+esc(error)+'</p>'+btn('reload','Retry')+body;
-    return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · Semester '+semester):'All available courses & semesters')+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div></section>';
+    return '<section class="sx-pdf-shell"><header class="sx-pdf-banner"><div class="grow"><img class="sx-library-wordmark" src="/samx-wordmark.svg" alt="SamX Study"><h1>Question Papers</h1><p>'+esc(scope==='my'?(S.profile.course+' · '+semesterLabel(S.profile)):'All courses & semesters · '+uni().name)+'</p></div><img class="sx-library-mascot" src="/samx-penguin.svg" alt="" width="72" height="72"></header><div class="sx-pdf-controls"><div class="row"><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="my" aria-pressed="'+(scope==='my')+'">My course</button><button type="button" class="btn small" data-pdf-action="scope" data-pdf-value="all" aria-pressed="'+(scope==='all')+'">All</button></div>'+'</div><div class="sx-pdf-list">'+body+'</div></section>';
   };
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('[data-pdf-action]');if(!b||route!=='pyq')return;
@@ -1393,7 +1439,7 @@ window.addEventListener("samx-sync", () => render());
       case 'subject':step(pathFor(scope,v));return;
       case 'years':step(pathFor(scope,chosenSubject),true);return;
       case 'subjects':step(pathFor(scope),true);return;
-      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL))){if(p.reconstructed){location.href='/exam-paper-image.html?kind=maths-i&paper='+encodeURIComponent(p.session)+'&scope='+encodeURIComponent(scope)+'&from=pyq';return}if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
+      case 'open':{const p=rows.find(p=>p.name===v);if(p&&(window.SamXLibraryScope.sameUniversity(p,S.profile)&&(scope==='all'||window.SamXLibraryScope.paperMatches(p,S.profile,SYL)))){if(p.reconstructed){location.href='/exam-paper-image.html?kind=maths-i&paper='+encodeURIComponent(p.session)+'&scope='+encodeURIComponent(scope)+'&from=pyq';return}if(!window.SamXPdfViewer?.open(url(p),label(p)+' · '+months[p.month]+' '+p.year))window.alert('PDF reader unavailable. Reload the app and try again.')}return;}
       case 'back':selected=null;break;
       case 'more':expanded=!expanded;break;
     }
@@ -1410,6 +1456,9 @@ if(S.profile?.basic?.startsWith("Other")) S.profile.basic="Other";
 if(S.profile && UNIVERSITIES[S.profile.uni]) S.profile.college=UNIVERSITIES[S.profile.uni].colleges[0];
 // purana / galat saved data ho to setup dobara
 if(S.profile && !UNIVERSITIES[S.profile.uni]?.courses[S.profile.course]) S.profile=null;
+if(S.profile&&isAllCourses(S.profile))S.profile.sem=0;
+window.addEventListener("storage",e=>{if(e.key===DSA_KEY){syncDsaProgress();if(S.profile&&["home","syllabus"].includes(route))render();}});
+window.addEventListener("pageshow",()=>{syncDsaProgress();if(S.profile&&["home","syllabus"].includes(route))render();});
 applyLook(); go(); tick();
 
 ;(()=>{ const m=document.querySelector(".made"); if(m) m.textContent=(window.SAMX_CONFIG||{}).madeBy||"Made by SamX"; })();

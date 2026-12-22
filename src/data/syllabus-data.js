@@ -19,15 +19,16 @@ window.SYLLABUS = {
     pps: ["Programming for Problem Solving (PPS)",["# Unit 1: Computer Fundamentals","Introduction and characteristics of computers","Classification of computers","Block diagram of a computer","Central Processing Unit (CPU)","Arithmetic Logic Unit (ALU)","Control Unit","Input and output devices","Primary and secondary memory","RAM and ROM","Memory hierarchy","Memory units","System software","Application software","Operating systems","Number systems and conversions","Binary arithmetic","ASCII","BCD","EBCDIC","Excess-3 code","Gray code","# Unit 2: Problem-Solving Techniques","Logical and numerical problem-solving","Algorithms","Flowcharts and symbols","Pseudocode","Machine language","Assembly language","High-level languages","Compiler","Interpreter","Assembler","Program execution","Syntax errors","Logical errors","Runtime errors","Debugging","Structure of a C program","# Unit 3: C Programming Fundamentals","History and features of C","Character set and tokens","Keywords and identifiers","Variables and constants","Data types","Format specifiers","Type conversion and type casting","Arithmetic operators","Relational and logical operators","Assignment operators","Bitwise operators","Conditional operators","Operator precedence and associativity","Input and output statements","If and if-else statements","Nested if and else-if ladder","Switch statement","For loop","While loop","Do-while loop","Nested loops","Break and continue","One-dimensional arrays","Multidimensional arrays","Strings and string handling functions","Linear search","Binary search","Bubble sort","# Unit 4: Advanced C Programming","Functions","Function declaration and definition","Function calling","Call by value","Reference-style operations using pointers","Recursion","Factorial and Fibonacci using recursion","Preprocessor directives","Macros","Storage classes","Structures","Unions","Pointers","Pointer declaration and initialization","Pointer arithmetic","Pointers with arrays and functions","Generic pointers","Self-referential structures","Linked lists","File handling","Dynamic memory allocation","malloc(), calloc(), realloc() and free()","Time and space complexity"]],
     iot: ["Introduction to Internet of Things (IoT)",["# Unit 1: Networking and IoT Sensing","Introduction to computer networks","LAN, MAN and WAN","Network topologies","OSI model","TCP/IP model","Introduction to IoT","Evolution of IoT","Characteristics of IoT","IoT architecture","IoT enabling technologies","IoT networking components","Sensors and their types","Characteristics of sensors","Sensor selection","Sensing considerations","Measurement errors","Actuators and their types","Characteristics of actuators","# Unit 2: IoT Processing and Device Design","IoT data formats","Data collection","Data processing","Importance of processing","Processing topologies","Edge computing","Fog computing","Cloud processing","IoT device design","Hardware and software components","Device selection considerations","Processing offloading","# Unit 3: Cloud Computing and Sensor-Cloud","Introduction to cloud computing","Cloud computing architecture","Public cloud","Private cloud","Hybrid cloud","Community cloud","Infrastructure as a Service (IaaS)","Platform as a Service (PaaS)","Software as a Service (SaaS)","Virtualization","Virtual machines","Cloud implementation","Service Level Agreement (SLA)","Sensor-cloud architecture","Sensors-as-a-Service","# Unit 4: IoT Applications and Analytics","IoT in agriculture","Smart agriculture","Smart irrigation","Vehicular IoT","Connected vehicles","Vehicle monitoring","IoT in healthcare","Remote patient monitoring","Wearable devices","IoT data analytics","Data collection and analysis","IoT application case studies"]],
     english: ["English",["# Unit 1: Writing Skills and Common Errors","English grammar","Sentence construction","Sentence structure","Nouns","Pronouns","Verbs","Adjectives","Adverbs","Prepositions","Subject-verb agreement","Noun-pronoun agreement","Verb patterns","Common grammatical errors","# Unit 2: Vocabulary and Grammatical Cohesion","Vocabulary development","Word formation","One-word substitution","Idioms and phrases","Present tense","Past tense","Future tense","Active and passive voice","Direct and indirect speech","Grammatical cohesion","Sentence correction","Correct word usage","# Unit 3: Oral Communication and Phonetics","Introduction to communication","Verbal communication","Non-verbal communication","Oral communication","Barriers to communication","Introduction to phonetics","Speech sounds","Vowels and consonants","Phonemes","Syllables","Phonetic transcription","Word stress","Sentence stress","Intonation","Pronunciation","# Unit 4: Reading and Official Writing","Reading comprehension","Reading techniques","Identification of main ideas","Supporting details","The Secret of Work – Swami Vivekananda","Patriotism Beyond Politics and Religion","Official letter writing","Formal correspondence","Academic writing","Social communication"]],
+    dsa: ["Data Structures and Algorithms (DSA)",["# Unit 1: Foundations & Searching", "Data structure: concept, classification and selection", "Common operations: traversal, insertion, deletion and searching", "Arrays, multidimensional arrays and sparse matrices", "Algorithm design and development", "Time and space complexity; best, average and worst cases", "Asymptotic analysis and algorithm selection", "Linear search and its complexity", "Binary search and its complexity", "# Unit 2: Stacks & Queues", "Stack concept, operations and array implementation", "Stack operation algorithms and complexity", "Applications, expression conversion and evaluation", "Queue concept, operations and array implementation", "Queue complexity and empty/full conditions", "Simple, circular and priority queues", "Priority queue operations and representation", "Priority queue use cases and implementation strategies", "# Unit 3: Linked Lists & Trees", "Singly linked lists and memory representation", "Traversal, searching, insertion and deletion; complexity", "Linked representation of stacks and queues", "Header linked lists", "Doubly linked lists", "Circular linked lists", "Tree terminology and binary tree representations", "Inorder, preorder and postorder traversals", "Binary search tree operations and complexity", "AVL trees and balancing; applications", "M-way search trees", "B-trees: operations and analysis", "B+ trees: operations and analysis", "# Unit 4: Sorting, Hashing & Graphs", "Sorting objectives, properties and complexity comparisons", "Selection sort and insertion sort", "Bubble sort", "Quick sort", "Merge sort", "Heap sort", "Hashing", "Graph terminology and matrix/list representations", "Graph search and traversal; complexity", "Spanning tree and minimum spanning tree", "Kruskal’s algorithm", "Prim’s algorithm"]],
     maths2: ["Maths II: Probability and Statistics", U("Probability, Bayes rule, discrete distributions|Continuous and bivariate distributions|Moments, correlation, regression, curve fitting|Tests of significance, chi-square")]
   },
   branches: (() => {
     const SET_DS = ["maths1","chem","beee","wt","uhv"];            // Data Science, AI/ML
     const SET_CS = ["maths1","physics","pps","iot","english"];     // CSE Core, CST, IT
     return {
-      "B.Tech CSE (Data Science)": {1: SET_DS, 2: ["maths2"]},
-      "B.Tech CSE (AI/ML)":        {1: SET_DS, 2: ["maths2"]},
-      "B.Tech CSE (Core)":         {1: SET_CS, 2: ["maths2"]},
+      "B.Tech CSE (Data Science)": {1: SET_DS, 2: ["maths2"], 3: ["dsa"]},
+      "B.Tech CSE (AI/ML)":        {1: SET_DS, 2: ["maths2"], 3: ["dsa"]},
+      "B.Tech CSE (Core)":         {1: SET_CS, 2: ["maths2"], 3: ["dsa"]},
       "B.Tech CST":                {1: SET_CS, 2: ["maths2"]},
       "B.Tech IT":                 {1: SET_CS, 2: ["maths2"]}
     };
@@ -35,3 +36,48 @@ window.SYLLABUS = {
 };
 
 
+
+// Stable IDs from the existing DSA revision checklist.
+window.SYLLABUS.dsaTopicIds = {
+  "Data structure: concept, classification and selection": "s1-1-1",
+  "Common operations: traversal, insertion, deletion and searching": "s1-1-2",
+  "Arrays, multidimensional arrays and sparse matrices": "s1-1-3",
+  "Algorithm design and development": "s1-2-1",
+  "Time and space complexity; best, average and worst cases": "s1-2-2",
+  "Asymptotic analysis and algorithm selection": "s1-2-3",
+  "Linear search and its complexity": "s1-3-1",
+  "Binary search and its complexity": "s1-3-2",
+  "Stack concept, operations and array implementation": "s2-1-1",
+  "Stack operation algorithms and complexity": "s2-1-2",
+  "Applications, expression conversion and evaluation": "s2-1-3",
+  "Queue concept, operations and array implementation": "s2-2-1",
+  "Queue complexity and empty/full conditions": "s2-2-2",
+  "Simple, circular and priority queues": "s2-2-3",
+  "Priority queue operations and representation": "s2-3-1",
+  "Priority queue use cases and implementation strategies": "s2-3-2",
+  "Singly linked lists and memory representation": "s3-1-1",
+  "Traversal, searching, insertion and deletion; complexity": "s3-1-2",
+  "Linked representation of stacks and queues": "s3-1-3",
+  "Header linked lists": "s3-1-4",
+  "Doubly linked lists": "s3-1-5",
+  "Circular linked lists": "s3-1-6",
+  "Tree terminology and binary tree representations": "s3-2-1",
+  "Inorder, preorder and postorder traversals": "s3-2-2",
+  "Binary search tree operations and complexity": "s3-2-3",
+  "AVL trees and balancing; applications": "s3-2-4",
+  "M-way search trees": "s3-3-1",
+  "B-trees: operations and analysis": "s3-3-2",
+  "B+ trees: operations and analysis": "s3-3-3",
+  "Sorting objectives, properties and complexity comparisons": "s4-1-1",
+  "Selection sort and insertion sort": "s4-1-2",
+  "Bubble sort": "s4-1-3",
+  "Quick sort": "s4-1-4",
+  "Merge sort": "s4-1-5",
+  "Heap sort": "s4-1-6",
+  "Hashing": "s4-1-7",
+  "Graph terminology and matrix/list representations": "s4-2-1",
+  "Graph search and traversal; complexity": "s4-2-2",
+  "Spanning tree and minimum spanning tree": "s4-2-3",
+  "Kruskal’s algorithm": "s4-2-4",
+  "Prim’s algorithm": "s4-2-5"
+};
