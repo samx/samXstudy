@@ -83,6 +83,6 @@ document.addEventListener('drop',e=>{const h=e.target.closest?.('[data-v2-drag]'
 document.addEventListener('dragend',()=>{dragPath=null;});
 // Keep drafts from one profile out of another profile's workspace.
 window.addEventListener('hashchange',()=>{if(S.profile){const k=pkey();let changed=false;if(note&&note.profile!==k){note=null;changed=true;}if(paper&&paper.profile!==k){paper=null;preview=false;changed=true;}if(changed)render();}});
-Promise.all([all('notes'),all('drafts')]).then(([n,p])=>{notes=n;papers=p;ready=true;render();}).catch(e=>{failure='Local file storage is unavailable: '+(e?.message||'unknown error');render();});
+Promise.all([all('notes'),all('drafts')]).then(([n,p])=>{notes=n;papers=p;ready=true;if(route!=="setup")render();}).catch(e=>{failure='Local file storage is unavailable: '+(e?.message||'unknown error');if(route!=='setup')render();});
 render();
 })();

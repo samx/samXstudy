@@ -395,10 +395,24 @@ const SCREENS = {
   }
 };
 
+let lastSetupMarkup=null;
 function render(){
   if(!S.profile) route = "setup";
   if(route!=="timer"&&route!=="planner") full = false;
-  $("#app").innerHTML = SCREENS[route]() + (storageOk?"":`<p class="muted">${L("This browser is not saving your data. Try turning off private mode.","Is browser mein save nahi ho pa raha. Private mode band karke dekho.")}</p>`);
+  const app=$("#app"),markup=SCREENS[route]()+(storageOk?"":`<p class="muted">${L("This browser is not saving your data. Try turning off private mode.","Is browser mein save nahi ho pa raha. Private mode band karke dekho.")}</p>`);
+  // Async startup completions must not replace an identical active setup form.
+  // A native select can be midway through its input/change dispatch.
+  if(route!=="setup"||lastSetupMarkup!==markup||!app.querySelector('form[data-form="setup"]')){
+    app.innerHTML=markup;
+    if(route==="setup"){
+      for(const field of app.querySelectorAll('[data-draft],[data-paper-id]')){
+        // Target listeners also survive a node being detached during event dispatch.
+        field.addEventListener("input",()=>updateSetup(field));
+        field.addEventListener("change",()=>updateSetup(field));
+      }
+    }
+  }
+  lastSetupMarkup=route==="setup"?markup:null;
   $("#nav").hidden = !S.profile;
   document.body.className = (S.profile?"":"nonav ")+"r-"+route;
   const inLib = route==="paper" || route.startsWith("pyq");
@@ -518,7 +532,7 @@ document.addEventListener("toggle", e=>{ const d=e.target.dataset?.subject; if(d
 // Keep the draft current on native input as well as change. Mobile selectors
 // may receive both events; ignore detached controls and duplicate values.
 function updateSetup(el){
-  if(route!=="setup"||!draft||!el.isConnected)return false;
+  if(route!=="setup"||!draft)return false;
   if(el.dataset.paperId){
     const ids=new Set(draft.paperIds||[]);if(el.checked)ids.add(el.dataset.paperId);else ids.delete(el.dataset.paperId);
     draft.paperIds=[...ids];const error=document.getElementById('sx-paper-error');if(error)error.hidden=true;return true;
@@ -526,15 +540,16 @@ function updateSetup(el){
   if(!el.dataset.draft)return false;
   const k=el.dataset.draft,v=el.value;
   if(String(draft[k]??"")===v)return true;
+  if(k==="uni"&&!Object.hasOwn(UNIVERSITIES,v))return true;
+  if(k==="course"&&!Object.hasOwn(UNIVERSITIES[draft.uni].courses,v))return true;
   draft[k]=v;
-  if(k==="uni"){const u=UNIVERSITIES[v];if(!u)return true;draft.college=u.colleges[0];draft.course=Object.keys(u.courses)[0];}
+  if(k==="uni"){const u=UNIVERSITIES[v];draft.college=u.colleges[0];draft.course=Object.keys(u.courses)[0];}
   if(k==="program")draft.course=Object.keys(UNIVERSITIES[draft.uni].courses).find(c=>c.split(" ")[0]===v);
   if(k==="uni"||k==="course"||k==="program")draft.sem=isAllCourses(draft)?0:Math.max(1,Math.min(Number(draft.sem)||1,UNIVERSITIES[draft.uni].courses[draft.course].semesters));
   if(["uni","program","course","sem"].includes(k))delete draft.paperIds;
   if(["uni","program","course","college","year","sem","group"].includes(k)){render();document.getElementById(el.id)?.focus();}
   return true;
 }
-document.addEventListener("input",e=>{updateSetup(e.target)},true);
 document.addEventListener("change", e=>{
   const el=e.target;
   if(updateSetup(el))return;
@@ -1232,7 +1247,7 @@ Object.assign(ACTIONS, {
   syncUp:()=>{ window.SamxSync.push(JSON.stringify(S)); },
   syncDown:()=>{ window.SamxSync.pull().then(t=>{ if(t){ try{ S=cleanBackup(t); save(); applyLook(); render(); }catch(e){} } }); }
 });
-window.addEventListener("samx-sync", () => render());
+window.addEventListener("samx-sync", () => {if(route!=="setup")render()});
 /* SamXStudy PYQ Studio v3 — insert before loadShared() in the existing main script. */
 ;(() => {
   const ownerKey='samx-pyq-owner-v2';
