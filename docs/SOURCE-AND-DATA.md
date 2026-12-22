@@ -60,3 +60,19 @@ Runtime cache is bounded to 100 non-shell public asset URLs, separate from the 7
 - Added read-only subject, topic and paper metadata views over the existing published content; verified anonymous counts (9 subjects, 36 units, 471 topics, 45 paper metadata records), no anonymous update privilege. This is normalized read access, not a physical table migration. The original content remains authoritative, so edits cannot drift between two stores.
 - Added a bounded local 80-request/8-concurrency load smoke test. Browser suite uses the actual app section router rather than directly assigning URL hashes; failures still block release.
 - Existing theme cascade, audio files and media URLs are retained pending visual and storage verification. Media source migration requires authenticated binary upload capability, verification and a playback smoke test. No credentials or speculative remote URLs are committed.
+
+## MDU and Kumaun paper selection (2026–27)
+- University + course + semester determines the available catalogue. Optional profile paperIds
+  stores the selected stable identifiers. Existing MDU profiles without a selection keep their previous
+  scope; existing Kumaun profiles should select papers in setup. All remains university-scoped.
+- Kumaun B.Sc semester 1: MBPG College [2026–27 admission information](https://mbgpgcollege.sgp1.digitaloceanspaces.com/files/shares/admission-2026-27/info/Information%20for%20Admission.pdf)
+  provides the selectable DSC, GE, AEC, SEC and VAC papers. Students must match their actual exam form.
+  The 15 DSC/GE exam rows come from the user-supplied NEP UG semester 1 exam notice; AEC/SEC/VAC dates were not provided.
+  The schedule is 9 AM–12 PM IST. No past exams appear on the home screen after their end time.
+- Source URLs and completeness status are stored per paper. Outline/draft/provisional sources are not
+  proof that the final 2026–27 syllabus is identical in every college. Pending courses have no fabricated
+  units; later semesters and other unverified MDU/Kumaun programmes are not claimed complete.
+- Kumaun mathematics notes: 4 units and 30 original bilingual revision chapters, aligned to the
+  linked common NEP mathematics outline; compiled examples are not claimed to be actual PYQs.
+  Notes and syllabus checkmarks synchronize using stable keys. No old progress is deleted.
+- Creator banner keeps the original raster artwork and replaces the visible center name via responsive text overlay.

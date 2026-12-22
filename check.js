@@ -45,9 +45,10 @@ test("university scope and DSA checklist parity",()=>{
  assert.equal(a.catalogIds(cse,s).join(","),"dsa");
  assert.equal(a.catalogIds(all,s).includes("maths1"),true);assert.equal(a.catalogIds(all,s).includes("dsa"),true);
  for(const p of [bsc,kuAll]){
-  assert.equal(a.ids(p,s).length,0);assert.equal(a.sameUniversity({uni:"mdu"},p),false);
+  assert.equal(a.ids(p,s).length,p===kuAll?34:0);assert.equal(a.sameUniversity({uni:"mdu"},p),false);
   assert.equal(a.noteMatches({id:"maths1",semester:1},p,s),false);assert.equal(a.paperMatches({slug:"maths-i",sem:1},p,s),false);assert.equal(a.examMatches("dsa",p,s),false);
  }
+ const picked={...bsc,paperIds:["ku_math_dsc","ku_physics_ge"]};assert.deepEqual(Array.from(a.ids(picked,s)),["ku_math_dsc","ku_physics_ge"]);assert.equal(a.noteMatches({id:"ku_math_dsc",uni:"kumaun",semester:1},picked,s),true);
  assert.equal(a.examMatches("dsa",cse,s),true);assert.equal(a.examMatches("maths1",cse,s),false);assert.equal(a.examMatches("maths1",all,s),true);
  const htmlIds=[...read("samx-dsa.html").matchAll(/data-sid="(s[1-4]-\d+-\d+)"/g)].map(m=>m[1]);
  assert.equal(htmlIds.length,41);assert.deepEqual(htmlIds,Array.from(Object.values(s.dsaTopicIds)));

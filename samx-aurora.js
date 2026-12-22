@@ -15,7 +15,7 @@ function visibility(show){
 function snapshot(){
  const now=today(),p=S.profile||{},pr=S.profile?progress(subjects()):{ok:0,all:0,pct:0};
  const tasks=(S.tasks||[]).filter(t=>t.due===now||(!t.done&&t.due<now)).map(t=>({id:t.id,name:t.title,tag:t.subject||'Task',done:!!t.done}));
- const dates=[...(window.samxWinterDates?.()||[]).map(r=>({...r,name:r.subject})),...(S.profile?myExams():[]).filter(r=>!r.sample).map(r=>({...r,uni:p.uni}))];
+ const dates=[...(window.samxWinterDates?.()||[]).map(r=>({...r,name:r.subject})),...(S.profile?myExams():[]).filter(r=>!r.sample&&(!Array.isArray(p.paperIds)||subjects().some(s=>s.name.toLowerCase()===String(r.name).toLowerCase()))).map(r=>({...r,uni:p.uni}))];
  const seen=new Set(),exams=dates.filter(r=>r.name&&upcomingExam(r)).sort((a,b)=>a.date.localeCompare(b.date)).filter(r=>{const k=r.name.trim().toLowerCase()+'|'+r.date;if(seen.has(k))return false;seen.add(k);return true}).map(r=>{const d=daysTo(r.date);return {name:r.name,dateLabel:nice(r.date),days:d,countdown:d===0?'Today':d===1?'1 day left':d+' days left'}});
  const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
  const week=['M','T','W','T','F','S','S'].map((label,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return {label,done:!!(S.stats[iso(d)]?.sessions)}});
@@ -40,7 +40,7 @@ window.samxAurora={
 function sync(){
  if(!onHome()){delete root.dataset.sxHomeLoading;visibility(false);return}
  if(!loaded)delete root.dataset.sxHomeLoading;
- if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=19',location.href).href;document.body.append(frame);}
+ if(!frame){frame=document.createElement('iframe');frame.id='samx-aurora-frame';frame.title='SamX Study – Aurora Winter dashboard';frame.src=new URL('samx-aurora.html?v=20',location.href).href;document.body.append(frame);}
  if(loaded){try{frame.contentWindow.samxAuroraRefresh?.();visibility(true)}catch(e){console.warn('Aurora dashboard unavailable:',e);visibility(false);delete root.dataset.sxHomeLoading;}}
 }
 const previous=render;render=function(){previous();sync();};
