@@ -66,5 +66,16 @@ test("same-day exam expiry in IST",()=>{
  assert.equal(sandbox.upcomingExam({date:"2026-12-23",name:"Physics"},now),true);
 });
 for(const file of ["samx-dsa.html","samx-semester-exam.html"])test(file+" inline script syntax",()=>{for(const m of read(file).matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))if(m[1].trim())new vm.Script(m[1],{filename:file});});
+
+test("Kumaun maths notes and date paper IDs",()=>{
+ const sandbox={window:{SAMX_CONTENT:[]}};for(const f of ["src/data/syllabus-data.js","src/features/library/scope.js","notes/data/kumaun-maths.js"])vm.runInNewContext(read(f),sandbox);
+ const {SYLLABUS:s,SAMX_CONTENT:[n],SamXLibraryScope:a}=sandbox.window,assert=require("node:assert/strict"),k=s.universities.kumaun;
+ assert.equal(Object.keys(k.papers).length,34);assert.equal(k.exams.length,15);assert.equal(n.units.length,4);
+ assert.equal(n.units.flatMap(u=>u.chapters).length,30);
+ assert.equal(JSON.stringify(n.units.flatMap(u=>u.chapters.map(c=>c.title))),JSON.stringify(s.subjects.ku_math_dsc[1].filter(t=>!t.startsWith("# "))));
+ const profile={uni:"kumaun",course:"B.Sc",sem:1,paperIds:["ku_math_dsc","ku_physics_ge"]};
+ assert.equal(k.exams.filter(e=>a.ids(profile,s).includes(e.sub)).length,2);
+ assert.ok(n.units.every(u=>u.chapters.every(c=>c.english&&c.hinglish&&c.examples.length)));
+});
 console.log(failures ? failures + " checks failed." : "All static checks passed.");
 process.exitCode = failures ? 1 : 0;
