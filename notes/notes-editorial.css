@@ -9,3 +9,4 @@ html body .reading .chapter{display:block!important;transition:opacity .35s,filt
 html body .reading .chapter.sx-past{opacity:.35;filter:blur(3px);transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){html body .reading .chapter{transition:none}}
 html:root:not([data-theme=dark]) body #app>:is(h2,h3,div:not([class*=banner]))>:is(h2,h3,a:not(.btn):not([class*=tile]):not(.subject)),html:root:not([data-theme=dark]) body #app>:is(h2,h3){color:#1b1747!important;text-shadow:none!important}
+html:root:not([data-theme=dark]) body .ax-notes-head :is(h2,a){color:#1b1747!important;-webkit-text-fill-color:#1b1747!important;text-shadow:none!important;background:none!important}
