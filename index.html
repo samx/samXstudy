@@ -160,7 +160,7 @@ const ping = () => window.dispatchEvent(new Event("samx-sync"));
 if (FIREBASE_CONFIG) {
   const V = "https://www.gstatic.com/firebasejs/10.12.2/";
   try {
-    const [{ initializeApp }, A, F] = await Promise.all([import(V+"firebase-app.js"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
+    const [{ initializeApp }, A, F] = await Promise.all([import(V+"firebase-app.js?v=exam-1"), import(V+"firebase-auth.js"), import(V+"firebase-firestore.js")]);
     const app = initializeApp(FIREBASE_CONFIG), auth = A.getAuth(app), db = F.getFirestore(app);
     const ref = () => F.doc(db, "users", auth.currentUser.uid);
     Object.assign(api, {
@@ -183,7 +183,7 @@ ping();
 <script src="/src/core/navigation.js?v=mobile-9"></script>
 <script src="samx-v2.js?v=academic-5"></script>
 <script src="samx-xmas.js?v=6"></script>
-<script src="samx-winter.js?v=6"></script>
+<script src="samx-winter.js?v=exam-1"></script>
 <script src="/src/features/planner/planner.js?v=d19e66b1b895"></script>
 <script src="samx-master.js?v=7"></script>
 <script src="/src/features/focus/sound-engine.js?v=1"></script>
@@ -191,7 +191,7 @@ ping();
 <script src="/src/ui/page-limits.js?v=3c4c06fc469e"></script>
 <script src="samx-aurora.js?v=academic-6"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
-<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=093aecec90b4"></script><script src="/src/features/syllabus/interactive.js?v=academic-4"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
+<script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=exam-1"></script><script src="/src/features/syllabus/interactive.js?v=academic-4"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
 </script></body>
 </html>
