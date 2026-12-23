@@ -1,0 +1,9 @@
+/* Layout fixes; keeps the existing theme. */
+html body .sx-creator-banner{max-width:none;width:calc(100% - 24px);border-radius:24px}
+html body .sx-section-kicker{display:none!important}
+html body :is(.sw-dashboard) :is(small,.sw-muted,.sw-link,.sw-more,.sw-count){font-size:12px!important}
+html body.r-exams{background:linear-gradient(165deg,#131a59 3%,#34499e 38%,#8b83db 73%,#c2b6fc) fixed!important}
+html body.r-exams #app>:is(h1,p){color:#fff!important}
+html body .examlist#exams .exam>.symbol{width:32px!important;min-width:32px!important;margin-right:10px!important;flex:0 0 32px}
+html body .examlist#exams .exam>.symbol .sx-discipline-icon{width:32px!important;height:32px!important}
+html body .examlist#exams .exam>b{padding-left:10px!important}

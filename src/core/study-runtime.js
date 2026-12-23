@@ -376,8 +376,8 @@ const SCREENS = {
   },
   exams(){
     return `<h1>Exam links</h1><p class="muted">${esc(uni().name)}. ${L("Buttons open the university website in a new tab. Confirm dates and notices there.","Buttons university ki website naye tab mein kholte hain. Dates aur notices wahi par confirm karo.")}</p>
-    ${uni().links.map(([l,url,d])=>`<section class="card"><div class="row between"><div class="grow"><h2>${esc(l)}</h2><p class="muted">${esc(L(d[0],d[1]))}</p></div><a class="btn main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open</a></div><p class="muted" style="overflow-wrap:anywhere;user-select:all">${esc(url)}</p></section>`).join("")}
-    <p class="muted">SamX Study ${L("is not an official MDU app. If a link does not open, copy the address into your browser.","MDU ka official app nahi hai. Link na khule to address copy karke browser mein daalo.")}</p>`;
+    ${uni().links.map(([l,url,d])=>`<section class="card"><div class="row between"><div class="grow"><h2>${esc(l==='Datesheet'?'Official datesheet':l)}</h2><p class="muted">${esc(L(d[0],d[1]))}</p></div><a class="btn main" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open</a></div></section>`).join("")}
+    <p class="muted">SamX Study ${L("is not an official MDU app. Confirm dates on the official website.","MDU ka official app nahi hai. Dates official website pe confirm karo.")}</p>`;
   },
   prefs(){
     const P = S.prefs;
