@@ -23,6 +23,7 @@ html body .sx-paper-option:has(input:checked){border-color:#7041c9!important;bac
 @media all{html body,html body :is(button,input,select,h1,h2,h3,p,a,b,small,span.greeting){font-family:'Plus Jakarta Sans',Nunito,system-ui,sans-serif!important}}
 html body :is(.tile,.sw-tile,.exam-shortcut,.round-icon) :is(svg,img),html body .symbol svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px 3px #3b238055)!important}
 html body .sx-discipline-icon,html body .round-icon{transform:perspective(200px) rotateX(9deg);box-shadow:inset 0 2px 2px #fff,0 4px 0 #6a4bc444,0 9px 16px #3b238044!important}
-html body :is(.sx-creator-banner,footer.footer){background:linear-gradient(135deg,#312a86,#7652c9 55%,#d58be0)!important;color:#fff!important;border-radius:26px!important;margin-inline:12px!important}
-html body :is(.sx-creator-banner,footer.footer) *{color:#fff!important}
 html body .profile #profile{position:fixed!important;top:10px!important;right:10px!important;width:36px!important;height:36px!important;min-height:0!important;padding:6px!important;border-radius:50%!important;z-index:30}
+html body footer.footer{background:none!important;border:0!important;box-shadow:none!important}
+html body :is(.sx-discipline-icon,.round-icon,.unit-symbol){transform:none!important;border:0!important;border-radius:14px!important;color:#fff!important;background:linear-gradient(150deg,color-mix(in srgb,var(--disc-ink,#7650d0) 45%,#fff),var(--disc-ink,#7650d0) 75%)!important;box-shadow:inset 0 2px 3px #fff9,inset 0 -3px 5px #0003,0 4px 0 color-mix(in srgb,var(--disc-ink,#7650d0) 70%,#000),0 8px 14px #23145055!important}
+html body :is(.sx-discipline-icon,.round-icon,.unit-symbol) svg{stroke:#fff!important;color:#fff!important;stroke-width:2.2!important;filter:drop-shadow(0 2px 1px #0005)!important}

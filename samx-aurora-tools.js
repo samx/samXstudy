@@ -45,7 +45,7 @@ function planner(){
  return '<div class="row between sx-section-hero"><div class="grow"><h1>Planner</h1><p>'+E(S.profile.course+' · Semester '+S.profile.sem)+'</p></div></div>'+content;
 }
 
-const tracks=[['midnight-focus','moon','Peaceful Ambient',['Soft Aurora','Quiet Night']],['frozen-serenity','snow','Warm Pad',['Warm One','Warm Two']],['cozy-study-cafe','leaf','Ocean Calm',['Soft Shore','Open Sea']],['deep-study','headphones','Deep Focus',['Quiet Mind','Warm Depth']],['zen-garden','leaf','Forest Ambience',['Soft Breeze','Leaf Canopy']],['cosmic-flow','star','Brown Noise',['Warm Brown','Soft Brown']],['binaural-beats','headphones','Binaural Beats',['6 Hz Difference','10 Hz Difference']]];
+const tracks=[['midnight-focus','moon','Peaceful Ambient',['Soft Aurora','Quiet Night']],['frozen-serenity','snow','Gentle Rain',['Soft Rain','Window Rain']],['cozy-study-cafe','leaf','Ocean Calm',['Soft Shore','Open Sea']],['deep-study','headphones','Deep Focus',['Quiet Mind','Warm Depth']],['zen-garden','leaf','Forest Birds',['Soft Breeze','Leaf Canopy']],['cosmic-flow','star','Brown Noise',['Warm Brown','Soft Brown']],['binaural-beats','headphones','Binaural Beats',['6 Hz Difference','10 Hz Difference']]];
 const soundEngine=window.SamxFocusEngine();
 let chosen='off',variant=0,volume=.28,intensity=.5,rainMix=false,unlocked=false,preview=false,playing=false,pending=false,status='',gen=0;
 try{chosen=localStorage.getItem('samx-focus-track-v3')||'off';variant=Number(localStorage.getItem('samx-focus-variant-v1'))===1?1:0;volume=Number(localStorage.getItem('samx-focus-volume-v2')??.28);intensity=Number(localStorage.getItem('samx-focus-rain-intensity-v1')??.5);rainMix=localStorage.getItem('samx-focus-rain-mix-v1')==='true'}catch{}
