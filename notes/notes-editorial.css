@@ -1,11 +1,4 @@
-/* Dot-grid theme only on the reading page. */
-html.sx-reading:root{background:#fafafa radial-gradient(#cfcfcf 1px,transparent 1.5px) 0 0/16px 16px!important}
-html.sx-reading[data-theme=dark]:root{background:#111 radial-gradient(#333 1px,transparent 1.5px) 0 0/16px 16px!important}
-html.sx-reading:root body{background:transparent!important}
-html.sx-reading:root body::before,html.sx-reading:root body::after,html.sx-reading:root body :is(.sw-creator,.sx-creator-banner,.sx-sign){display:none!important}
-html.sx-reading:root body .reading>.intro{background:none!important;border:0!important;box-shadow:none!important;padding-inline:4px!important}
-html.sx-reading:root body .reading>.intro::before,html.sx-reading:root body .reading>.intro::after{display:none!important}
-html.sx-reading:root:not([data-theme=dark]) body .reading>.intro :is(h1,p,.eyebrow){color:#1b1747!important;text-shadow:none!important}
+/* Notes keeps the app theme; scroll focus only. */
 html body .reading .chapter{display:block!important;transition:opacity .35s,filter .35s,transform .35s;margin-bottom:20px}
 html body .reading .chapter.sx-past{opacity:.4;filter:blur(3px);transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){html body .reading .chapter{transition:none}}

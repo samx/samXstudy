@@ -20,3 +20,9 @@ html body footer.sx-creator-banner::before,html body footer.sx-creator-banner::a
 html body .sx-paper-option{cursor:pointer;border:2px solid #d9ccfa!important;border-radius:16px!important;transition:transform .15s,box-shadow .15s}
 html body .sx-paper-option:active{transform:scale(.96)}
 html body .sx-paper-option:has(input:checked){border-color:#7041c9!important;background:linear-gradient(135deg,#efe6ff,#d8c6ff)!important;box-shadow:0 6px 18px #7041c955!important;transform:translateY(-2px)}
+@media all{html body,html body :is(button,input,select,h1,h2,h3,p,a,b,small,span.greeting){font-family:'Plus Jakarta Sans',Nunito,system-ui,sans-serif!important}}
+html body :is(.tile,.sw-tile,.exam-shortcut,.round-icon) :is(svg,img),html body .symbol svg{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 4px 3px #3b238055)!important}
+html body .sx-discipline-icon,html body .round-icon{transform:perspective(200px) rotateX(9deg);box-shadow:inset 0 2px 2px #fff,0 4px 0 #6a4bc444,0 9px 16px #3b238044!important}
+html body :is(.sx-creator-banner,footer.footer){background:linear-gradient(135deg,#312a86,#7652c9 55%,#d58be0)!important;color:#fff!important;border-radius:26px!important;margin-inline:12px!important}
+html body :is(.sx-creator-banner,footer.footer) *{color:#fff!important}
+html body .profile #profile{position:fixed!important;top:10px!important;right:10px!important;width:36px!important;height:36px!important;min-height:0!important;padding:6px!important;border-radius:50%!important;z-index:30}

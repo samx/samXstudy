@@ -56,16 +56,11 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
       if(ctx.createStereoPanner){const p=keep(ctx.createStereoPanner());p.pan.value=pan;g.connect(p);p.connect(dest)}else if(pan===-1||pan===1){const merger=keep(ctx.createChannelMerger(2));g.connect(merger,0,pan===-1?0:1);merger.connect(dest)}else g.connect(dest);
       if(drift){mod(g.gain,level*.25,31+random()*43);mod(o.detune,2.5,53+random()*60)}
     }
-    let white=null;const air=()=>white||(white=noise());
-    function rainTexture(dest,soft=false){band(air(),160,soft?2200:3600,.21,dest,.025,37);band(air(),65,750,.13,dest,.025,61)}
+    const chords={'deep-study':[130.81,196,261.63],'midnight-focus':[110,164.81,220],'frozen-serenity':[146.83,220,293.66],'cozy-study-cafe':[174.61,220,261.63],'zen-garden':[196,246.94,293.66],'cosmic-flow':[98,146.83,196],'binaural-beats':[174,180]};
     try{
-      if(id==='frozen-serenity'){rainTexture(rain,variant===0)}
-      else if(id==='cozy-study-cafe'){band(air(),45,variant?1100:700,.34,out,.15,14);band(air(),220,1700,.10,out,.04,19)}
-      else if(id==='zen-garden'){band(air(),80,variant?1800:1050,.26,out,.08,27);band(air(),600,2600,.06,out,.025,43)}
-      else if(id==='cosmic-flow'){const n=noise('brown');band(n,22,hasWorklet?(variant?320:190):(variant?190:125),hasWorklet?.38:.55,out,.025,47)}
-      else if(id==='binaural-beats'){const base=variant?180:174,beat=variant?10:6;tone(base,.10,-1,out,false);tone(base+beat,.10,1,out,false);band(air(),80,900,.09,out,.015,55)}
-      else {const notes=id==='deep-study'?(variant?[110,164.81,220]:[98,146.83,196]):(variant?[130.81,196,261.63,329.63]:[110,164.81,220,261.63]);notes.forEach((hz,i)=>tone(hz,i===0?.085:.038,[-.16,.2,-.35,.35][i]));band(air(),55,variant?1000:650,.10,out,.022,57)}
-      if(id!=='frozen-serenity')rainTexture(overlay,true);
+      const soft=keep(ctx.createBiquadFilter());soft.type='lowpass';soft.frequency.value=900;soft.connect(out);
+      if(id==='binaural-beats'){tone(174,.09,-1,out,false);tone(variant?184:180,.09,1,out,false)}
+      else chords[id].forEach((hz,i)=>tone(hz*(variant?1.122:1),i?.05:.09,[-.2,.2,0][i]||0,soft));
       scene={id,out,rain,overlay,nodes,sources};ramp(out.gain,1,1.8);return true;
     }catch(error){for(const n of sources){try{n.stop?.();n.port?.postMessage('stop')}catch{}}for(const n of nodes){try{n.disconnect()}catch{}}throw error}
   }

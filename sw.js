@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-23-exam-1";
+const CACHE = "samx-release-2026-12-23-calm-2";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
@@ -70,7 +70,7 @@ const FILES = [
   "src/features/focus/noise-worklet.js?v=1",
   "samx-aurora-tools.js?v=31",
   "src/ui/page-limits.js?v=3c4c06fc469e",
-  "samx-aurora.js?v=exam-1",
+  "samx-aurora.js?v=calm-2",
   "samx-ecosystem.js",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
@@ -88,21 +88,21 @@ const FILES = [
   "notes/reader.css?v=reader-4",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
-  "src/data/syllabus-data.js?v=exam-1",
+  "src/data/syllabus-data.js?v=calm-2",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=exam-1",
+  "src/core/study-runtime.js?v=calm-2",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=exam-1",
+  "notes/app.js?v=calm-2",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=exam-1"
+  "src/features/home/dashboard.js?v=calm-2"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
-const RUNTIME_CACHE = "samx-public-assets-v5";
+const RUNTIME_CACHE = "samx-public-assets-v6";
 const MAX_RUNTIME = 100;
 const SHELL_URLS = new Set(FILES.map(path=>new URL(path,self.registration.scope).href));
 const boundedPut = async (cache,request,response,limit)=>{await cache.put(request,response);const keys=await cache.keys();for(const key of keys.slice(0,Math.max(0,keys.length-limit)))await cache.delete(key)};
