@@ -76,3 +76,10 @@ Runtime cache is bounded to 100 non-shell public asset URLs, separate from the 7
   linked common NEP mathematics outline; compiled examples are not claimed to be actual PYQs.
   Notes and syllabus checkmarks synchronize using stable keys. No old progress is deleted.
 - Creator banner keeps the original raster artwork and replaces the visible center name via responsive text overlay.
+
+## Academic interface refinement (23 December 2026)
+- Subject selection opens a dedicated native dialog with selectable tiles, grouped by paper category. The selected IDs still control syllabus, notes and home exams without deleting saved study progress.
+- Datesheet rows use stable paper IDs, subject marks and links to the relevant checklist (or profile selection). Dates/times were not invented; supplied schedule retained. All 15 Kumaun DSC/GE and nine MDU first-year scheduled subject IDs have checklist topics; AEC/SEC/VAC dates remain unsupplied.
+- Botany DSC reference outline expanded from the reproduced Kumaun-affiliated common syllabus, linked in the catalogue. Economics GE expanded from the 2025 proposed Uttarakhand common programme hosted by SDKM college. These remain reference/draft outlines rather than a claim of final 2026–27 approval.
+- Notes reader uses a dedicated document options row and displays only topic title in the collapsed tiles. Topic content, progress and saved items are unchanged.
+- Dashboard footer integrates the existing project artwork into a gradient backdrop rather than a standalone image card.

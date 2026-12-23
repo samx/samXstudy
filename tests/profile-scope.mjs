@@ -21,8 +21,14 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  assert.equal(await setup.locator('#s-course').inputValue(),'B.Sc');
  await setup.locator('button[type="submit"]').click();
  assert.equal(await setup.locator('#sx-paper-error').isVisible(),true);
+ assert.equal(await setup.locator('#sx-paper-dialog').isVisible(),false);
+ await setup.locator('#sx-paper-launch').click();
+ assert.equal(await setup.locator('#sx-paper-dialog').isVisible(),true);
  await setup.locator('[data-paper-id="ku_math_dsc"]').check();
  await setup.locator('[data-paper-id="ku_physics_ge"]').check();
+ assert.equal(await setup.locator('#sx-paper-dialog-count').textContent(),'2 selected');
+ await setup.locator('#sx-paper-dialog [data-paper-close]').last().click();
+ assert.equal(await setup.locator('#sx-paper-dialog').isVisible(),false);
  await setup.locator('button[type="submit"]').click();
  await page.waitForFunction(()=>location.hash==='#home');
  assert.deepEqual(await page.evaluate(()=>window.samxWinterDates().map(x=>x.sub).sort()),['ku_math_dsc','ku_physics_ge']);
@@ -51,6 +57,8 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  await go('#datesheet');
  await page.locator('[data-act="sxDateFilter"][data-v="all"]').click();
  assert.equal(await page.locator('.sx-date-row').count(),15);
+ assert.equal(await page.locator('.sx-date-row .sx-date-checklist').count(),15);
+ assert.equal(await page.locator('.sx-date-row .sx-discipline-icon').count(),15);
  await go('#pyq/all');await page.waitForFunction(()=>document.querySelector('#app').innerText.includes('No matching PDFs'));
  assert.equal(await page.locator('[data-pdf-action="subject"]').count(),0);
  await page.goto(base+'/samx-semester-exam.html',{waitUntil:'domcontentloaded'});

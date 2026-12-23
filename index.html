@@ -141,15 +141,15 @@ html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow .sx-librar
 .sx-paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px}
 .sx-paper-option{display:flex!important;align-items:center;gap:10px;padding:12px;border:1px solid var(--line,#a9b8d855);border-radius:12px;background:var(--card,transparent);cursor:pointer;min-width:0;margin:0!important}
 .sx-paper-option:has(input:checked){border-color:#777ae4;background:#777ae418}.sx-paper-option input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;flex:0 0 20px;margin:0!important;accent-color:#777ae4}.sx-paper-option span{min-width:0;overflow-wrap:anywhere}.sx-paper-option strong{font-size:.9rem;line-height:1.35;display:block}.sx-paper-option small{display:block;font-size:.75rem;opacity:.78;margin-top:3px}
-</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=1"></head>
+</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=2"></head>
 <body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="SamX Study — Home"><img src="/samx-round-icon.svg" alt=""><img src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147"></a>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
 <script src="/src/core/config.js?v=organize-2"></script>
-<script src="/src/data/syllabus-data.js?v=academic-4"></script>
+<script src="/src/data/syllabus-data.js?v=academic-6"></script>
 <script src="/src/data/drive-papers.js?v=organize-2"></script>
-<script src="/src/ui/subject-art.js?v=1"></script><script src="/src/features/syllabus/ku-book-progress.js?v=1"></script><script src="/src/core/study-runtime.js?v=academic-5"></script>
+<script src="/src/ui/subject-art.js?v=1"></script><script src="/src/features/syllabus/ku-book-progress.js?v=1"></script><script src="/src/core/study-runtime.js?v=academic-6"></script>
 <script type="module">
 /* SamX Study: optional login + cloud sync (Firebase). Login zaruri nahi.
    Jab tak src/core/config.js me firebase null hai, Settings me login card "coming soon" dikhata hai.
@@ -189,7 +189,7 @@ ping();
 <script src="/src/features/focus/sound-engine.js?v=1"></script>
 <script src="samx-aurora-tools.js?v=31"></script>
 <script src="/src/ui/page-limits.js?v=3c4c06fc469e"></script>
-<script src="samx-aurora.js?v=profile-2"></script>
+<script src="samx-aurora.js?v=academic-6"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
 <script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=093aecec90b4"></script><script src="/src/features/syllabus/interactive.js?v=academic-4"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();

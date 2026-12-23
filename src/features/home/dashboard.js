@@ -36,7 +36,7 @@ function renderLive(){
  taskcount.textContent=ts.length+' tasks · '+n+' completed';taskfill.style.width=pct+'%';taskpct.textContent=pct+'%';
  const colors=[['#c5b7ff','#5135bd'],['#a6e4d7','#168b80'],['#ffd28e','#d46d0b'],['#f5c6eb','#9254ad']];
  const es=current.exams||[];
- exams.innerHTML=es.slice(0,4).map((a,i)=>'<div class="exam" style="--t:'+colors[i%4][0]+';--c:'+colors[i%4][1]+'"><span class="symbol">▤</span><b title="'+escapeText(a.name)+'">'+escapeText(a.name)+'</b><span class="exam-date">'+escapeText(String(a.dateLabel).replace(/\s+\d{4}$/,''))+'</span><span class="count">'+escapeText(a.countdown)+'</span></div>').join('')||'<p class="empty-state">No upcoming exams.</p>';
+ exams.innerHTML=es.slice(0,4).map((a,i)=>'<div class="exam" style="--t:'+colors[i%4][0]+';--c:'+colors[i%4][1]+'"><span class="symbol">'+(window.parent.SamXSubjectArt?.icon(a.sub)||'▤')+'</span><b title="'+escapeText(a.name)+'">'+escapeText(a.name)+'</b><span class="exam-date">'+escapeText(String(a.dateLabel).replace(/\s+\d{4}$/,''))+'</span><span class="count">'+escapeText(a.countdown)+'</span></div>').join('')||'<p class="empty-state">No upcoming exams.</p>';
  document.getElementById('streakvalue').innerHTML='<span>'+Number(current.streak||0)+' '+(current.streak===1?'Day':'Days')+(current.streak?' <span class="streak-fire" role="img" aria-label="Streak flame">🔥</span>':'')+'</span>';
  week.innerHTML=(current.week||[]).map(d=>'<div class="day">'+escapeText(d.label)+'<span class="dot '+(d.done?'on':'')+'" aria-label="'+(d.done?'Study session recorded':'No session recorded')+'">'+(d.done?'✓':'')+'</span></div>').join('');
  document.querySelector('.progress strong').textContent=pr.pct+'%';

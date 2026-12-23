@@ -76,6 +76,11 @@ test("Kumaun maths notes and date paper IDs",()=>{
  const profile={uni:"kumaun",course:"B.Sc",sem:1,paperIds:["ku_math_dsc","ku_physics_ge"]};
  assert.equal(k.exams.filter(e=>a.ids(profile,s).includes(e.sub)).length,2);
  assert.ok(Object.values(k.papers).every(p=>p.topics.length>0&&p.source&&p.status!=='pending'));
+ // Every date must map to a real checkbox-bearing published subject.
+ for(const row of k.exams){assert.ok(k.papers[row.sub]);assert.ok(s.subjects[row.sub][1].some(t=>!t.startsWith("# ")));assert.ok(a.availableIds({uni:"kumaun",course:"B.Sc",sem:1},s).includes(row.sub));}
+ for(const id of ["maths1","physics","chem","pps","beee","wt","english","uhv","iot"]){assert.ok(s.subjects[id][1].some(t=>!t.startsWith("# ")));assert.ok(a.universityIds({uni:"mdu"},s).includes(id));}
+ assert.equal(k.papers.ku_bot_dsc.topics.filter(t=>t.startsWith("# ")).length,4);
+ assert.equal(k.papers.ku_econ_ge.topics.filter(t=>t.startsWith("# ")).length,4);
  assert.equal(n.units[3].title,"Elements of Number Theory");
  assert.equal(n.units.flatMap(u=>u.chapters).reduce((sum,c)=>sum+c.practiceCount,0),126);
  for(const c of n.units.flatMap(u=>u.chapters)){assert.ok(c.english&&c.hinglish&&c.bookPage>0);exists("notes/assets/kumaun/lesson-"+String(c.bookLesson).padStart(2,"0")+".webp")}

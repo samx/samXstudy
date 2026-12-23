@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-22-academic-5";
+const CACHE = "samx-release-2026-12-23-academic-6";
 const FILES = [
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
@@ -29,13 +29,13 @@ const FILES = [
   "samx-bed.svg",
   "samx-penguin.svg",
   "samx-settings.json",
-  "samx-aurora.html?v=20",
+  "samx-aurora.html?v=21",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
   "assets/aurora/task-cat.webp",
   "assets/aurora/creator-banner-v2.webp",
-  "src/ui/academic-polish.css?v=1",
+  "src/ui/academic-polish.css?v=2",
   "src/ui/subject-art.js?v=1",
   "src/features/syllabus/ku-book-progress.js?v=1",
   "src/features/library/scope.js?v=profile-2",
@@ -68,7 +68,7 @@ const FILES = [
   "src/features/focus/noise-worklet.js?v=1",
   "samx-aurora-tools.js?v=31",
   "src/ui/page-limits.js?v=3c4c06fc469e",
-  "samx-aurora.js?v=profile-2",
+  "samx-aurora.js?v=academic-6",
   "samx-ecosystem.js",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
@@ -86,17 +86,17 @@ const FILES = [
   "notes/reader.css?v=reader-4",
   "src/ui/study-base.css?v=organize-2",
   "src/core/config.js?v=organize-2",
-  "src/data/syllabus-data.js?v=academic-4",
+  "src/data/syllabus-data.js?v=academic-6",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=academic-5",
+  "src/core/study-runtime.js?v=academic-6",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=mobile-9",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=academic-4",
+  "notes/app.js?v=academic-6",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=profile-2"
+  "src/features/home/dashboard.js?v=academic-6"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;
