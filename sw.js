@@ -1,10 +1,24 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-30-orbit-2";
+const CACHE = "samx-release-2026-12-30-welcome-1";
 const FILES = [
+  "src/ui/welcome.css",
+  "src/ui/revision.css",
+  "assets/dashboard/700.woff2",
+  "assets/dashboard/800.woff2",
+  "assets/dashboard/books.webp",
+  "assets/dashboard/cat.webp",
+  "assets/dashboard/gear.webp",
+  "assets/dashboard/mascot.webp",
+  "assets/dashboard/papers.webp",
+  "assets/dashboard/planner.webp",
+  "assets/dashboard/syllabus.webp",
+  "assets/dashboard/timer.webp",
+  "assets/dashboard/x.png",
+
   "assets/gear.svg",
   "assets/signature.webp",
-  "src/ui/orbit.css?v=orbit-2",
-  "src/ui/constellation.js?v=orbit-2",
+  "src/ui/orbit.css?v=welcome-1",
+  "src/ui/constellation.js?v=welcome-1",
   "src/ui/fixes.css?v=4",
   "assets/shyam.webp",
   "src/ui/mobile-layout.css?v=mobile-10",
@@ -37,7 +51,7 @@ const FILES = [
   "samx-bed.svg",
   "samx-penguin.svg",
   "samx-settings.json",
-  "samx-aurora.html?v=22",
+  "samx-aurora.html?v=23",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
@@ -73,11 +87,11 @@ const FILES = [
   "samx-winter.js?v=6",
   "src/features/planner/planner.js?v=d19e66b1b895",
   "samx-master.js?v=7",
-  "src/features/focus/sound-engine.js?v=orbit-2",
+  "src/features/focus/sound-engine.js?v=welcome-1",
   "src/features/focus/noise-worklet.js?v=1",
-  "samx-aurora-tools.js?v=orbit-2",
+  "samx-aurora-tools.js?v=welcome-1",
   "src/ui/page-limits.js?v=3c4c06fc469e",
-  "samx-aurora.js?v=rain-1",
+  "samx-aurora.js?v=welcome-1",
   "samx-ecosystem.js",
   "samx-five-nav.js?v=4",
   "samx-fullscreen.js?v=7",
@@ -103,9 +117,9 @@ const FILES = [
   "src/ui/math-render.js?v=organize-2",
   "src/core/navigation.js?v=orbit-2",
   "notes/data/catalog.js?v=bilingual-471-v1",
-  "notes/app.js?v=rain-1",
+  "notes/app.js?v=welcome-1",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=iris-1"
+  "src/features/home/dashboard.js?v=welcome-1"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;

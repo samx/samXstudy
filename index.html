@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="en" data-samx-app="study">
-<head><script src="/src/features/library/scope.js?v=iris-1"></script><script defer src="/src/features/library/pdf-viewer.js?v=15e5217e0f88"></script>
+<head><link rel="prefetch" href="/samx-aurora.html?v=23" as="document"><script src="/src/features/library/scope.js?v=iris-1"></script><script defer src="/src/features/library/pdf-viewer.js?v=15e5217e0f88"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style><script>document.documentElement.dataset.sxBoot='1';</script><style>
 html[data-sx-boot] body>:not(script):not(style):not(link):not(#sx-startup):not(#samx-aurora-frame):not(#sx-workspace){visibility:hidden!important;pointer-events:none!important}
 html[data-sx-home-loading] body>:not(script):not(style):not(link):not(#sx-startup):not(#samx-aurora-frame):not(#sx-workspace){visibility:hidden!important;pointer-events:none!important}
 #sx-startup{display:none;position:fixed;inset:0;z-index:2147483200;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#242b75;color:#fff;font:600 16px system-ui;text-align:center;padding:24px}
-html[data-sx-boot] #sx-startup,html[data-sx-home-loading] #sx-startup{display:flex}
+#sx-startup:has(button:not([hidden])){display:flex}
 #sx-startup button{font:inherit;border:1px solid #ffffff75;background:#fff;color:#242b75;border-radius:12px;padding:9px 16px;cursor:pointer}
 </style>
 <title>SamX Study</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Source+Serif+4:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Source+Serif+4:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/src/ui/study-base.css?v=organize-2">
 
 <link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/samx-install.css?v=1"><script defer src="/src/pwa/install.js?v=f6d003f26c51"></script>
@@ -23,7 +23,7 @@ html[data-sx-boot] #sx-startup,html[data-sx-home-loading] #sx-startup{display:fl
 <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onload="window.samxTypeset && window.samxTypeset()"></script>
 <link rel="stylesheet" href="samx-v2.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="samx-xmas.css">
 <link rel="stylesheet" href="samx-winter.css">
 <link rel="stylesheet" href="samx-ecosystem.css">
@@ -82,7 +82,7 @@ html[data-samx-app=study] body.r-syllabus #app>details.card .done{text-decoratio
 @media(max-width:760px){html[data-samx-app=study] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app{grid-template-columns:minmax(0,1fr)!important}html[data-samx-app=study] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)}}
 html[data-samx-app=study][data-samx-layout=mobile] body:is(.r-setup,.r-prefs,.r-syllabus,.r-timer) #app,html[data-samx-app=study][data-samx-layout=mobile] body.r-setup #app form[data-form=setup]{grid-template-columns:minmax(0,1fr)!important}
 @media(max-width:400px){html[data-samx-app=study] body.r-syllabus #app>details.card>summary{font-size:1rem;gap:6px}html[data-samx-app=study] body.r-syllabus #app>details.card>summary::before{width:28px;height:28px;flex-basis:28px;background-size:22px}html[data-samx-app=study] body.r-setup #app .two{grid-template-columns:minmax(0,1fr)}}
-</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=a181feaa24ca"><link rel="stylesheet" href="/samx-unified-polish.css?v=14"><link rel="stylesheet" href="/samx-learning-progress.css?v=1">
+</style><link rel="stylesheet" href="samx-focus-studio.css?v=10"><link rel="stylesheet" href="samx-focus-native.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/samx-cozy-release.css?v=1"><link rel="stylesheet" href="/samx-compact-sections.css?v=2"><link rel="stylesheet" href="/samx-library-polish.css?v=a181feaa24ca"><link rel="stylesheet" href="/samx-unified-polish.css?v=14"><link rel="stylesheet" href="/samx-learning-progress.css?v=1">
 <style id="sx-syllabus-depth">
 /* Scoped to the syllabus; same soft pastel palette as the home/library surfaces. */
 html[data-samx-app=study] body.r-syllabus #app .sx-syl-page-grid{gap:16px!important}
@@ -141,8 +141,8 @@ html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow .sx-librar
 .sx-paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px}
 .sx-paper-option{display:flex!important;align-items:center;gap:10px;padding:12px;border:1px solid var(--line,#a9b8d855);border-radius:12px;background:var(--card,transparent);cursor:pointer;min-width:0;margin:0!important}
 .sx-paper-option:has(input:checked){border-color:#777ae4;background:#777ae418}.sx-paper-option input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;flex:0 0 20px;margin:0!important;accent-color:#777ae4}.sx-paper-option span{min-width:0;overflow-wrap:anywhere}.sx-paper-option strong{font-size:.9rem;line-height:1.35;display:block}.sx-paper-option small{display:block;font-size:.75rem;opacity:.78;margin-top:3px}
-</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"><link rel="stylesheet" href="/src/ui/orbit.css?v=orbit-2"><link rel="stylesheet" href="/src/ui/fixes.css?v=iris-1"><script defer src="/src/ui/constellation.js?v=orbit-2"></script></head>
-<body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="SamX Study — Home"><img src="/icon-192.png" alt=""><img src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147"></a>
+</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="/src/ui/orbit.css?v=welcome-1"><link rel="stylesheet" href="/src/ui/fixes.css?v=iris-1"><script defer src="/src/ui/constellation.js?v=welcome-1"></script></head>
+<body><div id="sx-startup" role="status"><span id="sx-startup-message"></span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="Home">← Home</a>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
 
@@ -186,10 +186,10 @@ ping();
 <script src="samx-winter.js?v=calm-2"></script>
 <script src="/src/features/planner/planner.js?v=d19e66b1b895"></script>
 <script src="samx-master.js?v=7"></script>
-<script src="/src/features/focus/sound-engine.js?v=orbit-2"></script>
-<script src="samx-aurora-tools.js?v=orbit-2"></script>
+<script src="/src/features/focus/sound-engine.js?v=welcome-1"></script>
+<script src="samx-aurora-tools.js?v=welcome-1"></script>
 <script src="/src/ui/page-limits.js?v=3c4c06fc469e"></script>
-<script src="samx-aurora.js?v=rain-1"></script>
+<script src="samx-aurora.js?v=welcome-1"></script>
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
 <script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=calm-1"></script><script src="/src/features/syllabus/interactive.js?v=academic-4"></script><script src="/src/ui/compact-sections.js?v=orbit-2"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();

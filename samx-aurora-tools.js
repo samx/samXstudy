@@ -112,11 +112,11 @@ const presets={pomodoro:[25,5],deep:[50,10]};if(!['pomodoro','deep','custom'].in
 ACTIONS.sfPreset=el=>{const k=el.dataset.v,p=presets[k];if(!p)return;if((S.timer.end||S.timer.left!=null)&&!confirm('Change focus mode and reset the current session?'))return;activePreset=k;S.prefs.focus=p[0];S.prefs.short=p[1];setMode('focus');try{localStorage.setItem('samx-focus-preset',k)}catch{}};
 let zenNative=false,zenRequest=0;
 function focusDesktop(){return typeof matchMedia==='function'&&matchMedia('(min-width: 901px) and (hover: hover) and (pointer: fine)').matches&&root.dataset?.samxLayout!=='mobile'}
-function closeZen(){zen=false;zenChoose=false;zenRequest++;if(zenNative&&document.fullscreenElement){zenNative=false;try{document.exitFullscreen()?.catch(()=>{})}catch{}}zenNative=false}
+function closeZen(){delete root.dataset.focusRoom;zen=false;zenChoose=false;zenRequest++;if(zenNative&&document.fullscreenElement){zenNative=false;try{document.exitFullscreen()?.catch(()=>{})}catch{}}zenNative=false}
 let zenChoose=false;
 ACTIONS.sfZen=()=>{if(zen){closeZen();return}zenChoose=!zenChoose};
 ACTIONS.sfZenCancel=()=>{zenChoose=false};
-ACTIONS.sfZenPick=el=>{const t=el.dataset.v;if(!zenThemes.includes(t))return;zenTheme=t;try{localStorage.setItem('samx-focus-view-theme',t)}catch{}zenChoose=false;zen=true;const id=++zenRequest;if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{Promise.resolve(document.documentElement.requestFullscreen()).then(()=>{if(id===zenRequest&&zen&&route==='timer')zenNative=!!document.fullscreenElement;else if(document.fullscreenElement)document.exitFullscreen()?.catch(()=>{})}).catch(()=>{})}catch{}}};
+ACTIONS.sfZenPick=el=>{const t=el.dataset.v;if(!zenThemes.includes(t))return;zenTheme=t;try{localStorage.setItem('samx-focus-view-theme',t)}catch{}zenChoose=false;zen=true;root.dataset.focusRoom=t;const id=++zenRequest;if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{Promise.resolve(document.documentElement.requestFullscreen({navigationUI:'hide'})).then(()=>{if(id===zenRequest&&zen&&route==='timer')zenNative=!!document.fullscreenElement;else if(document.fullscreenElement)document.exitFullscreen()?.catch(()=>{})}).catch(()=>{})}catch{}}};
 document.addEventListener('fullscreenchange',()=>{if(zenNative&&!document.fullscreenElement){closeZen();if(route==='timer')render()}});
 
 // All legacy quick-focus launchers open the same room; keep the running session intact.
@@ -145,7 +145,7 @@ function timer(){
  const face='<div class="nf-cardhead"><h2 class="nf-heading">'+nativeIcon('timer')+' Focus session</h2>'+button('sfZen','Focus view','small nf-fullbtn','aria-label="Open distraction-free focus view"')+'</div><div class="nf-timer-main"><div class="nf-timer-art">'+ring+'</div>'+controls+'</div>'+level;
  if(zen){
  const snow=Array.from({length:26},(_,i)=>'<i style="--x:'+((i*37.73)%100)+'%;--size:'+(2+i%4)+'px;--duration:'+(13+i%10)+'s;--delay:'+(-i*.91)+'s"></i>').join('');
- return '<section class="card nf-timer nf-full nf-minimal" data-zen-theme="'+zenTheme+'" aria-label="Focus timer"><div id="clock" class="nf-full-clock" role="button" tabindex="0" aria-label="Exit focus view">'+fmt(remaining())+'</div></section>';
+ return '<section class="card nf-timer nf-full nf-minimal" data-zen-theme="'+zenTheme+'" aria-label="Focus timer"><button class="room-exit" data-act="sfZen" aria-label="Exit focus view">×</button><div id="clock" class="nf-full-clock" role="button" tabindex="0" aria-label="Exit focus view">'+fmt(remaining())+'</div></section>';
  }
  
  const tiles='<div class="nf-presets"><h2 class="nf-heading">'+nativeIcon('star')+' Study modes</h2><div class="nf-preset-grid">'+[['pomodoro','timer','Pomodoro','25 + 5 min'],['deep','snow','Deep Focus','50 + 10 min'],['custom','settings','Custom','Set your time'],['music','music','Focus Sounds','Choose a soundscape']].map(([k,icon,name,detail],i)=>'<button class="btn nf-tile nf-tone-'+i+'" type="button" data-act="'+(k==='music'?'sxMusic':k==='custom'?'sxCustom':'sfPreset')+'" data-v="'+k+'" '+(k==='music'?'aria-label="Open focus music"':k==='custom'?'aria-pressed="'+(activePreset==='custom')+'"':'aria-pressed="'+(activePreset===k&&S.prefs.focus===presets[k][0]&&S.prefs.short===presets[k][1])+'"')+'><span class="nf-tile-icon">'+nativeIcon(icon)+'</span><span><b>'+name+'</b><small>'+detail+'</small></span></button>').join('')+'</div></div>';

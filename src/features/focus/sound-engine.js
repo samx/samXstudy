@@ -9,8 +9,8 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
     if(!Ctx)return Promise.reject(Error('Web Audio is not supported'));
     if(!ctx){
       ctx=new Ctx();
-      master=ctx.createGain();master.gain.value=volume*3.6;
-      const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-9;limiter.knee.value=12;limiter.ratio.value=8;limiter.attack.value=.003;limiter.release.value=.25;
+      master=ctx.createGain();master.gain.value=volume*5.5;
+      const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-7;limiter.knee.value=12;limiter.ratio.value=8;limiter.attack.value=.002;limiter.release.value=.25;
       master.connect(limiter);limiter.connect(ctx.destination);
       worklet=ctx.audioWorklet&&env.AudioWorkletNode?Promise.resolve(ctx.audioWorklet.addModule('/src/features/focus/noise-worklet.js?v=1')).then(()=>true,()=>false):Promise.resolve(false);
     }
@@ -24,7 +24,7 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
     for(const n of old.sources){try{if(typeof n.stop==='function')n.stop(t+.85)}catch{}}
     env.setTimeout(()=>{for(const n of old.nodes){try{n.port?.postMessage('stop');n.disconnect()}catch{}}},1000);
   }
-  function setVolume(v){volume=clamp(v);if(master)ramp(master.gain,volume*3.6)}
+  function setVolume(v){volume=clamp(v);if(master)ramp(master.gain,volume*5.5)}
   function setIntensity(v){intensity=clamp(v);if(scene)ramp(scene.rain.gain,.35+intensity*.65,.8)}
   function setRainMix(v){mix=!!v;if(scene)ramp(scene.overlay.gain,mix&&scene.id!=='frozen-serenity'?.45:0,.8)}
   async function start(id,variant=0){

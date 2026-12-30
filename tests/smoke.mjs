@@ -66,9 +66,9 @@ async function run(label, viewport, mobile) {
     await home.locator('#greet').waitFor({state:'visible'});
     assert.match(await home.locator('#greet').innerText(), /Smoke Test/i);
     assert.equal(await home.locator('#home-mini').isVisible(),false,'Retired home mini-timer stays hidden; full focus screen remains available');
-    const assets = await home.locator('img[src^="assets/aurora/"]').evaluateAll(async imgs => {
+    const assets = await home.locator('img[src^="/assets/dashboard/"]').evaluateAll(async imgs => {
       await Promise.all(imgs.map(img => img.decode()));
-      return imgs.every(img => img.naturalWidth > 0);
+      return imgs.length >= 8 && imgs.every(img => img.naturalWidth > 0);
     });
     assert.equal(assets,true,'Dashboard artwork loads');
     for (const hash of ['planner','syllabus','prefs','timer']) {
