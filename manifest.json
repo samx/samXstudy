@@ -4,8 +4,8 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
-  "background_color": "#242b75",
-  "theme_color": "#242b75",
+  "background_color": "#f2f1ff",
+  "theme_color": "#f2f1ff",
   "icons": [
     {
       "src": "icon-192.png",
@@ -17,12 +17,6 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "samx-round-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
       "purpose": "any"
     }
   ],

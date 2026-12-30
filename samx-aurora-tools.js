@@ -9,7 +9,7 @@ let selected=today(),month=new Date(selected+'T00:00:00'),view='month';
 month.setDate(1);
 function shiftMonth(n){month=new Date(month.getFullYear(),month.getMonth()+n,1)}
 function dates(){
- const a=[...(window.samxWinterDates?.()||[]).map(x=>({name:x.subject,date:x.date})),...myExams().filter(x=>!x.sample).map(x=>({name:x.name,date:x.date}))];const seen=new Set();
+ const a=[...(window.samxWinterDates?.()||[]).map(x=>({name:x.subject,date:x.date,sub:x.sub})),...myExams().filter(x=>!x.sample).map(x=>({name:x.name,date:x.date}))];const seen=new Set();
  return a.filter(x=>x.name&&x.date&&!seen.has(x.name.toLowerCase()+'|'+x.date)&&seen.add(x.name.toLowerCase()+'|'+x.date)).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function dateButton(d,allDates){
@@ -28,7 +28,7 @@ ACTIONS.auToday=()=>{selected=today();month=new Date(selected+'T00:00:00');month
 ACTIONS.auView=b=>{view=['day','week','month'].includes(b.dataset.v)?b.dataset.v:'month'};
 ACTIONS.auMove=b=>{const n=Number(b.dataset.v);if(view==='week'||view==='day'){const d=new Date(selected+'T00:00:00');d.setDate(d.getDate()+(view==='day'?1:7)*n);selected=iso(d);month=new Date(d.getFullYear(),d.getMonth(),1)}else shiftMonth(n)};
 ACTIONS.auAdd=()=>{editId=null;window.sxSectionGo('#planner/task')};
-function examRows(xs){return xs.map((x,i)=>'<div class="au-exam"><span class="au-examicon tint-'+i%4+'">▤</span><div><b>'+E(x.name)+'</b><small>'+E(nice(x.date).replace(/\s+\d{4}$/,''))+'</small></div><span class="au-pill tint-'+i%4+'">'+(daysTo(x.date)===0?'Today':daysTo(x.date)+'d left')+'</span></div>').join('')}
+function examRows(xs){return xs.map((x,i)=>'<div class="au-exam"><span class="au-examicon tint-'+i%4+'">'+(x.sub&&window.SamXSubjectArt?window.SamXSubjectArt.icon(x.sub):'▤')+'</span><div><b>'+E(x.name)+'</b><small>'+E(nice(x.date).replace(/\s+\d{4}$/,''))+'</small></div><span class="au-pill tint-'+i%4+'">'+(daysTo(x.date)===0?'Today':daysTo(x.date)+'d left')+'</span></div>').join('')}
 
 function planner(){
  const edited=S.tasks.find(x=>x.id===editId);
@@ -47,15 +47,16 @@ function planner(){
 
 const tracks=[['midnight-focus','moon','Peaceful Ambient',['Soft Aurora','Quiet Night']],['frozen-serenity','snow','Gentle Rain',['Soft Rain','Window Rain']],['cozy-study-cafe','leaf','Ocean Calm',['Soft Shore','Open Sea']],['deep-study','headphones','Deep Focus',['Quiet Mind','Warm Depth']],['zen-garden','leaf','Forest Birds',['Soft Breeze','Leaf Canopy']],['cosmic-flow','star','Brown Noise',['Warm Brown','Soft Brown']],['binaural-beats','headphones','Binaural Beats',['6 Hz Difference','10 Hz Difference']]];
 const soundEngine=window.SamxFocusEngine();
-let chosen='off',variant=0,volume=.28,intensity=.5,rainMix=false,unlocked=false,preview=false,playing=false,pending=false,status='',gen=0;
-try{chosen=localStorage.getItem('samx-focus-track-v3')||'off';variant=Number(localStorage.getItem('samx-focus-variant-v1'))===1?1:0;volume=Number(localStorage.getItem('samx-focus-volume-v2')??.28);intensity=Number(localStorage.getItem('samx-focus-rain-intensity-v1')??.5);rainMix=localStorage.getItem('samx-focus-rain-mix-v1')==='true'}catch{}
+let chosen='off',variant=0,volume=.40,intensity=.5,rainMix=false,unlocked=false,preview=false,playing=false,pending=false,status='',gen=0;
+try{chosen=localStorage.getItem('samx-focus-track-v3')||'off';variant=Number(localStorage.getItem('samx-focus-variant-v1'))===1?1:0;volume=Number(localStorage.getItem('samx-focus-volume-v2')??.40);intensity=Number(localStorage.getItem('samx-focus-rain-intensity-v1')??.5);rainMix=localStorage.getItem('samx-focus-rain-mix-v1')==='true'}catch{}
 if(!tracks.some(x=>x[0]===chosen))chosen='off';
-volume=Number.isFinite(volume)?Math.max(0,Math.min(1,volume)):.28;intensity=Number.isFinite(intensity)?Math.max(0,Math.min(1,intensity)):.5;
+volume=Number.isFinite(volume)?Math.max(0,Math.min(1,volume)):.40;intensity=Number.isFinite(intensity)?Math.max(0,Math.min(1,intensity)):.5;
 soundEngine.setVolume(volume);soundEngine.setIntensity(intensity);soundEngine.setRainMix(rainMix);
 function wantMusic(){return chosen!=='off'&&unlocked&&(preview||!!S.timer.end&&S.timer.mode==='focus')}
 function saveSound(){try{localStorage.setItem('samx-focus-track-v3',chosen);localStorage.setItem('samx-focus-variant-v1',String(variant));localStorage.setItem('samx-focus-volume-v2',String(volume));localStorage.setItem('samx-focus-rain-intensity-v1',String(intensity));localStorage.setItem('samx-focus-rain-mix-v1',String(rainMix))}catch{}}
 function shutSound(){gen++;playing=false;pending=false;soundEngine.stop()}
 function musicStatus(){
+ if(route!=='timer'||document.hidden)return;
  document.querySelectorAll('[data-au-track]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trackGroup===chosen&&Number(b.dataset.auTrack)===variant)));
  document.querySelectorAll('[data-au-sound]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.auSound===chosen)));
  const label=playing||pending?'Pause sound':'Play sound';
@@ -153,8 +154,8 @@ let lastRoute='';
 const expanded=new Set();
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('.au-editor,.au-alltasks,.au-reminders'))return;const k=['au-editor','au-alltasks','au-reminders'].find(x=>d.classList.contains(x));if(d.open)expanded.add(k);else expanded.delete(k)},true);
 const before=render;render=function(){before();if(route!==lastRoute){expanded.clear();if(route!=='timer'){preview=false;closeZen();customOpen=false;}lastRoute=route;}if(route==='planner')for(const k of expanded){const d=document.querySelector('.'+k);if(d)d.open=true}updateRing();syncMusic();};
-function updateRing(){if(route!=='timer')return;const ring=document.querySelector('.nf-ring');if(ring){const secs=Math.max(1,Number(S.prefs[S.timer.mode])*60);ring.style.setProperty('--nf-progress',Math.max(0,Math.min(360,remaining()/secs*360))+'deg');ring.dataset.running=String(!!S.timer.end)}}
-setInterval(()=>{updateRing();syncMusic()},500);
+function updateRing(){if(document.hidden||route!=='timer')return;const ring=document.querySelector('.nf-ring');if(ring){const secs=Math.max(1,Number(S.prefs[S.timer.mode])*60);ring.style.setProperty('--nf-progress',Math.max(0,Math.min(360,remaining()/secs*360))+'deg');ring.dataset.running=String(!!S.timer.end)}}
+setInterval(()=>{if(S.timer.end)updateRing();if(playing||pending||wantMusic())syncMusic()},500);
 window.addEventListener('pagehide',()=>{unlocked=false;preview=false;shutSound()});
 window.samxFocusMusic={unlock(){if(chosen!=='off')allowSound();preview=false;syncMusic()}};
 if(S.profile&&['planner','timer'].includes(route))render();

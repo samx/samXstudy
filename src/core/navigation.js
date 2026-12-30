@@ -7,7 +7,7 @@ const base=h=>kind(h)==='notes'?NR:'#'+kind(h);
 function lineage(h){const root=base(h);if(h===root)return [root];if(kind(h)==='notes'){let a;try{a=decodeURIComponent(h.split('/').slice(2).join('/')).split('/')}catch{return [root,h]}const n=v=>'#workspace/notes/'+encodeURIComponent(v);if(a[0]==='#read'&&a.length>=3)return [root,n('#subject/'+a[1]),n(a.slice(0,3).join('/')),...(a.length>3?[h]:[])];return [root,h]}return h.split('/').map((_,i,a)=>a.slice(0,i+1).join('/')).filter(x=>(x!=='#pyq/my'||x===h)&&x!=='#syllabus/subject')}
 let active=canonical(read()),stack=lineage(active),guard=!!H.state?.[M],leaving=false;
 if(active!==read())H.replaceState(H.state,'',active);
-if(guard){active=base(active);stack=[active];H.replaceState({[M]:1},'',active);queueMicrotask(()=>emit(location.href))}
+if(guard&&kind(active)!=='syllabus'){active=base(active);stack=[active];H.replaceState({[M]:1},'',active);queueMicrotask(()=>emit(location.href))}
 function emit(old){dispatchEvent(new HashChangeEvent('hashchange',{oldURL:old,newURL:location.href}))}
 function go(raw){if(typeof raw!=='string')return;let h=canonical(raw.startsWith('#')?raw:'#'+raw);if(h===active&&read()===h)return;const old=location.href;
 if(h==='#home'){active=h;stack=[h];if(guard){leaving=true;H.back()}else{H.replaceState({},'',h);emit(old)}return}

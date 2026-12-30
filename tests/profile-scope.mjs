@@ -63,7 +63,8 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  assert.equal(await page.locator('[data-pdf-action="subject"]').count(),0);
  await page.goto(base+'/samx-semester-exam.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('#scope-empty').isVisible(),true);
- assert.equal(await page.locator('.dsa-entry').isVisible(),false);
+ assert.equal(await page.locator('[data-exam-subject="dsa"]').isVisible(),false);
+ assert.equal(await page.locator('[data-chem]').isVisible(),false);
  await page.goto(base+'/#setup',{waitUntil:'domcontentloaded'});
  await setup.locator('#s-course').selectOption('All');
  assert.equal(await setup.locator('#s-sem').inputValue(),'0');
@@ -86,7 +87,7 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  await page.goto(base+'/#syllabus/subject/'+encodeURIComponent('Data Structures and Algorithms (DSA)')+'/0',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('.sx-group-check').nth(1).isChecked(),true);
  await page.goto(base+'/samx-semester-exam.html',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('.dsa-entry').isVisible(),true);
+ assert.equal(await page.locator('[data-exam-subject="dsa"]').isVisible(),true);
  assert.equal(await page.locator('.maths-group').isVisible(),false);
  await page.goto(base+'/#setup',{waitUntil:'domcontentloaded'});
  await setup.locator('#s-course').selectOption('All');await setup.locator('button[type="submit"]').click();
@@ -99,9 +100,9 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  assert.equal(await page.evaluate(()=>upcomingExam({date:'2026-12-22',name:'Maths 1'},Date.parse('2026-12-22T16:59:59+05:30'))),true);
  assert.equal(await page.evaluate(()=>upcomingExam({date:'2026-12-22',name:'Maths 1'},Date.parse('2026-12-22T17:00:00+05:30'))),false);
  await page.goto(base+'/samx-semester-exam.html',{waitUntil:'domcontentloaded'});
- assert.equal(await page.locator('.dsa-entry').isVisible(),true);
+ assert.equal(await page.locator('[data-exam-subject="dsa"]').isVisible(),true);
  assert.equal(await page.locator('.maths-group').isVisible(),true);
- assert.ok((await page.locator('.dsa-entry').boundingBox()).y<(await page.locator('.maths-group').boundingBox()).y);
+ assert.ok((await page.locator('[data-exam-subject="dsa"]').boundingBox()).y<(await page.locator('.maths-group').boundingBox()).y);
  assert.equal(await page.locator('#count-grid').isVisible(),false);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(errors,[]);

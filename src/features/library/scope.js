@@ -27,6 +27,6 @@ function profile(){try{return JSON.parse(localStorage.getItem('mochi-study-v1')|
 function key(p){return [p?.uni,p?.course,Number(p?.sem)||0].join('|')}
 function noteMatches(note,p,syllabus){return !!p&&sameUniversity(note,p)&&semesterMatches(p,note.semester)&&ids(p,syllabus).includes(note.id)}
 function paperMatches(paper,p,syllabus){return !!p&&sameUniversity(paper,p)&&semesterMatches(p,paper.sem)&&(allCourses(p)||university(p)==='kumaun'||String(p.course||'').startsWith('B.Tech'))&&ids(p,syllabus).includes(paperIds[paper.slug]||paper.slug)}
-function examMatches(id,p,syllabus){return !!p&&university(p)==='mdu'&&(id==='dsa'||id==='maths1')&&catalogIds(p,syllabus).includes(id)}
+function examMatches(id,p,syllabus){return !!p&&university(p)==='mdu'&&(id==='dsa'||id==='maths1'||id==='chem')&&catalogIds(p,syllabus).includes(id)}
 root.SamXLibraryScope={ids,profile,key,noteMatches,paperMatches,catalogIds,availableIds,selectionKey,universityIds,sameUniversity,allCourses,semesterMatches,examMatches};
 })(typeof window!=='undefined'?window:globalThis);

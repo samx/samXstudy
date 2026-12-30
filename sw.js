@@ -1,6 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-23-rain-1";
+const CACHE = "samx-release-2026-12-30-iris-1";
 const FILES = [
+  "assets/shyam.webp",
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
   "samx-wordmark.svg",
@@ -14,7 +15,7 @@ const FILES = [
   "focus-cabin.svg",
   "samx-aurora.html",
   "samx-chemistry.html",
-  "src/ui/fixes.css?v=2",
+  "src/ui/fixes.css?v=iris-1",
   "samx-semester-exam.html",
   "samx-dsa.html",
   "src/ui/exam-theme.css?v=profile-2",
@@ -31,7 +32,7 @@ const FILES = [
   "samx-bed.svg",
   "samx-penguin.svg",
   "samx-settings.json",
-  "samx-aurora.html?v=21",
+  "samx-aurora.html?v=22",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
@@ -40,6 +41,7 @@ const FILES = [
   "src/ui/academic-polish.css?v=2",
   "src/ui/subject-art.js?v=1",
   "src/features/syllabus/ku-book-progress.js?v=1",
+  "src/features/library/scope.js?v=iris-1",
   "src/features/library/scope.js?v=profile-2",
   "src/features/library/pdf-viewer.js?v=15e5217e0f88",
   "manifest.json",
@@ -66,9 +68,9 @@ const FILES = [
   "samx-winter.js?v=6",
   "src/features/planner/planner.js?v=d19e66b1b895",
   "samx-master.js?v=7",
-  "src/features/focus/sound-engine.js?v=1",
+  "src/features/focus/sound-engine.js?v=iris-1",
   "src/features/focus/noise-worklet.js?v=1",
-  "samx-aurora-tools.js?v=31",
+  "samx-aurora-tools.js?v=iris-1",
   "src/ui/page-limits.js?v=3c4c06fc469e",
   "samx-aurora.js?v=rain-1",
   "samx-ecosystem.js",
@@ -78,7 +80,7 @@ const FILES = [
   "src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68",
   "src/features/learning/learn-ai.js?v=093aecec90b4",
   "src/features/syllabus/interactive.js?v=academic-4",
-  "src/ui/compact-sections.js?v=ed6b0778976d",
+  "src/ui/compact-sections.js?v=iris-1",
   "notes/style.css?v=bilingual-471-v1",
   "notes/samx-notes-winter.css?v=balanced-2",
   "notes/visuals.js?v=reader-3",
@@ -90,15 +92,15 @@ const FILES = [
   "src/core/config.js?v=organize-2",
   "src/data/syllabus-data.js?v=rain-1",
   "src/data/drive-papers.js?v=organize-2",
-  "src/core/study-runtime.js?v=rain-1",
+  "src/core/study-runtime.js?v=iris-1",
   "src/pwa/register.js?v=organize-2",
   "src/ui/layout.js?v=organize-2",
   "src/ui/math-render.js?v=organize-2",
-  "src/core/navigation.js?v=mobile-9",
+  "src/core/navigation.js?v=iris-1",
   "notes/data/catalog.js?v=bilingual-471-v1",
   "notes/app.js?v=rain-1",
   "src/features/home/dashboard.css?v=organize-2",
-  "src/features/home/dashboard.js?v=rain-1"
+  "src/features/home/dashboard.js?v=iris-1"
 ];
 const UNIT_CACHE = "samx-public-note-units-v1";
 const MAX_UNITS = 72;

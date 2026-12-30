@@ -1,7 +1,7 @@
 /* Local procedural sound engine. No network audio files. */
 window.SamxFocusEngine = function createFocusEngine(env=window){
   const Ctx=env.AudioContext||env.webkitAudioContext;
-  let ctx=null, master=null, worklet=null, fallback=null, scene=null, generation=0, volume=.28, intensity=.5, mix=false;
+  let ctx=null, master=null, worklet=null, fallback=null, scene=null, generation=0, volume=.40, intensity=.5, mix=false;
   const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,Number.isFinite(+x)?+x:a));
   const random=()=>Math.random();
   function ramp(param,value,seconds=.35){const t=ctx.currentTime;if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(t);else{param.cancelScheduledValues(t);param.setValueAtTime(param.value,t)}param.setTargetAtTime(value,t,Math.max(.02,seconds/3))}
@@ -9,7 +9,7 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
     if(!Ctx)return Promise.reject(Error('Web Audio is not supported'));
     if(!ctx){
       ctx=new Ctx();
-      master=ctx.createGain();master.gain.value=volume*.42;
+      master=ctx.createGain();master.gain.value=volume*1.15;
       const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-14;limiter.knee.value=12;limiter.ratio.value=8;limiter.attack.value=.01;limiter.release.value=.25;
       master.connect(limiter);limiter.connect(ctx.destination);
       worklet=ctx.audioWorklet&&env.AudioWorkletNode?Promise.resolve(ctx.audioWorklet.addModule('/src/features/focus/noise-worklet.js?v=1')).then(()=>true,()=>false):Promise.resolve(false);
@@ -24,7 +24,7 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
     for(const n of old.sources){try{if(typeof n.stop==='function')n.stop(t+.85)}catch{}}
     env.setTimeout(()=>{for(const n of old.nodes){try{n.port?.postMessage('stop');n.disconnect()}catch{}}},1000);
   }
-  function setVolume(v){volume=clamp(v);if(master)ramp(master.gain,volume*.42)}
+  function setVolume(v){volume=clamp(v);if(master)ramp(master.gain,volume*1.15)}
   function setIntensity(v){intensity=clamp(v);if(scene)ramp(scene.rain.gain,.35+intensity*.65,.8)}
   function setRainMix(v){mix=!!v;if(scene)ramp(scene.overlay.gain,mix&&scene.id!=='frozen-serenity'?.45:0,.8)}
   async function start(id,variant=0){

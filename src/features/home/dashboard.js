@@ -18,7 +18,7 @@ close.onclick=()=>modal.classList.remove('open');
 modal.onclick=e=>{if(e.target===modal)close.click()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close.click();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();search.focus()}});
 function syncHomeTheme(){
- try{const root=window.parent!==window?window.parent.document.documentElement:document.documentElement;document.documentElement.dataset.sxHomeTheme=root.dataset.mode==='dark'||root.dataset.theme==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.sxHomeTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+ try{const root=window.parent!==window?window.parent.document.documentElement:document.documentElement;document.documentElement.dataset.sxHomeTheme=(root.dataset.mode||root.dataset.theme)==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.sxHomeTheme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 }
 try{if(window.parent!==window)new MutationObserver(syncHomeTheme).observe(window.parent.document.documentElement,{attributes:true,attributeFilter:['data-mode','data-theme']})}catch(_){}
 function renderLive(){
@@ -46,7 +46,7 @@ function renderLive(){
 }
 tasks.addEventListener('change',e=>{if(e.target.matches('input[data-i]')){const t=current.tasks[+e.target.dataset.i];if(t)bridge.toggleTask(t.id,e.target.checked);renderLive()}});
 for(let i=0;i<25;i++){const s=document.createElement('i');s.style.left=(i*37.17%100)+'%';s.style.setProperty('--t',(6+i%7)+'s');s.style.setProperty('--d',(-i*.71)+'s');snow.append(s)}
-document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;e.preventDefault();bridge.navigate(a.href)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.closest('.founder'))return;e.preventDefault();bridge.navigate(a.href)});
 add.onclick=()=>bridge.navigate(new URL('#planner',site).href);
 profile.onclick=()=>bridge.navigate(new URL('#prefs',site).href);
 avatarbtn.onclick=()=>bridge.navigate(new URL('#setup',site).href);
@@ -63,9 +63,9 @@ window.samxSyncFullButton=syncFullButton;
 window.parent.document.addEventListener('fullscreenchange',syncFullButton);window.parent.addEventListener('resize',syncFullButton);window.parent.addEventListener('hashchange',syncFullButton);syncFullButton();
 window.samxAuroraRefresh=renderLive;
 function miniTick(){if(!bridge.timerStatus)return;const t=bridge.timerStatus();const m=document.getElementById('home-mini');m.hidden=true;document.getElementById('mini-clock').textContent=t.clock;document.getElementById('mini-mode').textContent=(t.mode==='focus'?'Focus':'Break')+(t.running?' · Running':t.paused?' · Paused':' · Ready');const b=document.getElementById('mini-toggle');const icon=t.running?'pause':'play';if(b.dataset.icon!==icon){b.innerHTML=t.running?"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6\" y=\"4\" width=\"4.5\" height=\"16\" rx=\"1.6\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"13.5\" y=\"4\" width=\"4.5\" height=\"16\" rx=\"1.6\" fill=\"currentColor\" stroke=\"none\"/></svg>":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 4.8a1.5 1.5 0 0 0-2.3 1.3v11.8A1.5 1.5 0 0 0 8 19.2l10-5.9a1.5 1.5 0 0 0 0-2.6z\" fill=\"currentColor\" stroke=\"none\"/></svg>";b.dataset.icon=icon}b.dataset.running=String(t.running);b.setAttribute('aria-label',t.running?'Pause timer':t.paused?'Resume timer':'Start timer');b.title=b.getAttribute('aria-label')}
-document.getElementById('mini-toggle').onclick=()=>{bridge.timerToggle?.();miniTick()};setInterval(miniTick,500);miniTick();
+document.getElementById('mini-toggle').onclick=()=>{bridge.timerToggle?.();miniTick()};miniTick();
 renderLive();bridge.ready();
 function refreshUpcoming(){if(JSON.stringify(current.exams)!==JSON.stringify(bridge.snapshot().exams))renderLive()}
-setInterval(refreshUpcoming,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshUpcoming()});
+setInterval(()=>{if(!document.hidden&&window.frameElement?.getClientRects().length)refreshUpcoming()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshUpcoming()});
 }
 

@@ -52,7 +52,7 @@ const isDsaKey=k=>typeof k==="string"&&k.startsWith(dsaPrefix)&&Object.values(ds
 /* ===== 4. APP KA CODE (isse chhedne ki zarurat nahi) ===== */
 const KEY = "mochi-study-v1";
 const DEFAULTS = {profile:null, tasks:[], exams:null, done:{}, extra:{}, stats:{}, pyq:[], lib:{papers:[], syllabus:{}}, bm:{papers:[], q:[], cols:[]}, editing:null, lastMeta:null,
-  prefs:{admin:true, lang:"en", theme:"auto", font:"16", focus:25, short:5, long:15, rounds:4, sound:true, autoStart:false},
+  prefs:{admin:true, lang:"en", theme:"light", font:"16", focus:25, short:5, long:15, rounds:4, sound:true, autoStart:false},
   timer:{mode:"focus", left:null, end:null, count:0}};
 let S;
 try { const saved = JSON.parse(localStorage.getItem(KEY)) || {};
@@ -230,7 +230,7 @@ function cleanBackup(text){
     topics:Object.fromEntries(Object.entries(v.topics||{}).map(([s,t])=>[s,t.map(String)]))};
   for(const [k,v] of Object.entries(b.extra||{})) if(Array.isArray(v.list)) out.extra[k].list = v.list.map(s=>({name:String(s.name), topics:(s.topics||[]).map(String)}));
   for(const [k,v] of Object.entries(b.stats||{})) if(okDate(k)) out.stats[k] = {sessions:Number(v.sessions)||0, minutes:Number(v.minutes)||0};
-  out.prefs = {admin:q.admin!==false, lang:q.lang==="hi"?"hi":"en", theme:["auto","light","dark"].includes(q.theme)?q.theme:"auto", font:["14","16","18","20"].includes(q.font)?q.font:"16",
+  out.prefs = {admin:q.admin!==false, lang:q.lang==="hi"?"hi":"en", theme:["auto","light","dark"].includes(q.theme)?q.theme:"light", font:["14","16","18","20"].includes(q.font)?q.font:"16",
     focus:num(q.focus,D.focus,180), short:num(q.short,D.short,180), long:num(q.long,D.long,180), rounds:num(q.rounds,D.rounds,10),
     sound:q.sound!==false, autoStart:!!q.autoStart};
   return out;
@@ -451,7 +451,7 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 function applyLook(){
   const root = document.documentElement, host = root.getAttribute("data-theme");
   const mode = S.prefs.theme!=="auto" ? S.prefs.theme : host || (dark.matches?"dark":"light");
-  root.setAttribute("data-mode", mode);
+  if(root.dataset.mode!==mode) root.dataset.mode=mode;
   root.style.fontSize = S.prefs.font+"px";
   root.lang = S.prefs.lang==="hi" ? "hi-Latn" : "en";
 }
