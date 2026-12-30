@@ -1,13 +1,13 @@
 /* Shared discipline marks, consistent between profile, syllabus and notes. */
 (()=>{'use strict';
 const marks={
- 'Mathematics':['#6754bf','#e8ddff','<path d="M18 5H7l7 7-7 7h11M18 5v3M18 16v3"/>'],
+ 'Mathematics':['#5042c7','#e8ddff','<path d="M4 7h6M7 4v6m7-3h6M5 15l4 4m0-4-4 4m9-4h6m-6 4h6"/>'],
  'Physics':['#376cb2','#d9ebff','<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>'],
- 'Chemistry':['#167f76','#c9f3eb','<path d="M9 3h6m-5 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 15h8"/><circle cx="13" cy="17" r="1" fill="currentColor" stroke="none"/>'],
+ 'Chemistry':['#00776a','#c9f3eb','<path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0t5 0"/><path d="M8 16h8l3 4H5z" fill="currentColor" opacity=".35" stroke="none"/>'],
  'Computer Science':['#4657a9','#e0e5ff','<rect x="3" y="4" width="18" height="15" rx="3"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3m-2-7-2 8"/>'],
- 'Electrical':['#976214','#ffebbd','<path d="m14 2-9 12h7l-2 8 9-12h-7z" fill="currentColor" stroke="none"/>'],
- 'Engineering':['#6c5a83','#eee3f8','<path d="M15 4a5 5 0 0 0-6 7L3 17l4 4 6-6a5 5 0 0 0 7-6l-4 2-3-3z"/>'],
- 'Values':['#ad4977','#ffe1ef','<path d="M12 20 3.5 11.5C-1 6.5 7 1.5 12 8c5-6.5 13-1.5 8.5 3.5z"/>'],
+ 'Electrical':['#b05305','#ffebbd','<path d="M13 2 5 13h6l-1 9 9-12h-7z"/><path d="M17 4q4 2 4 5M3 15q1 4 4 5"/>'],
+ 'Engineering':['#395477','#eee3f8','<path d="M14 4a6 6 0 0 0-6 8l-5 5 4 4 5-5a6 6 0 0 0 8-7l-4 3-4-4 3-4Z"/><circle cx="7" cy="17" r=".7" fill="currentColor"/>'],
+ 'Values':['#c02664','#ffe1ef','<path d="M12 21 4 13C-2 6 6 0 12 7c6-7 14-1 8 6Z"/><path d="M5 13h4l2-3 2 5 2-2h4"/>'],
  'IoT':['#226f8e','#d6f2ff','<path d="M3 7a14 14 0 0 1 18 0M6 11a9 9 0 0 1 12 0m-9 4a4 4 0 0 1 6 0"/><circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/>'],
  'Botany':['#367d44','#ddf6d9','<path d="M4 20c-1-10 5-16 16-16 0 11-6 17-16 16Zm0 0L15 9m-5 5V9m0 5h5"/>'],
  'Zoology':['#a46a38','#f9e5d5','<path d="M6 15c2-1 3-4 6-4s4 3 6 4c3 3 0 6-3 5-2-1-4-1-6 0-3 1-6-2-3-5Z"/><circle cx="4" cy="10" r="2"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="20" cy="10" r="2"/>'],
