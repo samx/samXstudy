@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" data-samx-app="study">
-<head><style>@layer studio,portfolio;</style><script src="/src/features/library/scope.js?v=profile-2"></script><script defer src="/src/features/library/pdf-viewer.js?v=15e5217e0f88"></script>
+<head><script src="/src/features/library/scope.js?v=profile-2"></script><script defer src="/src/features/library/pdf-viewer.js?v=15e5217e0f88"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>body{margin:0}[hidden]{display:none!important}</style><script>document.documentElement.dataset.sxBoot='1';</script><style>
@@ -16,7 +16,7 @@ html[data-sx-boot] #sx-startup,html[data-sx-home-loading] #sx-startup{display:fl
 <link rel="stylesheet" href="/src/ui/study-base.css?v=organize-2">
 
 <link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/samx-install.css?v=1"><script defer src="/src/pwa/install.js?v=f6d003f26c51"></script>
-<meta name="theme-color" content="#fffdf5">
+<meta name="theme-color" content="#242b75">
 <link rel="icon" type="image/svg+xml" href="samx-round-icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <script>window.MathJax={tex:{inlineMath:[["$","$"],["\\(","\\)"]],displayMath:[["$$","$$"],["\\[","\\]"]],processEscapes:true},options:{ignoreHtmlClass:".*",processHtmlClass:"samx-math"},startup:{typeset:false}};</script>
@@ -141,58 +141,7 @@ html[data-samx-app=study] body.r-syllabus #app .sx-section-hero .grow .sx-librar
 .sx-paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px}
 .sx-paper-option{display:flex!important;align-items:center;gap:10px;padding:12px;border:1px solid var(--line,#a9b8d855);border-radius:12px;background:var(--card,transparent);cursor:pointer;min-width:0;margin:0!important}
 .sx-paper-option:has(input:checked){border-color:#777ae4;background:#777ae418}.sx-paper-option input[type=checkbox]{width:20px!important;height:20px!important;min-width:20px;flex:0 0 20px;margin:0!important;accent-color:#777ae4}.sx-paper-option span{min-width:0;overflow-wrap:anywhere}.sx-paper-option strong{font-size:.9rem;line-height:1.35;display:block}.sx-paper-option small{display:block;font-size:.75rem;opacity:.78;margin-top:3px}
-</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"><link rel="stylesheet" href="/src/ui/fixes.css?v=4"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
-<style>
-/* Keep the separate Aurora home and full-screen readers independent.
-   Layered important rules take precedence over legacy per-route themes. */
-@layer portfolio {
-body:not(.r-home){
- --paper:#fffdf5;--sheet:white;--pen:#101010;--edge:#101010;--sun:#ffcf16;
- --type:"Space Grotesk",system-ui,sans-serif;--code:"DM Mono",monospace;
- background:var(--paper)!important;color:var(--pen)!important;font-family:var(--type)!important;
-}
-html[data-mode=dark] body:not(.r-home){--paper:#121316;--sheet:#202126;--pen:#faf9f2;--edge:#080808;--sun:#ffd438}
-body:not(.r-home) :is(button,input,select,textarea,h1,h2,h3,.grow,strong,b,p,summary){font-family:var(--type)!important;text-shadow:none!important}
-body:not(.r-home) #app :is(.sx-section-hero,.sx-pdf-banner,.hero){
- background:var(--sun)!important;color:#111!important;border:2px solid #111!important;
- border-radius:16px!important;box-shadow:4px 4px #111!important;padding:18px!important;margin-bottom:6px!important
-}
-body:not(.r-home) #app :is(.sx-section-hero,.sx-pdf-banner,.hero) :is(h1,p,.grow,.muted,.sx-library-wordmark,span){color:#111!important;text-shadow:none!important}
-body:not(.r-home) #app h1{letter-spacing:-.045em!important;font-weight:700!important}
-body:not(.r-home) #app :is(.card,.sx-pdf-row,.sx-install-card,.au-card,.sx-planner-action-card,.nf-preset-grid>button,.sx-date-row,.sx-topic-row,.sx-syl-page-tile){
- background:var(--sheet)!important;color:var(--pen)!important;border:2px solid var(--edge)!important;
- border-radius:15px!important;box-shadow:3px 4px var(--edge)!important;backdrop-filter:none!important;
-}
-body:not(.r-home) #app :is(.grow,.muted,h2,h3,.nf-heading,.au-planner-toolbar,.sx-install-heading,.sx-install-status,.sx-pdf-row,.sx-pdf-row *:not(svg,path),.au-cardhead,.nf-preset-grid button :is(b,small),.sx-syllabus-progress,.sx-syllabus-progress b,.sx-syllabus-progress span,label){color:var(--pen)!important;text-shadow:none!important}
-body:not(.r-home) #app :is(.sx-pdf-icon,.sx-tile-chevron,.nf-tile-icon){background:var(--sun)!important;color:#111!important;border:1.5px solid #111!important;box-shadow:none!important}
-body:not(.r-home) #app :is(.btn,.au-primary,.sx-install-button,.au-controls button,.au-segments button){
- font-family:var(--code)!important;font-weight:500!important;border:1.6px solid #111!important;
- background:white!important;color:#111!important;box-shadow:2px 2px #111!important;border-radius:10px!important
-}
-body:not(.r-home) #app :is(.btn.main,.btn.active,.au-primary,.sx-install-button,.au-segments button.active,[aria-pressed=true].btn,.au-day.selected,.au-day.today,.bar>i,.sx-compact-meter>i){background:var(--sun)!important;color:#111!important}
-body:not(.r-home) #app :is(.hero,.sx-section-hero,.sx-pdf-banner) .btn{background:#111!important;color:white!important}
-body:not(.r-home) #app :is(.bar,.sx-compact-meter,.au-track){background:#deded9!important}
-body:not(.r-home) #app :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){background:var(--sheet)!important;color:var(--pen)!important;border:1.5px solid var(--pen)!important}
-body:not(.r-home) #app :is(.nf-clock,.au-weekday){font-family:var(--code)!important}
-body:not(.r-home) #app .nf-ring-inner{background:#fffdf5!important;color:#111!important}
-body:not(.r-home) #app .sx-pdf-row:hover{box-shadow:5px 6px var(--edge)!important}
-body:not(.r-home) :is(button,a,input,select,summary):focus-visible{outline:3px solid #397cf6!important;outline-offset:3px!important}
-.r-home .founder-link,.r-setup .founder-link{display:none}
-.founder-link{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:32px auto 100px;padding:10px 16px 10px 10px;border:2px solid #111;border-radius:16px;background:white;color:#111;text-decoration:none;box-shadow:4px 4px #111;font:700 16px/1.25 var(--type)}
-.founder-link small{display:block;font:500 11px/1.6 var(--code);color:#444}
-.founder-link i{background:var(--sun);border:2px solid #111;padding:9px;border-radius:10px;font:500 16px var(--code);transform:rotate(-5deg)}
-body:not(.r-home) #app :is(.sx-syllabus-progress *,.au-weekday,.au-legend *,.au-empty,.au-progress *,.au-planner-toolbar p,.au-planner-toolbar small,.au-cardhead h2,.au-legend,.au-planner-toolbar span,.nf-daily-values *){color:var(--pen)!important;text-shadow:none!important}
-body:not(.r-home) #app :is(.nf-preset-grid button,.au-day,.au-exam){background:#fffdf5!important;border:1.5px solid #111!important;color:#111!important;box-shadow:2px 2px #111!important}
-body:not(.r-home) #app :is(.nf-preset-grid button,.au-day,.au-exam) :is(b,small,span,strong){color:#111!important}
-body:not(.r-home) #app :is(.nf-preset-grid button,.au-day,.au-segments button)[aria-pressed=true]{background:var(--sun)!important;color:#111!important}
-body:not(.r-home) #app .au-day.outside{opacity:.68!important}
-body:not(.r-home) #app .au-track i{background:var(--sun)!important}
-body:not(.r-home) #app .nf-ring{box-shadow:3px 4px #111!important;border:2px solid #111!important}
-body.r-exams #app>p,body.r-exams #app>h1{color:var(--pen)!important}
-.founder-link:hover{background:var(--sun)}
-}
-</style>
-<link rel="stylesheet" href="/studio.css?v=1"></head>
+</style><link rel="stylesheet" href="/src/ui/academic-polish.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"><link rel="stylesheet" href="/src/ui/fixes.css?v=4"></head>
 <body><div id="sx-startup" role="status"><span id="sx-startup-message">Loading SamX Study…</span><button type="button" id="sx-startup-retry" hidden onclick="location.reload()">Retry</button></div><a class="sx-home-brand-link" href="/#home" aria-label="SamX Study — Home"><img src="/samx-round-icon.svg" alt=""><img src="/samx-wordmark.svg" alt="SamX Study" width="598" height="147"></a>
 <div class="wrap"><div class="layout-controls"><label for="samx-layout">View</label><select id="samx-layout" aria-label="Layout"><option value="auto">Auto</option><option value="mobile">Mobile</option><option value="desktop">Desktop</option></select></div><main id="app" class="stack"></main><p class="made">Made by SamX</p></div>
 <nav id="nav" aria-label="Main menu"></nav>
@@ -244,5 +193,5 @@ ping();
 <script defer src="samx-ecosystem.js"></script><script defer src="samx-five-nav.js?v=4"></script>
 <script src="/samx-fullscreen.js?v=7"></script><script src="/samx-workspace.js?v=6"></script><script src="/src/features/syllabus/topic-priorities.js?v=b2cdb30a8c68"></script><script src="/src/features/learning/learn-ai.js?v=calm-1"></script><script src="/src/features/syllabus/interactive.js?v=academic-4"></script><script src="/src/ui/compact-sections.js?v=ed6b0778976d"></script><script>
 (()=>{const root=document.documentElement, msg=document.getElementById('sx-startup-message'),retry=document.getElementById('sx-startup-retry');function boot(){delete root.dataset.sxHomeLoading;delete root.dataset.sxBoot;}window.addEventListener('DOMContentLoaded',boot,{once:true});setTimeout(()=>{if(root.hasAttribute('data-sx-boot')||root.hasAttribute('data-sx-home-loading')){msg.textContent='The current dashboard could not load. Retry when connected.';retry.hidden=false}},12000);})();
-</script><script src="/studio.js?v=1"></script></body>
+</script></body>
 </html>
