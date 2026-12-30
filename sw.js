@@ -1,6 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-23-rain-1";
+const CACHE = "samx-release-2026-12-30-studio-1";
 const FILES = [
+  "studio.css?v=1", "studio.js?v=1",
   "src/ui/mobile-layout.css?v=mobile-10",
   "install.html",
   "samx-wordmark.svg",
@@ -31,7 +32,7 @@ const FILES = [
   "samx-bed.svg",
   "samx-penguin.svg",
   "samx-settings.json",
-  "samx-aurora.html?v=21",
+  "samx-aurora.html?v=22",
   "assets/aurora/winter-landscape.webp",
   "assets/aurora/sidebar-art.webp",
   "assets/aurora/mascot.webp",
