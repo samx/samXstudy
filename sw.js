@@ -1,7 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-30-welcome-1";
+const CACHE = "samx-release-2026-12-30-desktop-1";
 const FILES = [
-  "src/ui/welcome.css",
+  "src/ui/welcome.css?v=desktop-1",
   "src/ui/revision.css",
   "assets/dashboard/700.woff2",
   "assets/dashboard/800.woff2",
@@ -16,7 +16,6 @@ const FILES = [
   "assets/dashboard/x.png",
 
   "assets/gear.svg",
-  "assets/signature.webp",
   "src/ui/orbit.css?v=welcome-1",
   "src/ui/constellation.js?v=welcome-1",
   "src/ui/fixes.css?v=4",
