@@ -452,10 +452,22 @@ function applyLook(){
   const root = document.documentElement, host = root.getAttribute("data-theme");
   const mode = S.prefs.theme!=="auto" ? S.prefs.theme : host || (dark.matches?"dark":"light");
   if(root.dataset.mode!==mode) root.dataset.mode=mode;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",mode==="dark"?"#070e21":"#f3f7ff");
   root.style.fontSize = S.prefs.font+"px";
   root.lang = S.prefs.lang==="hi" ? "hi-Latn" : "en";
 }
 dark.addEventListener("change", applyLook);
+function restoreAppearance(){
+ try{
+  const saved=JSON.parse(localStorage.getItem("mochi-study-v1")||"null")?.prefs?.theme||localStorage.getItem("samx-revision-theme");
+  if(["dark","light","auto"].includes(saved)&&saved!==S.prefs.theme){
+   S.prefs.theme=saved;applyLook();
+   if(route==="prefs")render();
+  }
+ }catch{}
+}
+addEventListener("pageshow",restoreAppearance);
+addEventListener("storage",e=>{if(e.key==="mochi-study-v1"||e.key==="samx-revision-theme")restoreAppearance()});
 new MutationObserver(applyLook).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ---------- Timer ---------- */

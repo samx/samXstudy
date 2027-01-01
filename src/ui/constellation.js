@@ -1,65 +1,103 @@
 (()=>{
  const root=document.documentElement;
  let host=root;
- try{if(parent!==window)host=parent.document.documentElement}catch{/* Cross-origin embeds use the local theme. */}
- const notes=root.dataset.samxApp==='notes';
- const revision=root.hasAttribute('data-revision');
- if(revision&&!root.dataset.theme){
-  let value;
-  try{value=JSON.parse(localStorage.getItem('mochi-study-v1')||'{}').prefs?.theme}catch{}
-  root.dataset.theme=value==='dark'||(value==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';
- }
+ try{if(parent!==window)host=parent.document.documentElement}catch{}
+ const notes=root.dataset.samxApp==='notes', revision=root.hasAttribute('data-revision');
  const canvas=document.createElement('canvas');
  canvas.id='sky-dots';canvas.setAttribute('aria-hidden','true');
  document.body.prepend(canvas);
  const ctx=canvas.getContext('2d');
  if(!ctx)return;
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
- let active=true,timer,w,h,stars=[],phase=0;
- const pointer={x:-500,y:-500};
- let frame=0;
- const moving=()=>!reduce.matches&&host.dataset.samxMotion!=='off';
- addEventListener('pointermove',e=>{
-  if(e.pointerType==='mouse'){pointer.x=e.clientX;pointer.y=e.clientY}
- },{passive:true});
- document.addEventListener('pointerleave',()=>{pointer.x=pointer.y=-500});
+ let active=true,frame=0,w=0,h=0,stars=[],phase=0,last=0,range=140;
+ let pointer=null;
+ const moving=()=>!reduce.matches&&root.dataset.samxMotion!=='off';
+ function aim(e){
+  if(!moving())return;
+  pointer={x:e.clientX,y:e.clientY,time:performance.now(),touch:e.pointerType!=='mouse'};
+ }
+ addEventListener('pointerdown',aim,{passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e)},{passive:true});
+ document.addEventListener('pointerleave',()=>{if(!pointer?.touch)pointer=null});
  function sync(){
-  if(revision&&root.dataset.mode!==root.dataset.theme)root.dataset.mode=root.dataset.theme;
-  if(notes&&root.dataset.mode!==(host.dataset.mode||'light'))root.dataset.mode=host.dataset.mode||'light';
-  paint();
+  const mode=revision?root.dataset.theme:notes?(host===root?root.dataset.theme:host.dataset.mode):null;
+  if(mode&&root.dataset.mode!==mode)root.dataset.mode=mode;
+  let motion=host!==root?host.dataset.samxMotion:root.dataset.samxMotion;
+  try{motion=motion||localStorage.getItem('samx-motion')}catch{}
+  motion=motion==='off'?'off':'on';
+  if(root.dataset.samxMotion!==motion)root.dataset.samxMotion=motion;
+  if(!moving())pointer=null;
+  cancelAnimationFrame(frame);last=0;paint(performance.now());
  }
  function resize(){
-  w=innerWidth;h=innerHeight;
+  const width=innerWidth,height=innerHeight;
+  if(width===w&&height===h)return;
+  w=width;h=height;
   const scale=Math.min(devicePixelRatio||1,1.5);
   canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);
-  stars=Array.from({length:Math.min(138,Math.ceil(w*h/7300))},()=>[Math.random()*w,Math.random()*h,Math.random()*6.28]);
-  paint();
+  // Normalised positions stay stable as the mobile address bar changes height.
+  const n=Math.min(175,Math.ceil(w*h/6800));
+  range=Math.max(112,Math.min(184,Math.sqrt(w*h/Math.max(1,n))*1.68));
+  if(stars.length>n)stars.length=n;
+  while(stars.length<n)stars.push({u:Math.random(),v:Math.random(),r:Math.random()*Math.PI*2,s:.55+Math.random()*.85});
+  sync();
  }
- function paint(){
-  clearTimeout(timer);cancelAnimationFrame(frame);
+ function paint(now){
   if(!active||document.hidden||!w||!h||root.dataset.auroraVisible==='1'||root.dataset.sxWorkspace)return;
-  const dark=(revision&&!document.querySelector("#landing:not([hidden])"))||!!root.dataset.focusRoom||root.dataset.mode==='dark';
+  const animate=moving();
+  if(animate)frame=requestAnimationFrame(paint);
+  if(last&&now-last<30)return;
+  if(last&&animate)phase+=Math.min(60,now-last)*.00038;
+  last=now;
+  const dark=!!root.dataset.focusRoom||root.dataset.mode==='dark';
+  const colors=dark?['#72caff','#aaa2ff','#87e6db']:['#2e67b5','#705fc0','#287ea3'];
   ctx.clearRect(0,0,w,h);
-  ctx.lineWidth=.85;ctx.strokeStyle=dark?'#83bcff':'#436bb7';
-  const pts=stars.map(([x,y,r])=>[x+25*Math.cos(phase+r),y+34*Math.sin(phase*.7+r)]);
-  pts.forEach(([x,y],i)=>{
-   const near=moving()?Math.max(0,1-Math.hypot(x-pointer.x,y-pointer.y)/175):0;
-   ctx.fillStyle=dark?(i%3?'#8accff':'#b2a1ff'):'#345da2';
-   ctx.globalAlpha=Math.min(1,(root.dataset.focusRoom ? .73 : .42)+.13*Math.sin(phase*2+i)+near*.42);
-   ctx.beginPath();ctx.arc(x,y,1.05+.45*(i%4===0)+near,0,Math.PI*2);ctx.fill();
-   if(i%5===0||near>.2){
-    ctx.globalAlpha=.065+near*.09;ctx.beginPath();ctx.arc(x,y,4+near*3,0,Math.PI*2);ctx.fill();
+  ctx.lineWidth=.85;
+  const age=pointer?now-pointer.time:0;
+  if(pointer?.touch&&age>1050)pointer=null;
+  const cells=new Map(),stride=Math.ceil(w/range)+5;
+  for(let i=0;i<stars.length;i++){
+   const a=stars[i],t=phase*a.s+a.r;
+   let x=a.u*w+23*Math.cos(t),y=a.v*h+28*Math.sin(t*.84+a.r);
+   const near=pointer?Math.max(0,1-Math.hypot(x-pointer.x,y-pointer.y)/160)*(pointer.touch?1-age/1050:1):0;
+   if(near){x+=(pointer.x-x)*near*.14;y+=(pointer.y-y)*near*.14}
+   a.x=x;a.y=y;
+   const key=Math.floor(x/range)+stride*Math.floor(y/range);
+   ctx.strokeStyle=dark?'#8cb9fa':'#5375c3';
+   // Only compare adjacent buckets. Each pair is drawn at most once.
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    const bucket=cells.get(key+dx+dy*stride);
+    if(!bucket)continue;
+    for(const b of bucket){
+     const d=((b.x-x)**2+(b.y-y)**2)/(range*range);
+     if(d>=1)continue;
+     ctx.globalAlpha=(1-d)*((dark ? .22 : .17)+near*.32);
+     ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(b.x,b.y);ctx.stroke();
+     if(d<.8&&i%9===0){
+      const k=(t*.48+b.r)%1;
+      ctx.fillStyle=colors[i%3];ctx.globalAlpha=.68*(1-d)*Math.sin(Math.PI*k);
+      ctx.beginPath();ctx.arc(x+(b.x-x)*k,y+(b.y-y)*k,1.35,0,2*Math.PI);ctx.fill();
+     }
+    }
    }
-   for(let j=0;j<i;j++){
-    const [a,b]=pts[j],d=(a-x)**2+(b-y)**2;
-    if(d>20500)continue;
-    ctx.globalAlpha=(root.dataset.focusRoom ? .34:.21+near*.3)*(1-d/20500);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke();
+   if(!cells.has(key))cells.set(key,[]);
+   cells.get(key).push(a);
+   ctx.fillStyle=colors[i%3];
+   const pulse=(1+Math.sin(t*1.6))/2;
+   if(i%4===0||near>.1){
+    ctx.globalAlpha=.045+.055*pulse+.11*near;
+    ctx.beginPath();ctx.arc(x,y,3.3+pulse*2+near*4,0,2*Math.PI);ctx.fill();
    }
-  });
-  if(moving()){phase+=.008;timer=setTimeout(()=>{frame=requestAnimationFrame(paint)},30)}
+   ctx.globalAlpha=Math.min(1,(dark ? .42 : .33)+pulse*.24+near*.32);
+   ctx.beginPath();ctx.arc(x,y,.95+a.s*.46+near,0,2*Math.PI);ctx.fill();
+  }
  }
- new IntersectionObserver(([e])=>{active=e.isIntersecting;paint()}).observe(canvas);
- new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['data-mode','data-focus-room','data-samx-motion','data-theme','data-aurora-visible','data-sx-workspace']});
- document.addEventListener('visibilitychange',paint);reduce.addEventListener('change',paint);
- addEventListener('resize',resize);resize();sync();
+ new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
+ const observer=new MutationObserver(sync);
+ const opts={attributes:true,attributeFilter:['data-mode','data-focus-room','data-samx-motion','data-theme','data-aurora-visible','data-sx-workspace']};
+ observer.observe(host,opts);
+ if(host!==root)observer.observe(root,opts);
+ addEventListener('storage',e=>{if(e.key==='samx-motion')root.dataset.samxMotion=e.newValue||'on'});
+ document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
+ addEventListener('resize',resize);resize();
 })();

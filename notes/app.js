@@ -29,7 +29,15 @@ function counts(){const units=data.flatMap(s=>s.units),chapters=units.flatMap(u=
 const subjectIcons={ku_math_dsc:'∑',maths1:'∑',physics:'⚛',beee:'⚡',chem:'🧪',wt:'⚙',uhv:'🤝',pps:'⌘',iot:'🌐',english:'Aa'};
 
 let timer;function toast(t){$('#toast').textContent=t;$('#toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('#toast').style.display='none',2600)}
-function theme(v){document.documentElement.dataset.theme=v;save('theme',v);$('#theme').textContent=v==='dark'?'☀':'◐'}theme(read('theme','light'));$('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+function theme(v){document.documentElement.dataset.theme=v;save('theme',v);$('#theme').textContent=v==='dark'?'☀':'◐'}theme(read('theme','light'));$('#theme').onclick=()=>{
+ const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ theme(next);
+ try{
+  const app=JSON.parse(localStorage.getItem('mochi-study-v1')||'null');
+  if(app?.prefs){app.prefs.theme=next;localStorage.setItem('mochi-study-v1',JSON.stringify(app))}
+  localStorage.setItem('samx-revision-theme',next);
+ }catch{}
+};
 function subjectCard(s){const n=s.units.filter(u=>u.chapters.length).length;return `<a class="subject" href="${route('subject',s.id)}"><span class="subject-icon" title="${esc(s.code)}">${window.SamXSubjectArt?SamXSubjectArt.icon(s.id):window.SamXIcon?SamXIcon(s.id):esc(subjectIcons[s.id]||s.code)}</span><div class="ax-note-copy"><h3>${esc(s.title)}</h3><small class="ax-unit-count">${n}/${s.units.length} units ready</small></div><span class="ax-note-arrow" aria-hidden="true">→</span></a>`}
 function home(){return library()}
 function library(){return `<main class="wrap"><header class="aurora-notes-banner"><a class="crumb" href="/#home">← Home</a><div class="eyebrow">Study library</div><h1>Notes</h1><p class="muted">${esc(window.SamXLibraryScope.profile()?window.SamXLibraryScope.profile().course+(window.SamXLibraryScope.allCourses(window.SamXLibraryScope.profile())?" · All semesters":" · Semester "+window.SamXLibraryScope.profile().sem):"Choose your course in SamX Study to personalize notes.")}</p></header><div class="ax-notes-head"><h2>Your subjects ✧</h2><a href="#saved">Saved notes</a></div><div class="filters"><input id="search" placeholder="Search subjects, units or topics…" aria-label="Search notes" value="${esc(query)}"><select id="semester" aria-label="Filter semester"><option value="my" ${filter==="my"?"selected":""}>My course</option><option value="all" ${filter==="all"?"selected":""}>All subjects</option>${Array.from({length:8},(_,i)=>`<option value="${i+1}" ${filter===String(i+1)?'selected':''}>${i===0?"First year / Semester 1":`Semester ${i+1}`}</option>`).join('')}</select></div><div id="results" class="grid" data-sx-preview="subjects"></div></main>`}
@@ -115,8 +123,8 @@ if('ResizeObserver'in window){const updateOffsets=()=>{const top=document.queryS
 function syncMochiUp(){const b=app.querySelector('.mochi-up');if(b)b.hidden=window.scrollY<350;}
 window.addEventListener('storage',e=>{if(e.key==='samx:'+PROGRESS_KEY){progress=read(PROGRESS_KEY,{});if(current)syncProgress();return}if(e.key!=='mochi-study-v1')return;const before=lastScopeKey;syncCourseScope();if(before!==lastScopeKey&&/^#(?:home|notes)?$/.test(location.hash||'#'))render();});
 window.SamXNotesReset=()=>{filter=window.SamXLibraryScope.profile()?'my':'all';query='';openChapterId=null};
-function syncSharedTheme(){try{const p=JSON.parse(localStorage.getItem('mochi-study-v1')||'{}').prefs;const v=p?.theme;document.documentElement.dataset.theme=v==='dark'||v==='light'?v:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.samxLayout=matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches||navigator.userAgentData?.mobile===true?'mobile':'auto'}catch{}}
-syncSharedTheme();addEventListener('resize',syncSharedTheme,{passive:true});window.addEventListener('storage',e=>{if(e.key==='mochi-study-v1')syncSharedTheme()});
+function syncSharedTheme(){try{const p=JSON.parse(localStorage.getItem('mochi-study-v1')||'{}').prefs;const v=p?.theme||localStorage.getItem('samx-revision-theme');document.documentElement.dataset.theme=v==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v==='dark'||v==='light'?v:read('theme','light');document.getElementById('theme').textContent=document.documentElement.dataset.theme==='dark'?'☀':'◐';document.documentElement.dataset.samxLayout=matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches||navigator.userAgentData?.mobile===true?'mobile':'auto'}catch{}}
+syncSharedTheme();addEventListener('pageshow',syncSharedTheme);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncSharedTheme);addEventListener('resize',syncSharedTheme,{passive:true});window.addEventListener('storage',e=>{if(e.key==='mochi-study-v1')syncSharedTheme()});
 window.addEventListener('scroll',syncMochiUp,{passive:true});window.addEventListener('hashchange',()=>{render();syncMochiUp()});render();syncMochiUp();if(window.parent!==window&&new URLSearchParams(location.search).get('samxEmbed')==='1')parent.postMessage({samxWorkspace:1,action:'ready'},location.origin);
 
 if(!ownerMode)document.addEventListener('click',e=>{

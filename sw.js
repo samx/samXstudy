@@ -1,6 +1,7 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2027-01-01-book-2";
+const CACHE = "samx-release-2027-01-01-surface-1";
 const FILES = [
+  "src/ui/surface.css","src/ui/reader-theme.js",
   "src/ui/book.css","src/ui/book.js","src/ui/book-units.js","samx-beee.html",
   "src/ui/constellation.js?v=orbit-2","src/features/library/scope.js?v=beee-1",
   "src/ui/welcome.css?v=desktop-1",
