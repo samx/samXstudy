@@ -1,0 +1,87 @@
+
+*{box-sizing:border-box}body{isolation:isolate;margin:0;background:#090b11;color:#f2f5ff;font:15px system-ui}.book{max-width:760px;margin:auto;padding:0 16px 80px}.book-nav,#book-head,.study-card,.bar,.book-title{display:flex;align-items:center}.book-nav,#book-head{justify-content:space-between}.book-nav{padding:20px 1px;font-size:17px;letter-spacing:-.7px}.book-nav b em{color:#75abff;font-style:normal}.book-nav a{font-size:12px;color:#a3aabe;letter-spacing:0}
+#book-head{position:relative;overflow:hidden;border:1px solid #91b5ff38;border-radius:21px;background:radial-gradient(ellipse at 98% 20%,#4154a5,transparent 72%),linear-gradient(120deg,#16223e,#14152a);padding:21px}
+#book-head:before{content:"";position:absolute;inset:0;background:radial-gradient(#b7c8ff44 .9px,transparent 1px) 0 0/13px 13px;mask-image:linear-gradient(90deg,transparent,#000)}
+#book-head>*{position:relative}h1{font-size:clamp(25px,6vw,32px);letter-spacing:-1px;line-height:1.09;margin:0 0 14px}#book-head small{font-size:12px;color:#bdc9e5}#book-ring{width:76px;height:76px;border-radius:50%;padding:5px;background:conic-gradient(#97ffdc var(--p,0%),#ffffff29 0);box-shadow:0 0 0 7px #ffffff08}#book-pct{display:grid;place-items:center;height:100%;background:#202950;border-radius:50%;font-size:19px;font-weight:650}
+.bar{position:sticky;top:0;padding:14px 0;background:#090b11ee;backdrop-filter:blur(14px);z-index:2;gap:7px}
+:where(.book) button,:where(.book) a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+.book .bar>*{font-size:13px;font-weight:600;padding:11px 13px;border-radius:12px;background:#191e2b;border:1px solid #272d3b}
+.book .bar .on{color:#cbe0ff;border-color:#547fd7;background:#1a2b4c}
+#star{margin-left:auto;color:#ffcd77}#star[aria-pressed=true]{background:#4a361c;border-color:#ffc65d}
+.chapter{scroll-margin-top:72px;--tone:#8ebaff}#long{--tone:#c0a5ff;margin-top:32px}
+.book-title{font-size:21px;letter-spacing:-.7px;margin:10px 0;gap:10px}.book-title:before{content:"";background:var(--tone);height:21px;width:4px;border-radius:3px}
+.topic-name{color:var(--tone);font-size:14px;font-weight:550;margin:22px 0 10px}
+.study-card{border-radius:15px;border:1px solid #ffffff12;border-top-color:#ffffff21;background:linear-gradient(115deg,#1b202d,#121620);margin:9px 0;box-shadow:0 4px 10px #0002}
+.study-card .mark{text-align:left;display:flex;align-items:center;padding:16px 14px;gap:13px;line-height:1.48;font-size:15px;font-weight:500;width:100%}
+.tick{display:grid;place-items:center;flex:none;border:1.6px solid #778399;width:21px;height:21px;border-radius:50%;color:transparent;font:700 14px system-ui}
+.study-card.completed{background:#112321;border-color:#265048}.study-card.completed .tick{color:#09281e;background:#7defc1;border-color:transparent}
+.repeat{color:#ffd17c;font-size:15px;margin-right:6px}
+@media(max-width:380px){.book .bar>*{padding:10px 9px;font-size:12px}#book-head{padding:16px}}
+#sky-dots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+html[data-revision] body{background:#090b11!important;color:#f2f5ff;font:15px system-ui;--ink:#f2f5ff;--muted:#a8b6d2;--panel:#151c29;--line:#ffffff1f;--accent:#90bbff;--panel-strong:#22304a;--accent-strong:#b9d5ff;--nav:#101725}
+.book #book-head h1{font:700 clamp(23px,5.8vw,32px)/1.12 system-ui;letter-spacing:-.9px;color:white;margin:0 0 12px;overflow-wrap:anywhere}
+#book-head{gap:10px}
+#book-ring{flex:none;color:white}
+.book-nav a{font:500 13px system-ui;color:#b8c6dd}
+.book .explain,.book .practice.explain{display:grid;place-items:center;width:44px;flex:none;min-height:44px;color:var(--tone);font-size:21px;padding:0;border:0;background:none;box-shadow:none}
+.book .mark{min-width:0;overflow-wrap:anywhere}
+.book .study-card{transition:background .22s,transform .18s,border-color .18s}
+.book .study-card:active{transform:scale(.989)}
+.book .tick{transition:background .2s,transform .25s}
+.book .completed .tick{animation:check-in .32s ease-out}
+@keyframes check-in{50%{transform:scale(1.18)}}
+@keyframes book-in{from{opacity:0;transform:translateY(7px)}}
+@media(prefers-reduced-motion:no-preference){
+ #book-head,.study-card,#landing .exam-tile{animation:book-in .32s ease-out both!important}
+ html{scroll-behavior:smooth}
+}
+@media(hover:hover){.book .study-card:hover{border-color:#7faaff77;transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.book *{animation:none!important;transition:none!important;transform:none!important}}
+.reader-shell{display:block!important}
+.reader{padding:0!important}
+.book.legacy{display:block!important;max-width:760px;margin:auto;padding:0 16px 80px}
+body:has(.reader:not([hidden])) .topbar,.legacy :is(.intro-card,.dsa-questions-title,.q-head,.q-actions,.unit-symbol,.unit-heading p,.unit-heading .eyebrow,.results,.practice-label,.check-icon,.practice-text){display:none!important}
+.book-tools{margin:6px 0 14px;color:#b2c4df}
+.book-tools summary{padding:10px 0;cursor:pointer}
+.book-tools :is(.toolbar,.sidebar){position:static;max-height:none;display:flex;flex-wrap:wrap;gap:8px}
+.book-tools .sidebar{flex-direction:column}
+.book-tools .progress-card{display:none}
+.book .bar{z-index:10}
+.book .bar button:disabled{opacity:.35}
+.legacy .unit{margin:12px 0 32px;padding:0;scroll-margin-top:82px;border:0}
+.legacy .unit-heading{display:block;margin:0;padding:0}
+.legacy .unit:nth-of-type(even){--tone:#c0a5ff}
+.legacy .book-title{font:700 21px/1.25 system-ui;color:#eff5ff}
+.legacy .topic-name{font:550 14px system-ui;color:var(--tone);margin:22px 0 10px}
+.legacy .study-card:not([hidden]){display:block}
+.legacy .study-card{padding:0!important;border-radius:15px!important;box-shadow:0 4px 10px #0002;margin:9px 0}
+.book-row{display:flex;align-items:center}
+.book-row .copy{flex:1;min-width:0;padding:16px 0;cursor:pointer}
+.book-row .copy .prompt{font:500 15px/1.48 system-ui;display:inline;color:#f2f5ff}
+.book-row .mark.practice{display:grid;place-items:center;padding:0;width:48px;min-height:48px;flex:none;background:none;border:none;box-shadow:none}
+.book .formula,.book .answer{margin:0 12px 12px;overflow:auto;color:#e1edff;background:#0e1421}
+.legacy.only-stars :is(.study-card:not(.recurring),.topic-group:not(:has(.recurring:not([hidden]))),.unit:not(:has(.recurring:not([hidden])))){display:none!important}
+#landing .exam-tile{background:linear-gradient(115deg,#1b2436,#121620)!important;border:1px solid #ffffff20!important;box-shadow:0 4px 16px #0003!important;opacity:1!important;filter:none!important}
+#landing .exam-tile :is(h2,p,.open-revision,.exam-status){color:#e5edff!important}
+#landing .exam-tile :is(.arrow-circle,.round-icon){background:#293955;color:#9cc5ff}
+@media(max-width:400px){.legacy .bar button{padding:10px 8px;font-size:12px}.legacy .bar{gap:4px}#book-ring{width:62px;height:62px}#book-pct{font-size:16px}}
+html[data-revision]{--sky:#090b11;--paper:#171e2e;--soft:#b1c0da;--wash:#212c41;--edge:#33415a;--ink:#eef4ff;color-scheme:dark}
+html[data-revision] #sky-dots{background:none}
+html[data-revision][data-theme=light]:has(#landing:not([hidden])){--sky:#e7edfb;color-scheme:light}
+html[data-theme=light] #landing .landing-title{color:#17233b!important}
+html[data-theme=light] #landing .exam-tile{background:linear-gradient(120deg,#fff,#edf3ff)!important}
+html[data-theme=light] #landing .exam-tile :is(h2,p,.open-revision,.exam-status){color:#1e3559!important}
+html[data-theme=light] #landing .exam-tile .exam-status{background:#d7e6ff}
+.book .answer summary{color:#b9ccff}
+.book-tools input,.book-tools button,.book-tools a{color:#d5e2ff}
+.book-tools input[type=search]{background:#172034}
+.book .chapter{overflow-wrap:anywhere}
+@media print{.bar,.book-nav,.book-tools,.explain,#sky-dots{display:none!important}}
+html[data-theme=light] #landing{--text:#17233b}
+html[data-revision]:has(.book){scroll-padding-top:0}
+.book .study-card{scroll-margin-top:82px}
+.book .bar{overflow-x:auto}
+.book .bar>*{flex:none;white-space:nowrap}
+.book .only-empty{padding:18px;color:#bccbe3}
+.legacy:has(.study-card:not([hidden])) .only-empty{display:none}
+.legacy.only-stars:not(:has(.recurring:not([hidden]))):has(.study-card:not([hidden])) .only-empty{display:block}

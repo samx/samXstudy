@@ -83,6 +83,7 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('samx-dsa-syllabus-progress-v1')).includes('s1-1-1')),true);
  await page.goto(base+'/samx-dsa.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('[data-sid="s1-1-1"]').isChecked(),true);
+ await page.locator('.book-tools > summary').click();
  await page.locator('[data-sid="s1-1-2"]').check();
  await page.goto(base+'/#syllabus/subject/'+encodeURIComponent('Data Structures and Algorithms (DSA)')+'/0',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('.sx-group-check').nth(1).isChecked(),true);

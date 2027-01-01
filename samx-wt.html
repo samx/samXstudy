@@ -7,36 +7,10 @@
 <link rel="icon" href="/icon-192.png">
 <link rel="stylesheet" href="/src/ui/exam-theme.css?v=profile-2">
 <script defer src="/src/ui/constellation.js?v=orbit-2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--bg) var(--backdrop) fixed;min-height:100vh;isolation:isolate}
-#sky-dots{position:fixed;inset:0;pointer-events:none;z-index:-1}
-main{max-width:880px;margin:auto;padding:24px clamp(14px,4vw,32px) 72px}
-nav,article,.actions,h2{display:flex;align-items:center;gap:10px}
-nav{justify-content:space-between;font-size:14px;color:var(--muted)}
-a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
-a:hover{color:var(--accent)}
-h1{font-size:clamp(25px,5vw,36px);letter-spacing:-.04em;margin:24px 0 20px}
-section{--highlight:var(--accent);--wash:var(--accent-tint);scroll-margin-top:16px}
-#long{--highlight:var(--purple);--wash:var(--purple-tint);margin-top:48px}
-h2{background:linear-gradient(110deg,var(--wash),var(--panel));border:1px solid var(--line);border-left:4px solid var(--highlight);border-radius:12px;color:var(--highlight);padding:16px 18px;font-size:21px;justify-content:space-between}
-h2 a{font:600 13px system-ui}
-h3{font-size:16px;margin:28px 4px 12px;color:var(--muted)}
-article{padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);background:var(--panel);border-radius:13px;box-shadow:0 3px 0 var(--ring-base);backdrop-filter:blur(14px)}
-.prompt{flex:1;line-height:1.55;font-size:17px;font-weight:550}
-.star{color:var(--gold);margin-right:8px}
-.actions{gap:6px}
-button{display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);width:38px;height:38px;border-radius:10px;font:700 14px system-ui}
-button:hover{background:var(--panel-hover)}
-button[aria-pressed=true]{background:#a5e8cd;color:#153c35}
-article.completed{border-color:var(--accent)}
-@media(max-width:560px){article{padding:13px;align-items:flex-start}.actions{flex-direction:column}.prompt{font-size:16px}h2{font-size:18px;padding:14px 12px}nav{font-size:13px}}
-</style></head>
-<body><main>
-<nav><a href="samx-semester-exam.html">← Semester Exam</a><span id="progress"></span></nav>
-<h1>Workshop Technology</h1>
-<div id="list"></div>
-</main>
+<link rel="stylesheet" href="/src/ui/book.css"></head><body><main class="book"><nav class="book-nav"><b>sam<em>X</em>study</b><a href="samx-semester-exam.html">← Semester Exam</a></nav>
+<header id="book-head"><div><h1>Workshop<br>Technology</h1><small id=progress></small></div><div id=book-ring><div id=book-pct></div></div></header>
+<div class=bar><a href="#short" class=on>Short</a><a href="#long">Long</a><button id=star aria-pressed=false>★ Repeated</button></div>
+<div id=list></div></main>
 <script src="src/data/wt-questions.js"></script>
 <script src="src/features/learning/learn-ai.js?v=calm-1"></script>
 <script>
@@ -94,47 +68,5 @@ for(const [name,ids] of Object.entries(overlaps)){
   groups.get(id).push({name,refs,both:sources.has('4')&&sources.has('5')});
  }
 }
-function paint(){
- el('progress').textContent=wtQuestions.filter(x=>done.has(x.id)).length+' / '+wtQuestions.length+' practised';
- document.querySelectorAll('[data-done]').forEach(b=>{
-  const yes=done.has(b.dataset.done);
-  b.setAttribute('aria-pressed',yes);
-  b.title=yes?'Mark unpractised':'Mark practised';
-  b.closest('article').classList.toggle('completed',yes);
- });
-}
-function card(item){
- const repeated=item.refs.length>1||item.refs.some(ref=>groups.has(ref.slice(0,2)));
- return `<article>
- <div class="prompt">${repeated?'<span class="star" role="img" aria-label="Repeated">★</span>':''}${item.q}</div>
- <div class="actions">
- <button data-done="${item.id}" aria-label="Practised">✓</button>
- <button data-ai="${item.id}" title="AI Explain" aria-label="AI Explain">AI</button>
- </div></article>`;
-}
-function render(){
- el('list').innerHTML=['short','long'].map(mode=>{
-  const items=wtQuestions.filter(item=>item.mode===mode);
-  const topics=[...new Set(items.map(item=>item.topic))];
-  const short=mode==='short';
-  return `<section id="${mode}">
-   <h2>${short?'Short':'Long'} Questions
-   <a href="${short?'#long':'#short'}">${short?'Long ↓':'Short ↑'}</a></h2>
-   ${topics.map(topic=>`<h3>${topic}</h3>${items.filter(item=>item.topic===topic).map(card).join('')}`).join('')}
-  </section>`;
- }).join('');
- paint();
-}
-el('list').onclick=e=>{
- const b=e.target.closest('button');if(!b)return;
- const {done:id,ai}=b.dataset;
- if(ai){
- const item=wtQuestions.find(x=>x.id===ai);
- SamxLearnAI.open(item.q,'Workshop Technology',item.topic,'MDU Semester 1 · '+item.mode+' answer');return;
- }
- if(done.has(id))done.delete(id);else done.add(id);
- try{localStorage.setItem(storage,JSON.stringify([...done]))}catch{}
- paint();
-};
-render();
-</script></body></html>
+const questions=wtQuestions,subject='Workshop Technology';
+</script><script src="/src/ui/book.js"></script></body></html>
