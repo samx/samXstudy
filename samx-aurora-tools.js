@@ -47,15 +47,19 @@ function planner(){
 
 const tracks=[['midnight-focus','moon','Peaceful Ambient',['Soft Aurora','Quiet Night']],['frozen-serenity','snow','Gentle Rain',['Soft Rain','Window Rain']],['cozy-study-cafe','leaf','Ocean Calm',['Soft Shore','Open Sea']],['deep-study','headphones','Deep Focus',['Quiet Mind','Warm Depth']],['zen-garden','leaf','Forest Birds',['Soft Breeze','Leaf Canopy']],['cosmic-flow','star','Brown Noise',['Warm Brown','Soft Brown']],['binaural-beats','headphones','Binaural Beats',['6 Hz Difference','10 Hz Difference']]];
 const soundEngine=window.SamxFocusEngine();
-let chosen='midnight-focus',variant=0,volume=1,intensity=.5,rainMix=false,unlocked=false,preview=false,playing=false,pending=false,status='',gen=0;
-try{chosen=localStorage.getItem('samx-focus-track-v3')||'midnight-focus';variant=Number(localStorage.getItem('samx-focus-variant-v1'))===1?1:0;volume=Number(localStorage.getItem('samx-focus-volume-v2')??1);intensity=Number(localStorage.getItem('samx-focus-rain-intensity-v1')??.5);rainMix=localStorage.getItem('samx-focus-rain-mix-v1')==='true'}catch{}
+const defaultSound='zen-garden'; // Forest Birds · Soft Breeze (variant 0)
+let chosen=defaultSound,variant=0,volume=1,intensity=.5,rainMix=false,unlocked=false,preview=false,playing=false,pending=false,status='',gen=0;
+try{chosen=localStorage.getItem('samx-focus-track-v3')||defaultSound;variant=Number(localStorage.getItem('samx-focus-variant-v1'))===1?1:0;volume=Number(localStorage.getItem('samx-focus-volume-v2')??1);intensity=Number(localStorage.getItem('samx-focus-rain-intensity-v1')??.5);rainMix=localStorage.getItem('samx-focus-rain-mix-v1')==='true'}catch{}
 if(!tracks.some(x=>x[0]===chosen))chosen='off';
 volume=Number.isFinite(volume)?Math.max(0,Math.min(1,volume)):1;intensity=Number.isFinite(intensity)?Math.max(0,Math.min(1,intensity)):.5;
 soundEngine.setVolume(volume);soundEngine.setIntensity(intensity);soundEngine.setRainMix(rainMix);
 function wantMusic(){return chosen!=='off'&&unlocked&&(preview||!!S.timer.end&&S.timer.mode==='focus')}
 function saveSound(){try{localStorage.setItem('samx-focus-track-v3',chosen);localStorage.setItem('samx-focus-variant-v1',String(variant));localStorage.setItem('samx-focus-volume-v2',String(volume));localStorage.setItem('samx-focus-rain-intensity-v1',String(intensity));localStorage.setItem('samx-focus-rain-mix-v1',String(rainMix))}catch{}}
 function shutSound(){gen++;playing=false;pending=false;soundEngine.stop()}
+function selectedSoundName(){return chosen==='off'?'Sound off':tracks.find(t=>t[0]===chosen)[3][variant]}
 function musicStatus(){
+ const soundName=document.querySelector('[data-act="sxMusic"] small');
+ if(soundName&&soundName.textContent!==selectedSoundName())soundName.textContent=selectedSoundName();
  const mute=document.querySelector('[data-focus-mute]');
  if(mute){const on=chosen!=='off';mute.textContent=on?'Sound on':'Sound off';mute.setAttribute('aria-pressed',String(on))}
 
@@ -80,7 +84,7 @@ function choose(k,v=0){if(k!=='off'&&!tracks.some(x=>x[0]===k))return;shutSound(
 document.addEventListener('click',ev=>{
  if(ev.target.closest('[data-focus-mute]')){
    if(chosen==='off'){
-     chosen=tracks.some(t=>t[0]===lastSound)?lastSound:'midnight-focus';
+     chosen=tracks.some(t=>t[0]===lastSound)?lastSound:defaultSound;
      saveSound();allowSound();syncMusic();
    }else{lastSound=chosen;choose('off')}
    return;
@@ -93,7 +97,7 @@ document.addEventListener('click',ev=>{
   if(playing||pending){preview=false;unlocked=false;shutSound();musicStatus();return}
   const group=location.hash.match(/^#timer\/music\/([a-z-]+)$/)?.[1];
   if(group&&group!==chosen&&tracks.some(t=>t[0]===group)){choose(group);return}
-  if(chosen==='off'){choose('midnight-focus');return}
+  if(chosen==='off'){choose(defaultSound);return}
   preview=true;status='';allowSound();syncMusic();return
  }
  preview=false;status='';if(chosen!=='off')allowSound();queueMicrotask(syncMusic);
@@ -144,11 +148,10 @@ function timer(){
  const level='<div class="focus-level"><button type="button" data-focus-mute aria-pressed="'+(chosen!=='off')+'">'+(chosen==='off'?'Sound off':'Sound on')+'</button><input aria-label="Focus volume" data-au-volume type="range" min="0" max="100" value="'+Math.round(volume*100)+'"><output>'+Math.round(volume*100)+'%</output></div>';
  const face='<div class="nf-cardhead"><h2 class="nf-heading">'+nativeIcon('timer')+' Focus session</h2>'+button('sfZen','Focus view','small nf-fullbtn','aria-label="Open distraction-free focus view"')+'</div><div class="nf-timer-main"><div class="nf-timer-art">'+ring+'</div>'+controls+'</div>'+level;
  if(zen){
- const snow=Array.from({length:26},(_,i)=>'<i style="--x:'+((i*37.73)%100)+'%;--size:'+(2+i%4)+'px;--duration:'+(13+i%10)+'s;--delay:'+(-i*.91)+'s"></i>').join('');
- return '<section class="card nf-timer nf-full nf-minimal" data-zen-theme="'+zenTheme+'" aria-label="Focus timer"><button class="room-exit" data-act="sfZen" aria-label="Exit focus view">×</button><div id="clock" class="nf-full-clock" role="button" tabindex="0" aria-label="Exit focus view">'+fmt(remaining())+'</div></section>';
+ return '<section class="card nf-timer nf-full nf-minimal" data-zen-theme="'+zenTheme+'" aria-label="Focus timer"><div id="clock" class="nf-full-clock" role="button" tabindex="0" aria-label="Exit focus view">'+fmt(remaining())+'</div></section>';
  }
  
- const tiles='<div class="nf-presets"><h2 class="nf-heading">'+nativeIcon('star')+' Study modes</h2><div class="nf-preset-grid">'+[['pomodoro','timer','Pomodoro','25 + 5 min'],['deep','snow','Deep Focus','50 + 10 min'],['custom','settings','Custom','Set your time'],['music','music','Focus Sounds','Choose a soundscape']].map(([k,icon,name,detail],i)=>'<button class="btn nf-tile nf-tone-'+i+'" type="button" data-act="'+(k==='music'?'sxMusic':k==='custom'?'sxCustom':'sfPreset')+'" data-v="'+k+'" '+(k==='music'?'aria-label="Open focus music"':k==='custom'?'aria-pressed="'+(activePreset==='custom')+'"':'aria-pressed="'+(activePreset===k&&S.prefs.focus===presets[k][0]&&S.prefs.short===presets[k][1])+'"')+'><span class="nf-tile-icon">'+nativeIcon(icon)+'</span><span><b>'+name+'</b><small>'+detail+'</small></span></button>').join('')+'</div></div>';
+ const tiles='<div class="nf-presets"><h2 class="nf-heading">'+nativeIcon('star')+' Study modes</h2><div class="nf-preset-grid">'+[['pomodoro','timer','Pomodoro','25 + 5 min'],['deep','snow','Deep Focus','50 + 10 min'],['custom','settings','Custom','Set your time'],['music','music','Focus Sounds',selectedSoundName()]].map(([k,icon,name,detail],i)=>'<button class="btn nf-tile nf-tone-'+i+'" type="button" data-act="'+(k==='music'?'sxMusic':k==='custom'?'sxCustom':'sfPreset')+'" data-v="'+k+'" '+(k==='music'?'aria-label="Open focus music"':k==='custom'?'aria-pressed="'+(activePreset==='custom')+'"':'aria-pressed="'+(activePreset===k&&S.prefs.focus===presets[k][0]&&S.prefs.short===presets[k][1])+'"')+'><span class="nf-tile-icon">'+nativeIcon(icon)+'</span><span><b>'+name+'</b><small>'+detail+'</small></span></button>').join('')+'</div></div>';
  const tasks=S.tasks.filter(x=>!x.done&&x.pomo);
  const taskPicker=tasks.length?'<label class="nf-task-picker">Study task<select id="timer-task"><option value="">No task selected</option>'+tasks.map(x=>'<option value="'+E(x.id)+'" '+(T.task===x.id?'selected':'')+'>'+E(x.title)+'</option>').join('')+'</select></label>':'';
  const custom=location.hash==='#timer/custom'?'<section class="card nf-custom"><h2 class="nf-heading">'+nativeIcon('settings')+' Custom timer</h2><div class="two">'+[['focus','Focus minutes'],['short','Short break'],['long','Long break'],['rounds','Rounds']].map(([k,n])=>'<label>'+n+'<input type="number" data-pref="'+k+'" min="1" max="'+(k==='rounds'?10:180)+'" value="'+E(S.prefs[k])+'" inputmode="numeric"></label>').join('')+'</div>'+taskPicker+'</section>':'';

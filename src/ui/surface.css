@@ -4,7 +4,7 @@
  html[data-mode=dark]{color-scheme:dark!important;--surface:#142039;--surface-soft:#101a30;--copy:#f1f6ff;--quiet:#b8c9e7;--outline:#324767;--link:#9cc7ff;--tint:#20395e;--depth:0 5px 18px #01061630}
  html[data-mode] body:not(.sx-install-landing){text-size-adjust:100%;-webkit-text-size-adjust:100%}
  html:not([data-focus-room]) #sky-dots{background:none!important}
- :where(button,a,input,select,summary):focus-visible{outline:3px solid var(--link)!important;outline-offset:3px}
+ :where(button,a,input,select,summary):focus-visible{outline:3px solid var(--focus-ring)!important;outline-offset:3px}
  html[data-mode] body:is(.r-exams,.r-datesheet) #app>:is(h1,p,.muted,small),
  .sx-pdf-shell>:is(h2,p,.muted),.sx-pdf-shell [role=alert]{color:var(--copy)!important;text-shadow:none!important}
  .sx-pdf-shell>[data-pdf-action]:not(.sx-pdf-row){background:var(--surface)!important;color:var(--link)!important;border:1px solid var(--outline)!important}
@@ -82,7 +82,7 @@
  html[data-mode=light] .book #book-head{background:radial-gradient(ellipse at 92% 24%,#d3d8ff,transparent 65%),linear-gradient(115deg,#e3f1ff,#eef0ff)!important;border-color:#c9d8f7!important}
  html[data-mode=light] .book #book-head:before{background-image:radial-gradient(#5f71bd45 .9px,transparent 1px)!important}
  html[data-mode=light] .book #book-head :is(h1,small),html[data-mode=light] .book :is(.book-title,.prompt,.mark,.formula,.answer,.copy){color:#142849!important}
- html[data-mode=light] .book #book-ring{background:conic-gradient(#1465cc var(--p,0%),#b3c5ea 0)!important;box-shadow:0 0 0 7px #ffffff44!important}
+ html[data-mode=light] .book #book-ring{background:conic-gradient(#1465cc var(--book-percent),#b3c5ea 0)!important;box-shadow:0 0 0 7px #ffffff44!important}
  html[data-mode=light] .book #book-pct{color:#143c75!important;background:#f5f9ff!important}
  html[data-mode=light] .book .bar{background:#f3f7fff2!important}
  html[data-mode=light] .book .bar>*{background:white!important;border:1px solid #cfdcf2!important;color:#344e71!important}
@@ -184,4 +184,77 @@
  html[data-samx-app=notes][data-mode=dark] input[type=search]{color:var(--copy)!important;background:var(--surface)!important}
  .layout #greet{text-wrap:balance}
  @media(max-width:767px){.layout .welcome-copy{min-width:0;padding-block:5px}.layout .welcome-user{padding-bottom:6px!important}}
+}
+
+/* Shared touch feedback. The keyboard focus indicator stays visible. */
+@layer surface {
+ :root,*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
+ :root{--focus-ring:#7545b8;--rim:#bdb2fd;--rim-end:#8cdacc;--halo:13%;--base-a:#fff;--base-b:#f9fbff;--line-soft:#d7e1f0}
+ html[data-mode=dark]{--focus-ring:#d1baff;--rim:#897ad8;--rim-end:#499789;--halo:14%;--base-a:#18253e;--base-b:#101a2f;--line-soft:#2b3c56}
+ :is(a,button,summary,[role=button]):focus:not(:focus-visible){outline:none!important}
+ :is(a,button,summary,[role=button],input,select,textarea):focus-visible{outline-color:var(--focus-ring)!important}
+ :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n+2){
+  --rim:#63c9bb;--rim-end:#aa9be9
+ }
+ :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n){
+  --rim:#eea499;--rim-end:#b6a0f3
+ }
+ /* A two-tone edge and a soft corner glow without overlays on text or icons. */
+ :is(.layout .study-link,.layout .panel,.layout .progress,.sx-syl-page-tile,.sx-pdf-row,.nf-tile,.nf-timer:not(.nf-full),.sx-simple-music-row,.wp-card,.setting-link,.appearance,.sx-date-row,#landing .exam-tile,.book .study-card:not(.completed),html[data-samx-app=notes] #app :is(.subject,.unit,.chapter,.nr-index)):not([aria-pressed=true],.selected,.active,.completed){
+  --glint:color-mix(in srgb,var(--rim) var(--halo),transparent);
+  --edge-a:color-mix(in srgb,var(--rim) 65%,var(--line-soft));
+  --edge-b:color-mix(in srgb,var(--rim-end) 60%,var(--line-soft));
+  border:1px solid transparent!important;
+  background:
+    radial-gradient(ellipse 125px 75px at 100% 0%,var(--glint),transparent) padding-box,
+    linear-gradient(125deg,var(--base-a),var(--base-b)) padding-box,
+    linear-gradient(125deg,var(--edge-a),var(--line-soft) 28% 70%,var(--edge-b)) border-box!important;
+  box-shadow:0 5px 16px #1723420b,inset 0 1px #ffffff13!important
+ }
+ html[data-mode=dark] :is(.study-link,.panel,.nf-tile,.book .study-card,.sx-pdf-row,.sx-syl-page-tile){--halo:11%}
+ html[data-mode=light] .layout .semester-link{
+  background:radial-gradient(ellipse at 94% 0%,#cbf7ef,transparent 50%),linear-gradient(115deg,#e1e5ff,#e7ddff)!important;
+  border-color:#c5bcf1!important
+ }
+ html[data-mode=dark] .layout .semester-link{
+  background:radial-gradient(ellipse at 98% 0%,#215458,transparent 53%),linear-gradient(115deg,#26345d,#3b3060)!important;
+  border-color:#686798!important
+ }
+ .book .study-card:not(.completed){--halo:8%}
+ .book #long .study-card{--rim:#b598f5;--rim-end:#eaabbe}
+ .book #short .study-card{--rim:#5ccbbb;--rim-end:#9b91ec}
+ @media(hover:hover) and (pointer:fine){
+  :is(.study-link,.panel,.exam-tile,.sx-syl-page-tile,.nf-tile,.sx-pdf-row,.study-card,.subject,.setting-link):hover{
+   --glint:color-mix(in srgb,var(--rim) 22%,transparent)!important;
+   --edge-a:var(--rim)!important;--edge-b:var(--rim-end)!important
+  }
+ }
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-samx-motion=off]) :is(.study-link,.semester-link,.exam-tile,.nf-tile,.sx-simple-music-row,.sx-syl-page-tile,.sx-pdf-row,.setting-link,.book .study-card,.book .bar>*,.layout .pill,.nf-round,.nf-start,.book-mode,.subject,.sx-date-row,.sx-discipline-icon){
+   transition:scale .18s ease-out,transform .22s ease-out,box-shadow .2s,background-color .2s,border-color .2s!important
+  }
+  html:not([data-samx-motion=off]) :is(.study-link,.semester-link,.exam-tile,.nf-tile,.sx-simple-music-row,.sx-syl-page-tile,.sx-pdf-row,.setting-link,.book .study-card,.book .bar>*,.layout .pill,.nf-round,.nf-start,.book-mode,.subject,.sx-date-row):active{
+   scale:.979;transition-duration:70ms!important
+  }
+  html:not([data-samx-motion=off]) :is(.layout .panel,.layout .progress,.layout .semester-link,.book .book-title,.nf-theme-panel){
+   animation:surface-arrive .38s cubic-bezier(.2,.72,.25,1) backwards
+  }
+  html:not([data-samx-motion=off]) .layout .panel:nth-child(2){animation-delay:.07s}
+  html:not([data-samx-motion=off]) :is(.sx-syl-page-tile,.sx-pdf-row,.sx-date-row):hover .sx-discipline-icon{scale:1.06}
+  html:not([data-samx-motion=off]) :is(.book .bar .on,.book #star[aria-pressed=true],.sx-simple-music-row[aria-pressed=true]){animation:surface-pop .26s ease-out}
+  html:not([data-samx-motion=off]) :is(.layout .track .fill,.book #book-ring){transition:width .55s ease-out,--book-percent .5s ease-out}
+  html:not([data-samx-motion=off]) .nf-full-clock{animation:surface-arrive .4s ease-out}
+ }
+}
+@keyframes surface-arrive{from{opacity:.45;translate:0 7px}}
+@keyframes surface-pop{50%{scale:1.035}}
+@property --book-percent{syntax:"<percentage>";inherits:false;initial-value:0%}
+@layer surface{
+ #book-ring{--book-percent:var(--p,0%)}
+ html[data-mode] .nf-tile[aria-pressed=true]{
+  border:2px solid transparent!important;
+  background:linear-gradient(125deg,var(--base-a),var(--base-b)) padding-box,linear-gradient(120deg,#9b83e7,#49b99e) border-box!important;
+  box-shadow:0 3px 14px #8168d51f!important
+ }
+ html[data-mode=dark] .book #book-ring{background:conic-gradient(#96eed2 var(--book-percent),#ffffff29 0)!important}
 }

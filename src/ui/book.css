@@ -32,7 +32,7 @@ html[data-revision] body{background:#090b11!important;color:#f2f5ff;font:15px sy
 @keyframes check-in{50%{transform:scale(1.18)}}
 @keyframes book-in{from{opacity:0;transform:translateY(7px)}}
 @media(prefers-reduced-motion:no-preference){
- #book-head,.study-card,#landing .exam-tile{animation:book-in .32s ease-out both!important}
+ #book-head,#landing .exam-tile{animation:book-in .32s ease-out both!important}
  html{scroll-behavior:smooth}
 }
 @media(hover:hover){.book .study-card:hover{border-color:#7faaff77;transform:translateY(-2px)}}

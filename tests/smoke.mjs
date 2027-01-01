@@ -78,7 +78,15 @@ async function run(label, viewport, mobile) {
     }
     if(!mobile){assert.equal(await page.locator('#sx-five-top').isVisible(),false,'Current clean header hides legacy navigation');}
     await page.locator('.nf-presets .nf-tile').first().waitFor({state:'visible'});
-    await page.locator('[data-act="sxMusic"]').click();
+    const sounds=page.locator('[data-act="sxMusic"]');
+    assert.match(await sounds.innerText(),/Soft Breeze/);
+    assert.equal(await sounds.evaluate(el=>getComputedStyle(el).webkitTapHighlightColor),'rgba(0, 0, 0, 0)');
+    await page.locator('[data-act="sfZen"]').click();
+    await page.locator('[data-act="sfZenPick"][data-v="aurora"]').click();
+    await page.locator('.nf-full-clock').waitFor({state:'visible'});
+    assert.equal(await page.locator('.room-exit').count(),0);
+    await page.locator('.nf-full-clock').click();
+    await sounds.click();
     await page.waitForFunction(()=>location.hash==='#timer/music');
     await page.locator('[data-au-sound="midnight-focus"]').click();
     await page.waitForFunction(()=>location.hash==='#timer/music/midnight-focus');

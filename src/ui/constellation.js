@@ -11,7 +11,27 @@
  const reduce=matchMedia('(prefers-reduced-motion:reduce)');
  let active=true,frame=0,w=0,h=0,stars=[],phase=0,last=0,range=140;
  let pointer=null;
- const moving=()=>!reduce.matches&&root.dataset.samxMotion!=='off';
+ const moving=()=>!reduce.matches&&root.dataset.samxMotion!=='off'&&host.dataset.sxGlobalMotion!=='off';
+ // Stagger only the visible tiles on navigation, never on timer ticks or edits.
+ let entryFrame;
+ function reveal(){
+  cancelAnimationFrame(entryFrame);
+  entryFrame=requestAnimationFrame(()=>{
+   if(!moving()||root.dataset.focusRoom||document.hidden)return;
+   const tiles=document.querySelectorAll('#app :is(.wp-card,.sx-syl-page-tile,.sx-date-row,.nf-tile,.sx-simple-music-row,.setting-link,.sx-pdf-row,.subject,.unit),.book .study-card');
+   let order=0;
+   for(const tile of tiles){
+    const rect=tile.getBoundingClientRect();
+    if(!rect.height||rect.bottom<0||rect.top>=innerHeight)continue;
+    tile.animate?.([{opacity:.46,translate:'0 8px'},{opacity:1,translate:'0 0'}],{
+     duration:310,delay:order*32,easing:'cubic-bezier(.22,.75,.28,1)',fill:'backwards'
+    });
+    if(++order===8)break;
+   }
+  });
+ }
+ addEventListener('hashchange',reveal);
+ addEventListener('pageshow',reveal);
  function aim(e){
   if(!moving())return;
   pointer={x:e.clientX,y:e.clientY,time:performance.now(),touch:e.pointerType!=='mouse'};
@@ -94,7 +114,7 @@
  }
  new IntersectionObserver(([entry])=>{active=entry.isIntersecting;sync()}).observe(canvas);
  const observer=new MutationObserver(sync);
- const opts={attributes:true,attributeFilter:['data-mode','data-focus-room','data-samx-motion','data-theme','data-aurora-visible','data-sx-workspace']};
+ const opts={attributes:true,attributeFilter:['data-mode','data-focus-room','data-samx-motion','data-sx-global-motion','data-theme','data-aurora-visible','data-sx-workspace']};
  observer.observe(host,opts);
  if(host!==root)observer.observe(root,opts);
  addEventListener('storage',e=>{if(e.key==='samx-motion')root.dataset.samxMotion=e.newValue||'on'});
