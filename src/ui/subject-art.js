@@ -1,6 +1,11 @@
 /* Shared discipline marks, consistent between profile, syllabus and notes. */
 (()=>{'use strict';
 const marks={
+ 'Workshop':['#2064ce','#88cdff','<path d="M21 7a6 6 0 0 1-7.5 7.3L7 21a2.8 2.8 0 0 1-4-4l6.7-6.5A6 6 0 0 1 17 3l-4 4 4 4Z" fill="currentColor" fill-opacity=".16"/><circle cx="5.5" cy="18.5" r=".85" fill="currentColor" stroke="none"/><path d="M4.5 3v4m-2-2h4"/>'],
+ 'Circuits':['#b64b12','#ffbc50','<path d="M13.5 2 6 13h5l-.6 9L18 11h-5z" fill="currentColor" fill-opacity=".3"/><path d="M3 8V5h3m12 14h3v-3"/><circle cx="3" cy="9" r="1.2"/><circle cx="21" cy="15" r="1.2"/>'],
+ 'Calculus':['#643ec9','#bc9eff','<path d="M12 4H4l5.5 8L4 20h8" stroke-width="2.2"/><path d="m13.5 10 6 6m0-6-6 6M17 4q0-2 2-2t1 3l-3 2h4" stroke-width="1.5"/>'],
+ 'Algorithms':['#b23476','#fa9acd','<path d="M12 8v4H5v4m7-4h7v4"/><g fill="currentColor" fill-opacity=".25"><rect x="9" y="2" width="6" height="6" rx="2"/><rect x="2" y="16" width="6" height="6" rx="2"/><rect x="16" y="16" width="6" height="6" rx="2"/></g>'],
+ 'Lab':['#007966','#63d9c4','<path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0t5 0"/><path d="M7 15q2-2 5 0t5 0l3 5H4z" stroke="none" fill="currentColor" opacity=".45"/><circle cx="18.5" cy="6.5" r="1.3"/><path d="M5 8v3M3.5 9.5h3"/>'],
  'Mathematics':['#5042c7','#e8ddff','<path d="M4 7h6M7 4v6m7-3h6M5 15l4 4m0-4-4 4m9-4h6m-6 4h6"/>'],
  'Physics':['#376cb2','#d9ebff','<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>'],
  'Chemistry':['#00776a','#c9f3eb','<path d="M9 3h6m-5 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15q2-2 5 0t5 0"/><path d="M8 16h8l3 4H5z" fill="currentColor" opacity=".35" stroke="none"/>'],
@@ -26,7 +31,7 @@ const marks={
  'Sociology':['#5874ad','#e4ebff','<circle cx="12" cy="5" r="3"/><circle cx="4" cy="17" r="3"/><circle cx="20" cy="17" r="3"/><path d="m10 8-4 6m8-6 4 6M7 17h10"/>'],
  'Environment':['#34826b','#d9f4e6','<circle cx="12" cy="12" r="9"/><path d="M5 15c5-1 7-8 13-8-1 8-6 11-13 8Zm1 2 9-7"/>']
 };
-const mdu={maths1:'Mathematics',maths2:'Mathematics',physics:'Physics',chem:'Chemistry',beee:'Electrical',wt:'Engineering',uhv:'Values',pps:'Computer Science',dsa:'Computer Science',iot:'IoT',english:'English'};
-function icon(id){const title=window.SYLLABUS?.subjects?.[id]?.[0]||'';const group=id==='ku_vac'?'Environment':window.SYLLABUS?.universities?.kumaun?.papers?.[id]?.discipline||mdu[id]||(/math/i.test(title)?'Mathematics':/comput|program|data structure/i.test(title)?'Computer Science':'English');const [ink,bg,draw]=marks[group]||marks.English;return '<span class="sx-discipline-icon" aria-hidden="true" style="--disc-ink:'+ink+';--disc-bg:'+bg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg></span>'}
+const mdu={maths1:'Calculus',maths2:'Mathematics',physics:'Physics',chem:'Lab',beee:'Circuits',wt:'Workshop',uhv:'Values',pps:'Computer Science',dsa:'Algorithms',iot:'IoT',english:'English'};
+function icon(id){const title=window.SYLLABUS?.subjects?.[id]?.[0]||'';const group=id==='ku_vac'?'Environment':window.SYLLABUS?.universities?.kumaun?.papers?.[id]?.discipline||mdu[id]||(/math/i.test(title)?'Mathematics':/comput|program|data structure/i.test(title)?'Computer Science':'English');const [ink,bg,draw]=marks[group]||marks.English;return '<span class="sx-discipline-icon" data-mark="'+group+'" aria-hidden="true" style="--disc-ink:'+ink+';--disc-bg:'+bg+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+draw+'</svg></span>'}
 window.SamXSubjectArt={icon};
 })();

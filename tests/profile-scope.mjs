@@ -103,7 +103,12 @@ for(const viewport of [{width:1280,height:850},{width:390,height:844}]){
  await page.goto(base+'/samx-semester-exam.html',{waitUntil:'domcontentloaded'});
  assert.equal(await page.locator('[data-exam-subject="dsa"]').isVisible(),true);
  assert.equal(await page.locator('.maths-group').isVisible(),true);
- assert.ok((await page.locator('[data-exam-subject="dsa"]').boundingBox()).y<(await page.locator('.maths-group').boundingBox()).y);
+ await page.locator("#landing").evaluate(async el=>{await Promise.allSettled(el.getAnimations({subtree:true}).filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished))});
+ const dsa=await page.locator('[data-exam-subject="dsa"]').boundingBox();
+ const maths=await page.locator('.maths-group .exam-tile').boundingBox();
+ assert.ok(dsa.y<maths.y||(dsa.y===maths.y&&dsa.x<maths.x));
+ assert.deepEqual(await page.locator('#landing .exam-tile h2').allTextContents().then(labels=>labels.sort()),['BEEE','Chem','DSA','Maths I','WT']);
+ assert.equal(await page.locator('#landing .subject-art svg').count(),5);
  assert.equal(await page.locator('#count-grid').isVisible(),false);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(errors,[]);

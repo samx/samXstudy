@@ -189,26 +189,27 @@
 /* Shared touch feedback. The keyboard focus indicator stays visible. */
 @layer surface {
  :root,*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
- :root{--focus-ring:#7545b8;--rim:#bdb2fd;--rim-end:#8cdacc;--halo:13%;--base-a:#fff;--base-b:#f9fbff;--line-soft:#d7e1f0}
+ :root{--focus-ring:#7545b8;--rim:#a895ee;--rim-end:#8bbce8;--halo:11%;--base-a:#fff;--base-b:#f9fbff;--line-soft:#d7e1f0}
  html[data-mode=dark]{--focus-ring:#d1baff;--rim:#897ad8;--rim-end:#499789;--halo:14%;--base-a:#18253e;--base-b:#101a2f;--line-soft:#2b3c56}
  :is(a,button,summary,[role=button]):focus:not(:focus-visible){outline:none!important}
  :is(a,button,summary,[role=button],input,select,textarea):focus-visible{outline-color:var(--focus-ring)!important}
  :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n+2){
-  --rim:#63c9bb;--rim-end:#aa9be9
+  --rim:#49b9ad;--rim-end:#8ab8e4
  }
  :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n){
-  --rim:#eea499;--rim-end:#b6a0f3
+  --rim:#e59884;--rim-end:#d2a2de
  }
  /* A two-tone edge and a soft corner glow without overlays on text or icons. */
  :is(.layout .study-link,.layout .panel,.layout .progress,.sx-syl-page-tile,.sx-pdf-row,.nf-tile,.nf-timer:not(.nf-full),.sx-simple-music-row,.wp-card,.setting-link,.appearance,.sx-date-row,#landing .exam-tile,.book .study-card:not(.completed),html[data-samx-app=notes] #app :is(.subject,.unit,.chapter,.nr-index)):not([aria-pressed=true],.selected,.active,.completed){
   --glint:color-mix(in srgb,var(--rim) var(--halo),transparent);
-  --edge-a:color-mix(in srgb,var(--rim) 65%,var(--line-soft));
-  --edge-b:color-mix(in srgb,var(--rim-end) 60%,var(--line-soft));
+  --edge-a:color-mix(in srgb,var(--rim) 55%,var(--line-soft));
+  --edge-b:color-mix(in srgb,var(--rim-end) 48%,var(--line-soft));
   border:1px solid transparent!important;
   background:
-    radial-gradient(ellipse 125px 75px at 100% 0%,var(--glint),transparent) padding-box,
+    radial-gradient(ellipse 138px 92px at 100% 0%,var(--glint),transparent) padding-box,
+    radial-gradient(ellipse 90px 62px at 0% 100%,color-mix(in srgb,var(--rim-end) 6%,transparent),transparent) padding-box,
     linear-gradient(125deg,var(--base-a),var(--base-b)) padding-box,
-    linear-gradient(125deg,var(--edge-a),var(--line-soft) 28% 70%,var(--edge-b)) border-box!important;
+    linear-gradient(135deg,var(--line-soft) 4%,var(--edge-a) 43%,var(--edge-b) 62%,var(--line-soft) 96%) border-box!important;
   box-shadow:0 5px 16px #1723420b,inset 0 1px #ffffff13!important
  }
  html[data-mode=dark] :is(.study-link,.panel,.nf-tile,.book .study-card,.sx-pdf-row,.sx-syl-page-tile){--halo:11%}
@@ -257,4 +258,51 @@
   box-shadow:0 3px 14px #8168d51f!important
  }
  html[data-mode=dark] .book #book-ring{background:conic-gradient(#96eed2 var(--book-percent),#ffffff29 0)!important}
+}
+
+@layer surface {
+ /* Shared enamel badges for the subject list, notes and dashboard. */
+ html body .sx-discipline-icon[data-mark]{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--disc-ink),white 22%),var(--disc-ink) 80%)!important;
+  color:white!important;border:1px solid #ffffff35!important;
+  box-shadow:inset 0 1px 2px #ffffff5c,0 3px 7px color-mix(in srgb,var(--disc-ink) 19%,transparent)!important;
+  transform:none!important
+ }
+ .sx-discipline-icon[data-mark] svg{stroke:currentColor!important;color:white!important;filter:none!important}
+ #landing{
+  max-width:840px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  padding:clamp(14px,4vw,26px)!important;gap:clamp(12px,2.8vw,20px)!important
+ }
+ #landing .landing-title{letter-spacing:-.04em!important;padding:8px 0 12px!important}
+ #landing .maths-group:not([hidden]),#landing .landing-grid{opacity:1!important;filter:none!important;align-content:stretch!important}
+ #landing a.exam-tile[data-mark-id]:not([hidden]){
+  --rim:var(--subject);--halo:12%;--rim-end:var(--shine);
+  --line-soft:color-mix(in srgb,var(--subject) 12%,var(--base-a));
+  --edge-a:color-mix(in srgb,var(--subject) 38%,var(--base-a));
+  --edge-b:color-mix(in srgb,var(--shine) 64%,var(--base-a));
+  position:relative;isolation:isolate;overflow:hidden!important;
+  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
+  flex-direction:column!important;gap:20px!important;
+  padding:clamp(15px,4.4vw,26px)!important;min-height:clamp(132px,37vw,180px)!important;
+  border-radius:clamp(19px,4.9vw,26px)!important;
+  text-decoration:none;filter:none!important;opacity:1!important;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--subject) 8%,transparent),inset 0 1px #fff2!important
+ }
+ html[data-mode=dark] #landing a.exam-tile[data-mark-id]{--rim:var(--shine);--halo:14%;--edge-a:color-mix(in srgb,var(--shine) 42%,#13223b);--edge-b:color-mix(in srgb,var(--subject) 42%,#13223b)}
+ #landing a.exam-tile[data-mark-id] h2{font:750 clamp(20px,5.5vw,28px)/1.12 system-ui!important;letter-spacing:-.035em!important;color:var(--copy)!important;margin:0!important}
+ #landing .subject-art{display:flex}
+ #landing .subject-art .sx-discipline-icon{display:grid!important;place-items:center;width:clamp(46px,13vw,62px)!important;aspect-ratio:1;height:auto!important;border-radius:31%!important;background:linear-gradient(140deg,color-mix(in srgb,var(--shine) 78%,var(--subject)) -20%,var(--subject) 78%)!important}
+ #landing .subject-art svg{width:64%!important;height:64%!important;fill:none}
+ #landing .subject-arrow{position:absolute;top:clamp(17px,5vw,28px);right:clamp(15px,4vw,25px);width:20px;height:20px;stroke:var(--quiet);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ #landing .subject-echo{position:absolute;z-index:-1;bottom:-17%;right:-13%;width:64%;opacity:.075;color:var(--subject);rotate:-14deg;pointer-events:none}
+ html[data-mode=dark] #landing .subject-echo{color:var(--shine);opacity:.095}
+ @media(min-width:760px){
+  #landing:has(>[data-exam-subject]:nth-child(5 of [data-exam-subject]:not([hidden]))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ }
+ @media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not([data-samx-motion=off]) #landing :is(.subject-arrow,.subject-echo,.subject-art){transition:translate .23s,scale .26s,rotate .28s}
+  html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-arrow{translate:2px -2px}
+  html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-echo{rotate:-5deg;scale:1.1}
+  html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-art{scale:1.06}
+ }
 }

@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2027-01-01-glow-1";
+const CACHE = "samx-release-2027-01-01-prism-1";
 const FILES = [
   "src/ui/surface.css","src/ui/reader-theme.js",
   "src/ui/book.css","src/ui/book.js","src/ui/book-units.js","samx-beee.html",

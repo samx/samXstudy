@@ -17,20 +17,54 @@
  body::before,body::after{display:none!important}
  #sky-dots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;background:radial-gradient(circle,#4880bc35 .8px,transparent 1px) 0 0/19px 19px}
  </style><script defer src="/src/ui/constellation.js?v=orbit-2"></script><link rel="stylesheet" href="/src/ui/revision.css"><link rel="stylesheet" href="/src/ui/book.css"></head><body>
-<header class="topbar"><div class="top-inner"><a class="brand" href="/#home" target="_top">← Home</a><span class="top-section">Semester Exam</span><div class="top-actions"><a id="back" class="pill-button" href="#" hidden>← Maths-I</a><button id="theme" class="icon-button" type="button" aria-label="Toggle theme" aria-pressed="false">☀</button></div></div></header>
+<header class="topbar"><div class="top-inner"><a class="brand" href="/#home" target="_top">← Home</a><div class="top-actions"><a id="back" class="pill-button" href="#" hidden>← Maths-I</a><button id="theme" class="icon-button" type="button" aria-label="Toggle theme" aria-pressed="false">☀</button></div></div></header>
 <main>
 <section class="landing" id="landing" aria-label="Semester Exam">
 <h1 class="landing-title">Semester Exam</h1>
-<a class="exam-tile dsa-entry" data-exam-subject="beee" href="samx-beee.html"><div class="exam-row"><span class="round-icon" aria-hidden="true">ϟ</span><span class="exam-status">Topic-wise</span></div><h2>Basic Electrical &amp; Electronics Engineering (BEEE)</h2><p>Short &amp; Long Questions</p><div class="open-revision">Explore topics <span class="arrow-circle">›</span></div></a><a class="exam-tile dsa-entry" data-exam-subject="wt" href="samx-wt.html"><div class="exam-row"><span class="round-icon" aria-hidden="true">⚙</span><span class="exam-status">Topic-wise</span></div><h2>Workshop Technology (WT)</h2><p>Short &amp; Long Questions</p><div class="open-revision">Explore topics <span class="arrow-circle">›</span></div></a>
-<a class="exam-tile dsa-entry" data-exam-subject="dsa" href="samx-dsa.html" aria-label="Open DSA syllabus and unit-wise model questions"><div class="exam-row"><span class="round-icon" aria-hidden="true">⌘</span><span class="exam-status">Semester III</span></div><h2>DSA</h2><p>Data Structures and Algorithms · 4 units · 53 practice questions</p><div class="open-revision"><span>Open syllabus &amp; questions</span><span class="arrow-circle" aria-hidden="true">→</span></div></a>
+<a class="exam-tile dsa-entry" data-exam-subject="beee" href="samx-beee.html" aria-label="BEEE — Basic Electrical and Electronics Engineering" data-mark-id="beee">
+ <span class="subject-art" aria-hidden="true"></span>
+ <h2>BEEE</h2>
+ <svg class="subject-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a><a class="exam-tile dsa-entry" data-exam-subject="wt" href="samx-wt.html" aria-label="WT — Workshop Technology" data-mark-id="wt">
+ <span class="subject-art" aria-hidden="true"></span>
+ <h2>WT</h2>
+ <svg class="subject-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+<a class="exam-tile dsa-entry" data-exam-subject="dsa" href="samx-dsa.html" aria-label="DSA — Data Structures and Algorithms" data-mark-id="dsa">
+ <span class="subject-art" aria-hidden="true"></span>
+ <h2>DSA</h2>
+ <svg class="subject-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
 
 <section class="maths-group" data-exam-subject="maths1"><div class="landing-grid">
-<a class="exam-tile" href="#revision" aria-label="Open Mathematics-I PYQ revision"><div class="exam-row"><span class="round-icon" aria-hidden="true">∑</span><span class="exam-status"><span class="dot" aria-hidden="true"></span><span data-exam-status>Exam tomorrow</span></span></div><h2>Mathematics-I</h2><p>47 PYQs · 4 units · Answer key</p><div class="open-revision"><span>Open revision</span><span class="arrow-circle" aria-hidden="true">›</span></div></a>
+<a class="exam-tile" href="#revision" aria-label="Maths I — Mathematics I" data-mark-id="maths1">
+ <span class="subject-art" aria-hidden="true"></span>
+ <h2>Maths I</h2>
+ <svg class="subject-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
 <section class="countdown glass" aria-label="Countdown until Mathematics-I exam"><span class="eyebrow" id="count-label">EXAM COUNTDOWN</span><h2 id="count-heading">22 Dec · 2:00 PM IST</h2><p id="count-sub">Exam: 2 PM – 5 PM</p><div class="count-grid" id="count-grid"><div class="count-cell"><strong id="hours">--</strong><span>Hours</span></div><div class="count-cell"><strong id="minutes">--</strong><span>Minutes</span></div><div class="count-cell"><strong id="seconds">--</strong><span>Seconds</span></div></div></section>
 </div>
 <div class="mini-progress glass"><span><strong data-progress-text>0 / 47</strong> practised</span><div class="meter" role="progressbar" aria-label="Practised questions" aria-valuemin="0" aria-valuemax="47" aria-valuenow="0" data-meter><span></span></div></div>
-</section><a class="exam-tile dsa-entry" data-chem data-exam-subject="chem" href="samx-chemistry.html"><div class="exam-row"><span class="round-icon" aria-hidden="true">⚗</span><span class="exam-status" id="chem-days"></span></div><h2>Engineering Chemistry</h2><p>25BSC-CH-101H · 4 units · 30 questions</p><div class="open-revision"><span>Open questions</span><span class="arrow-circle" aria-hidden="true">›</span></div></a>
-<script>(()=>{const d=Math.round((Date.UTC(2026,11,31)-Date.parse(new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})))/864e5);document.getElementById('chem-days').textContent=d>1?d+' days left':d===1?'Tomorrow':d===0?'Today':'Exam over'})()</script>
+</section><a class="exam-tile dsa-entry" data-chem data-exam-subject="chem" href="samx-chemistry.html" aria-label="Chem — Engineering Chemistry" data-mark-id="chem">
+ <span class="subject-art" aria-hidden="true"></span>
+ <h2>Chem</h2>
+ <svg class="subject-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+</a>
+<script src="/src/ui/subject-art.js?v=orbit-2"></script>
+<script>
+for(const link of document.querySelectorAll('[data-mark-id]')){
+ const art=link.querySelector('.subject-art');
+ art.innerHTML=SamXSubjectArt.icon(link.dataset.markId);
+ const badge=art.firstElementChild;
+ const accent=badge.style.getPropertyValue('--disc-ink');
+ link.style.setProperty('--subject',accent);
+ link.style.setProperty('--shine',badge.style.getPropertyValue('--disc-bg'));
+ const echo=badge.firstElementChild.cloneNode(true);
+ echo.classList.add('subject-echo');
+ echo.setAttribute('aria-hidden','true');
+ link.append(echo);
+}
+</script>
 <style>.maths-group .countdown,.maths-group .mini-progress{display:none!important}.maths-group .landing-grid{grid-template-columns:1fr!important}</style>
 <section class="exam-empty glass" id="scope-empty" hidden><h2>No exam revision available yet</h2><p>Content for your selected university, course and semester will appear here.</p><a class="pill-button" href="/#setup">Change profile</a></section>
 
