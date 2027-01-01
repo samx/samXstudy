@@ -37,7 +37,7 @@ h2{font-size:21px;margin:28px 0 14px}
 summary{cursor:pointer;margin-top:12px}
 #status{margin-top:18px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}#topics{grid-template-columns:1fr 1fr}#topics button{font-size:14px;padding:11px}button,select,a{font-size:13px;padding:10px}nav{font-size:13px}}
-</style></head>
+article summary{cursor:pointer;padding:6px 0}article details b{color:var(--ink)}article details p{line-height:1.6}</style></head>
 <body><main>
 <nav><a href="samx-semester-exam.html">← Semester Exam</a><strong id="progress"></strong></nav>
 <header><small>MDU · SEMESTER 1 &nbsp; / &nbsp; 25ESC-ME-102-H</small>
@@ -49,7 +49,7 @@ summary{cursor:pointer;margin-top:12px}
 <button id="stars" aria-pressed="false">★ Repeated</button>
 </div>
 <details><summary>How repeats are counted · WT-1.pdf</summary>
-<p class="meta">★ marks a shared question or subpart across distinct papers, including short and long variants. ★★ marks a repeat in both solved exams. Counts include all five papers. Topic bars compare appearances within the current filters. Matching prompts share one practice tile.</p>
+<p class="meta">★ marks a shared question or subpart across distinct papers, including short and long variants. ★★ marks a repeat in both solved exams. Open a star to see matching subparts across all five papers. Topic bars compare appearances within the current filters. Matching prompts share one practice tile.</p>
 <p class="meta">Questions are lightly edited for clarity. Page numbers refer to the PDF. Model I Q1(d–e) and Model II Q8 are missing from the readable prompts. Duplicate scans count once.</p></details></header>
 <h2>Topic analysis</h2><div id="topics"></div>
 <div id="status" class="meta" role="status"></div><div id="list"></div>
@@ -62,13 +62,55 @@ const papers=['','Model I','Model II','Model III','Dec 2025','May 2026'];
 const storage='samx-wt-done-v1';
 let mode='short',topic='',stars=false,done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+// Paper number + question or Q1 letter, independent of scan order.
+const overlaps={
+  "Manufacturing definition": "3a 5a",
+  "Process classification": "1a 3a",
+  "Accident types": "3b 22 42 52",
+  "Accident causes": "13 22 33 42 52",
+  "Safety methods": "3c 22 33 53",
+  "Importance of safety": "22 53",
+  "Layout objectives": "2a 12",
+  "Layout types and benefits": "23 32 43",
+  "Layout definition": "12 43",
+  "Hot working": "2b 3f 5c 15 35 44",
+  "Metal classification": "4b 25 34",
+  "Punching and blanking": "4c 24 54",
+  "Timber advantages": "2c 25 45 55",
+  "Timber types and defects": "45 55",
+  "Fitting tools": "25 34",
+  "Pattern allowances": "2d 5e",
+  "Moulding sand properties": "2e 26 56",
+  "Pattern definition": "4e 57",
+  "Pattern types": "26 36 57",
+  "Casting steps": "26 36 46 56",
+  "Casting defects and remedies": "26 46 57",
+  "Gating system": "26 47",
+  "Shaper and planer": "17 27",
+  "Welding defects": "1f 29 38 49 59",
+  "Welding classification": "38 49",
+  "Soldering": "4f 29",
+  "Resistance welding principle": "5f 18",
+  "TIG process": "19 29 39",
+  "Arc welding principle": "29 39 48 58",
+  "TIG vs MIG": "48 58"
+};
 const groups=new Map();
+const byRef=new Map();
 for(const item of wtQuestions){
  item.id=item.refs[0].slice(0,2);
  item.mode=/[a-f]/.test(item.id)?'short':'long';
- if(item.key==='-')continue;
- if(!groups.has(item.key))groups.set(item.key,new Set());
- for(const ref of item.refs)groups.get(item.key).add(ref[0]);
+ for(const ref of item.refs)byRef.set(ref.slice(0,2),ref);
+}
+for(const [name,ids] of Object.entries(overlaps)){
+ const refs=ids.split(' ').map(id=>byRef.get(id)).filter(Boolean);
+ const sources=new Set(refs.map(r=>r[0]));
+ if(sources.size<2)continue;
+ for(const ref of refs){
+  const id=ref.slice(0,2);
+  if(!groups.has(id))groups.set(id,[]);
+  groups.get(id).push({name,refs,both:sources.has('4')&&sources.has('5')});
+ }
 }
 function paint(){
  el('progress').textContent=wtQuestions.filter(x=>done.has(x.id)).length+' / '+wtQuestions.length+' practised';
@@ -84,16 +126,17 @@ function citation(ref){
  return papers[ref[0]]+' · Q'+(/[a-f]/.test(n)?'1('+n+')':n)+' · p. '+ref.slice(2);
 }
 function card(item){
- const group=groups.get(item.key);
- const label=group?(group.has('4')&&group.has('5')?'★★ Both exams':'★ Repeated')+' · '+group.size+' papers':'';
+ const matches=groups.get(item.id)||[];
+ const label=matches.some(m=>m.both)?'★★ Both exams':'★ Repeated';
+ const evidence=matches.map(m=>'<p class="meta"><b>'+m.name+'</b><br>'+m.refs.map(citation).join('<br>')+'</p>').join('');
  return `<article class="question"><div class="meta">${item.show.map(citation).join('<br>')}</div>
- ${label?'<div class="star">'+label+'</div>':''}
+ ${evidence?'<details><summary class="star">'+label+' · View matches</summary>'+evidence+'</details>':''}
  <div class="prompt">${item.q}</div>
  <div class="row q-actions"><button data-done="${item.id}"></button><button data-ai="${item.id}">✦ AI Explain</button></div></article>`;
 }
 function render(){
  const source=el('source').value;
- const rows=wtQuestions.filter(x=>x.mode===mode&&(!stars||groups.has(x.key))).map(x=>({...x,
+ const rows=wtQuestions.filter(x=>x.mode===mode&&(!stars||groups.has(x.id))).map(x=>({...x,
  show:x.refs.filter(r=>source==='all'||(source==='exam')===(+r[0]>3))})).filter(x=>x.show.length);
  const names=[...new Set(rows.map(x=>x.topic))];
  const select=name=>rows.filter(x=>!name||x.topic===name);
