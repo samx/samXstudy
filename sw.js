@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2027-01-02-paper-1";
+const CACHE = "samx-release-2027-01-02-orchard-1";
 const FILES = [
   "src/ui/surface.css","src/ui/reader-theme.js",
   "src/ui/book.css","src/ui/book.js","src/ui/book-units.js","samx-beee.html",
@@ -170,11 +170,7 @@ self.addEventListener("fetch", event => {
   const fresh = url.pathname === "/samx-wordmark.svg" || request.mode === "navigate" || ["document","iframe","script","style"].includes(request.destination) || /\.(html|js|mjs|css|json)$/i.test(url.pathname);
   event.respondWith((async () => {
     const cache = await caches.open(shell?CACHE:RUNTIME_CACHE);
-    // Release-scoped precached versioned JS/CSS can be reused without a network round trip.
-    if (shell && url.searchParams.has('v') && /\.(?:js|css)$/.test(url.pathname)) {
-      const cached = await cache.match(request);
-      if (cached) return cached;
-    }
+    // Query labels are reused across releases. Revalidate scripts and CSS before offline fallback.
     try {
       const response = await fetch(request, fresh ? {cache:"no-cache"} : {});
       if (response.ok && !response.redirected && response.type !== "opaque") {

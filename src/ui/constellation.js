@@ -31,7 +31,7 @@
   });
  }
  addEventListener('hashchange',reveal);
- addEventListener('pageshow',reveal);
+ addEventListener('pageshow',e=>{if(!e.persisted)reveal()});
  // Move the tile highlight locally; never add a screen-wide tap overlay.
  const surfaces='.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.study-card,.sx-pdf-row,.setting-link,.wp-card,.subject';
  let lit=null,lightFrame=0;
@@ -60,6 +60,7 @@
   if(!moving())return;
   pointer={x:e.clientX,y:e.clientY,time:performance.now(),touch:e.pointerType!=='mouse'};
  }
+ addEventListener('pointercancel',()=>{pointer=null},{passive:true});
  addEventListener('pointerdown',aim,{passive:true});
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e)},{passive:true});
  document.addEventListener('pointerleave',()=>{if(!pointer?.touch)pointer=null});
@@ -74,16 +75,20 @@
   cancelAnimationFrame(frame);last=0;paint(performance.now());
  }
  function resize(){
-  const width=innerWidth,height=innerHeight;
+  // Keep a fixed pixel field while mobile toolbar/keyboard changes clip the viewport.
+  const width=innerWidth, height=width===w?Math.max(h,innerHeight):innerHeight;
+  if(!width||!height)return;
   if(width===w&&height===h)return;
+  const sameWidth=w===width;
   w=width;h=height;
+  canvas.style.setProperty('height',h+'px','important');
   const scale=Math.min(devicePixelRatio||1,1.5);
   canvas.width=w*scale;canvas.height=h*scale;ctx.setTransform(scale,0,0,scale,0,0);
-  // Normalised positions stay stable as the mobile address bar changes height.
+  if(!sameWidth)stars.length=0;
   const n=Math.min(175,Math.ceil(w*h/6800));
   range=Math.max(112,Math.min(184,Math.sqrt(w*h/Math.max(1,n))*1.68));
   if(stars.length>n)stars.length=n;
-  while(stars.length<n)stars.push({u:Math.random(),v:Math.random(),r:Math.random()*Math.PI*2,s:.55+Math.random()*.85});
+  while(stars.length<n)stars.push({u:Math.random(),y0:Math.random()*h,r:Math.random()*Math.PI*2,s:.55+Math.random()*.85});
   sync();
  }
  function paint(now){
@@ -94,7 +99,7 @@
   if(last&&animate)phase+=Math.min(60,now-last)*.00038;
   last=now;
   const dark=!!root.dataset.focusRoom||root.dataset.mode==='dark';
-  const colors=dark?['#72caff','#aaa2ff','#87e6db']:['#2e67b5','#705fc0','#287ea3'];
+  const colors=dark?['#72caff','#aaa2ff','#87e6db']:['#14686b','#ad536e','#527340'];
   ctx.clearRect(0,0,w,h);
   ctx.lineWidth=.85;
   const age=pointer?now-pointer.time:0;
@@ -102,7 +107,7 @@
   const cells=new Map(),stride=Math.ceil(w/range)+5;
   for(let i=0;i<stars.length;i++){
    const a=stars[i],t=phase*a.s+a.r;
-   let x=a.u*w+23*Math.cos(t),y=a.v*h+28*Math.sin(t*.84+a.r);
+   let x=a.u*w+23*Math.cos(t),y=a.y0+28*Math.sin(t*.84+a.r);
    const near=pointer?Math.max(0,1-Math.hypot(x-pointer.x,y-pointer.y)/160)*(pointer.touch?1-age/1050:1):0;
    if(near){x+=(pointer.x-x)*near*.14;y+=(pointer.y-y)*near*.14}
    a.x=x;a.y=y;

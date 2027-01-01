@@ -3,11 +3,17 @@
 const root=document.documentElement,study=location.origin;
 const defs={notes:{origin:study,path:'/notes/',initial:'#notes',title:'SamX Notes'}};
 const frames=new Map();let current='',lastKey='';
-const style=document.createElement('style');style.textContent='#sx-workspace{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:2147483100;background:#242b75}#sx-workspace[hidden],#sx-workspace iframe[hidden]{display:none!important}#sx-workspace iframe{border:0;display:block;width:100%;height:100%;background:#242b75}html[data-sx-workspace]:has(#sx-workspace:not([hidden])) body{overflow:hidden!important}html[data-sx-workspace]:has(#sx-workspace:not([hidden])) body>:not(#sx-workspace):not(#sx-full-exit):not(script):not(style):not(link){visibility:hidden!important;pointer-events:none!important}';
+const style=document.createElement('style');style.textContent='#sx-workspace{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:2147483100;background:var(--surface,#fff)}#sx-workspace[hidden],#sx-workspace iframe[hidden]{display:none!important}#sx-workspace iframe{border:0;display:block;width:100%;height:100%;background:var(--surface,#fff)}html[data-sx-workspace]:has(#sx-workspace:not([hidden])) body{overflow:hidden!important}html[data-sx-workspace]:has(#sx-workspace:not([hidden])) body>:not(#sx-workspace):not(#sx-full-exit):not(script):not(style):not(link){visibility:hidden!important;pointer-events:none!important}';
 document.head.append(style);const host=document.createElement('div');host.id='sx-workspace';host.hidden=true;document.body.append(host);
 function classify(raw){let u;try{u=new URL(raw,location.href)}catch{return null}if(u.origin===study&&(u.pathname==='/'||u.pathname==='/index.html'))return {kind:'root',hash:u.hash||'#home'};if(u.origin===study&&['/notes','/notes/','/notes/index.html'].includes(u.pathname))return {kind:'notes',hash:u.hash||'#notes'};return null}
 function navigate(raw){const dest=classify(raw);if(!dest)return false;const hash=dest.kind==='root'?dest.hash:'#workspace/'+dest.kind+'/'+encodeURIComponent(dest.hash);if(location.hash!==hash)window.sxSectionGo(hash);else if(dest.kind!=='root')send(frames.get(dest.kind),'local-route',{hash:dest.hash});return true}
-function send(record,action,extra={}){if(record?.frame?.contentWindow)record.frame.contentWindow.postMessage({samxWorkspace:1,action,...extra},record.origin)}
+function send(record,action,extra={}){
+ const child=record?.frame?.contentWindow;
+ if(!child)return;
+ // Update the retained reader before painting its previous unit.
+ if(action==="local-route" && record.origin===location.origin && child.samxApplyNotesRoute){child.samxApplyNotesRoute(extra);return}
+ child.postMessage({samxWorkspace:1,action,...extra},record.origin);
+}
 function broadcast(){const on=!!document.fullscreenElement;for(const rec of frames.values())send(rec,'state',{on})}
 function createNotesFrame(hash='#notes'){
  const existing=frames.get('notes');if(existing)return existing;
