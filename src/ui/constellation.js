@@ -18,7 +18,7 @@
   cancelAnimationFrame(entryFrame);
   entryFrame=requestAnimationFrame(()=>{
    if(!moving()||root.dataset.focusRoom||document.hidden)return;
-   const tiles=document.querySelectorAll('#app :is(.wp-card,.sx-syl-page-tile,.sx-date-row,.nf-tile,.sx-simple-music-row,.setting-link,.sx-pdf-row,.subject,.unit),.book .study-card');
+   const tiles=document.querySelectorAll('#landing .exam-tile,#app :is(.wp-card,.sx-syl-page-tile,.sx-date-row,.nf-tile,.sx-simple-music-row,.setting-link,.sx-pdf-row,.subject,.unit),.book .study-card');
    let order=0;
    for(const tile of tiles){
     const rect=tile.getBoundingClientRect();
@@ -32,6 +32,30 @@
  }
  addEventListener('hashchange',reveal);
  addEventListener('pageshow',reveal);
+ // Move the tile highlight locally; never add a screen-wide tap overlay.
+ const surfaces='.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.study-card,.sx-pdf-row,.setting-link,.wp-card,.subject';
+ let lit=null,lightFrame=0;
+ function light(e){
+  const tile=moving()&&e.target.closest?.(surfaces);
+  if(lit!==tile)lit?.style.removeProperty('--light-x');
+  lit=tile||null;
+  cancelAnimationFrame(lightFrame);
+  if(!lit)return;
+  lightFrame=requestAnimationFrame(()=>{
+   const rect=lit.getBoundingClientRect();
+   const x=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));
+   lit.style.setProperty('--light-x',(32+68*x)+'%');
+  });
+ }
+ addEventListener('pointermove',e=>{if(e.pointerType==='mouse')light(e)},{passive:true});
+ document.addEventListener('pointerleave',()=>light({target:document}));
+ addEventListener('pointerdown',e=>{
+  if(!moving()||e.button!==0)return;
+  const tile=e.target.closest?.(surfaces);
+  if(!tile)return;
+  const icon=tile.querySelector('.subject-art,.study-art,.sx-discipline-icon,.nf-tile-icon,.sx-pdf-icon');
+  icon?.animate?.([{scale:1},{scale:.90,rotate:'-5deg'},{scale:1.08,rotate:'3deg'},{scale:1,rotate:'0deg'}],{duration:340,easing:'ease-out'});
+ },{passive:true});
  function aim(e){
   if(!moving())return;
   pointer={x:e.clientX,y:e.clientY,time:performance.now(),touch:e.pointerType!=='mouse'};

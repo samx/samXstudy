@@ -3,7 +3,11 @@
  html[data-mode]{color-scheme:light!important;--surface:#fff;--surface-soft:#eff4ff;--copy:#142849;--quiet:#445b80;--outline:#ccd9ef;--link:#1556b4;--tint:#dce9ff;--depth:0 5px 14px #263e7210}
  html[data-mode=dark]{color-scheme:dark!important;--surface:#142039;--surface-soft:#101a30;--copy:#f1f6ff;--quiet:#b8c9e7;--outline:#324767;--link:#9cc7ff;--tint:#20395e;--depth:0 5px 18px #01061630}
  html[data-mode] body:not(.sx-install-landing){text-size-adjust:100%;-webkit-text-size-adjust:100%}
- html:not([data-focus-room]) #sky-dots{background:none!important}
+ html:not([data-focus-room]) #sky-dots{
+  --mist:#bda3ff44;--tide:#6be5d936;--peach:#ffb49e30;
+  background:radial-gradient(ellipse 80% 54% at 92% 3%,var(--mist),transparent),radial-gradient(ellipse 68% 58% at 2% 64%,var(--tide),transparent),radial-gradient(ellipse 65% 40% at 95% 95%,var(--peach),transparent)!important
+ }
+ html[data-mode=dark] #sky-dots{--mist:#7657d449;--tide:#1bbaae28;--peach:#305cd536}
  :where(button,a,input,select,summary):focus-visible{outline:3px solid var(--focus-ring)!important;outline-offset:3px}
  html[data-mode] body:is(.r-exams,.r-datesheet) #app>:is(h1,p,.muted,small),
  .sx-pdf-shell>:is(h2,p,.muted),.sx-pdf-shell [role=alert]{color:var(--copy)!important;text-shadow:none!important}
@@ -189,15 +193,15 @@
 /* Shared touch feedback. The keyboard focus indicator stays visible. */
 @layer surface {
  :root,*,*::before,*::after{-webkit-tap-highlight-color:transparent!important}
- :root{--focus-ring:#7545b8;--rim:#a895ee;--rim-end:#8bbce8;--halo:11%;--base-a:#fff;--base-b:#f9fbff;--line-soft:#d7e1f0}
- html[data-mode=dark]{--focus-ring:#d1baff;--rim:#897ad8;--rim-end:#499789;--halo:14%;--base-a:#18253e;--base-b:#101a2f;--line-soft:#2b3c56}
+ :root{--focus-ring:#7545b8;--rim:#9673f8;--rim-end:#60bafa;--halo:21%;--base-a:#fff;--base-b:#f9fbff;--line-soft:#d7e1f0}
+ html[data-mode=dark]{--focus-ring:#d1baff;--rim:#8760fa;--rim-end:#499ddd;--halo:28%;--base-a:#18253e;--base-b:#101a2f;--line-soft:#2b3c56}
  :is(a,button,summary,[role=button]):focus:not(:focus-visible){outline:none!important}
  :is(a,button,summary,[role=button],input,select,textarea):focus-visible{outline-color:var(--focus-ring)!important}
  :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n+2){
-  --rim:#49b9ad;--rim-end:#8ab8e4
+  --rim:#14b99b;--rim-end:#41bce3
  }
  :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.sx-pdf-row,.subject,.unit,.wp-card):nth-child(3n){
-  --rim:#e59884;--rim-end:#d2a2de
+  --rim:#fb8990;--rim-end:#f1ae50
  }
  /* A two-tone edge and a soft corner glow without overlays on text or icons. */
  :is(.layout .study-link,.layout .panel,.layout .progress,.sx-syl-page-tile,.sx-pdf-row,.nf-tile,.nf-timer:not(.nf-full),.sx-simple-music-row,.wp-card,.setting-link,.appearance,.sx-date-row,#landing .exam-tile,.book .study-card:not(.completed),html[data-samx-app=notes] #app :is(.subject,.unit,.chapter,.nr-index)):not([aria-pressed=true],.selected,.active,.completed){
@@ -206,13 +210,12 @@
   --edge-b:color-mix(in srgb,var(--rim-end) 48%,var(--line-soft));
   border:1px solid transparent!important;
   background:
-    radial-gradient(ellipse 138px 92px at 100% 0%,var(--glint),transparent) padding-box,
-    radial-gradient(ellipse 90px 62px at 0% 100%,color-mix(in srgb,var(--rim-end) 6%,transparent),transparent) padding-box,
-    linear-gradient(125deg,var(--base-a),var(--base-b)) padding-box,
-    linear-gradient(135deg,var(--line-soft) 4%,var(--edge-a) 43%,var(--edge-b) 62%,var(--line-soft) 96%) border-box!important;
-  box-shadow:0 5px 16px #1723420b,inset 0 1px #ffffff13!important
+    radial-gradient(ellipse 52% 145% at var(--light-x,100%) 0%,var(--glint),transparent 94%) padding-box,
+    linear-gradient(112deg,color-mix(in srgb,var(--base-a) 90%,var(--rim-end)),var(--base-a) 49%,color-mix(in srgb,var(--base-b) 88%,var(--rim-end))) padding-box,
+    linear-gradient(120deg,var(--edge-a),var(--line-soft) 38%,var(--edge-b) 88%,var(--edge-a)) border-box!important;
+  box-shadow:inset 0 1px #ffffff30,0 4px 12px color-mix(in srgb,var(--rim) 8%,transparent)!important
  }
- html[data-mode=dark] :is(.study-link,.panel,.nf-tile,.book .study-card,.sx-pdf-row,.sx-syl-page-tile){--halo:11%}
+ html[data-mode=dark] :is(.study-link,.panel,.nf-tile,.book .study-card,.sx-pdf-row,.sx-syl-page-tile){--halo:23%}
  html[data-mode=light] .layout .semester-link{
   background:radial-gradient(ellipse at 94% 0%,#cbf7ef,transparent 50%),linear-gradient(115deg,#e1e5ff,#e7ddff)!important;
   border-color:#c5bcf1!important
@@ -221,12 +224,12 @@
   background:radial-gradient(ellipse at 98% 0%,#215458,transparent 53%),linear-gradient(115deg,#26345d,#3b3060)!important;
   border-color:#686798!important
  }
- .book .study-card:not(.completed){--halo:8%}
+ .book .study-card:not(.completed){--halo:15%}
  .book #long .study-card{--rim:#b598f5;--rim-end:#eaabbe}
  .book #short .study-card{--rim:#5ccbbb;--rim-end:#9b91ec}
  @media(hover:hover) and (pointer:fine){
   :is(.study-link,.panel,.exam-tile,.sx-syl-page-tile,.nf-tile,.sx-pdf-row,.study-card,.subject,.setting-link):hover{
-   --glint:color-mix(in srgb,var(--rim) 22%,transparent)!important;
+   --glint:color-mix(in srgb,var(--rim) 32%,transparent)!important;
    --edge-a:var(--rim)!important;--edge-b:var(--rim-end)!important
   }
  }
@@ -270,39 +273,55 @@
  }
  .sx-discipline-icon[data-mark] svg{stroke:currentColor!important;color:white!important;filter:none!important}
  #landing{
-  max-width:840px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  max-width:1000px!important;grid-template-columns:minmax(0,1fr)!important;
   padding:clamp(14px,4vw,26px)!important;gap:clamp(12px,2.8vw,20px)!important
  }
  #landing .landing-title{letter-spacing:-.04em!important;padding:8px 0 12px!important}
  #landing .maths-group:not([hidden]),#landing .landing-grid{opacity:1!important;filter:none!important;align-content:stretch!important}
  #landing a.exam-tile[data-mark-id]:not([hidden]){
-  --rim:var(--subject);--halo:12%;--rim-end:var(--shine);
+  --rim:var(--subject);--halo:23%;--rim-end:var(--shine);
   --line-soft:color-mix(in srgb,var(--subject) 12%,var(--base-a));
   --edge-a:color-mix(in srgb,var(--subject) 38%,var(--base-a));
   --edge-b:color-mix(in srgb,var(--shine) 64%,var(--base-a));
   position:relative;isolation:isolate;overflow:hidden!important;
-  display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
-  flex-direction:column!important;gap:20px!important;
-  padding:clamp(15px,4.4vw,26px)!important;min-height:clamp(132px,37vw,180px)!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex-direction:row!important;gap:clamp(15px,4vw,23px)!important;
+  padding:clamp(14px,4vw,22px) clamp(16px,4.6vw,24px)!important;min-height:clamp(84px,22vw,108px)!important;
   border-radius:clamp(19px,4.9vw,26px)!important;
   text-decoration:none;filter:none!important;opacity:1!important;
   box-shadow:0 6px 18px color-mix(in srgb,var(--subject) 8%,transparent),inset 0 1px #fff2!important
  }
- html[data-mode=dark] #landing a.exam-tile[data-mark-id]{--rim:var(--shine);--halo:14%;--edge-a:color-mix(in srgb,var(--shine) 42%,#13223b);--edge-b:color-mix(in srgb,var(--subject) 42%,#13223b)}
- #landing a.exam-tile[data-mark-id] h2{font:750 clamp(20px,5.5vw,28px)/1.12 system-ui!important;letter-spacing:-.035em!important;color:var(--copy)!important;margin:0!important}
+ html[data-mode=dark] #landing a.exam-tile[data-mark-id]{--rim:var(--shine);--halo:28%;--edge-a:color-mix(in srgb,var(--shine) 42%,#13223b);--edge-b:color-mix(in srgb,var(--subject) 42%,#13223b)}
+ #landing a.exam-tile[data-mark-id] h2{font:750 clamp(20px,5.5vw,25px)/1.12 system-ui!important;letter-spacing:-.035em!important;color:var(--copy)!important;margin:0!important}
  #landing .subject-art{display:flex}
  #landing .subject-art .sx-discipline-icon{display:grid!important;place-items:center;width:clamp(46px,13vw,62px)!important;aspect-ratio:1;height:auto!important;border-radius:31%!important;background:linear-gradient(140deg,color-mix(in srgb,var(--shine) 78%,var(--subject)) -20%,var(--subject) 78%)!important}
  #landing .subject-art svg{width:64%!important;height:64%!important;fill:none}
- #landing .subject-arrow{position:absolute;top:clamp(17px,5vw,28px);right:clamp(15px,4vw,25px);width:20px;height:20px;stroke:var(--quiet);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
- #landing .subject-echo{position:absolute;z-index:-1;bottom:-17%;right:-13%;width:64%;opacity:.075;color:var(--subject);rotate:-14deg;pointer-events:none}
+ #landing .subject-arrow{margin-left:auto;flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:color-mix(in srgb,var(--base-a) 76%,transparent);stroke:var(--copy);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ #landing .subject-echo{position:absolute;z-index:-1;bottom:-31%;right:14%;height:125%;width:auto;opacity:.09;color:var(--subject);rotate:-14deg;pointer-events:none}
  html[data-mode=dark] #landing .subject-echo{color:var(--shine);opacity:.095}
  @media(min-width:760px){
-  #landing:has(>[data-exam-subject]:nth-child(5 of [data-exam-subject]:not([hidden]))){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #landing{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  }
  @media(hover:hover) and (prefers-reduced-motion:no-preference){
   html:not([data-samx-motion=off]) #landing :is(.subject-arrow,.subject-echo,.subject-art){transition:translate .23s,scale .26s,rotate .28s}
   html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-arrow{translate:2px -2px}
   html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-echo{rotate:-5deg;scale:1.1}
   html:not([data-samx-motion=off]) #landing .exam-tile:hover .subject-art{scale:1.06}
+ }
+}
+@property --light-x{syntax:"<percentage>";inherits:false;initial-value:100%}
+@layer surface{
+ #landing .exam-tile::before{
+  content:"";position:absolute;inset:0 0 0 48%;pointer-events:none;z-index:-1;
+  background:repeating-radial-gradient(ellipse 110% 180% at 100% 140%,transparent 0 10px,currentColor 11px,transparent 12px 18px);
+  color:var(--subject);opacity:.12;mask-image:linear-gradient(90deg,transparent,#000)
+ }
+ html[data-mode=dark] #landing .exam-tile::before{color:var(--shine)}
+ #landing .subject-echo{aspect-ratio:1}
+ @media(max-width:350px){#landing .subject-echo{right:16%;height:100%;bottom:-15%}}
+ @media(prefers-reduced-motion:no-preference){
+  html:not([data-samx-motion=off]) :is(.study-link,.exam-tile,.nf-tile,.sx-syl-page-tile,.study-card,.sx-pdf-row,.setting-link,.wp-card,.subject){
+   transition:--light-x .32s ease-out,transform .23s ease-out,scale .17s ease-out,box-shadow .24s ease-out!important
+  }
  }
 }
