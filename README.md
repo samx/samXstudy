@@ -6,7 +6,9 @@
 
 [Open Study](https://samxstudy.vercel.app/) · [Notes](https://samxstudy.vercel.app/notes/) · [PYQ Library](https://samxstudy.vercel.app/#pyq) · [Install](https://samxstudy.vercel.app/install.html) · [Report an issue](https://github.com/samx/samXstudy/issues)
 
-> Independent student project, not an official MDU service. Verify examination schedules, syllabus editions and paper provenance against university sources. This README describes the repository inspected on 16 December 2026, not a guarantee of live service availability or academic completeness.
+> Independent student project, not an official MDU service. Verify examination schedules, syllabus editions and paper provenance against university sources.
+
+![samXstudy desktop preview](docs/preview.webp)
 
 ## Contents
 
@@ -317,3 +319,5 @@ Built as the SamX student study ecosystem.
 ## Admin portal
 
 The standalone admin frontend has been retired. Existing database migrations and published records are retained. Manage content through authorized backend access.
+
+[More projects](https://samxlabs.vercel.app/) · [Portfolio](https://samx-me.vercel.app/)

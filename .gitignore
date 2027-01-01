@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.vercel/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
