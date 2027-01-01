@@ -1,5 +1,5 @@
 /* SamX Study: network-first app shell; exact-URL offline fallback. */
-const CACHE = "samx-release-2026-12-30-desktop-1";
+const CACHE = "samx-release-2027-01-01-wt-1";
 const FILES = [
   "src/ui/welcome.css?v=desktop-1",
   "src/ui/revision.css",
@@ -32,6 +32,7 @@ const FILES = [
   "focus-boy.svg",
   "focus-cabin.svg",
   "samx-aurora.html",
+  "samx-wt.html","src/data/wt-questions.js","src/features/library/scope.js?v=wt-1",
   "samx-chemistry.html",
   "src/ui/fixes.css?v=iris-1",
   "samx-semester-exam.html",

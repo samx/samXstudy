@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-revision>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop Technology · samXstudy</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/src/ui/exam-theme.css?v=profile-2">
+<script defer src="/src/ui/constellation.js?v=orbit-2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg) var(--backdrop) fixed;min-height:100vh;isolation:isolate}
+#sky-dots{position:fixed;inset:0;pointer-events:none;z-index:-1}
+main{width:min(940px,100%);margin:auto;padding:22px 15px 80px}
+.row,nav{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+nav{justify-content:space-between;margin-bottom:18px}
+a,button,select{font:inherit;color:inherit;font-size:14px;font-weight:650;padding:10px 14px;border-radius:24px;border:1px solid var(--line);background:var(--panel);cursor:pointer;text-decoration:none}
+option{color:#182443;background:white}
+button:hover,a:hover{background:var(--panel-hover)}
+button[aria-pressed=true]{background:#b7ebda;color:#183e42;border-color:transparent}
+header,.question{padding:clamp(16px,3vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+header{background:linear-gradient(110deg,var(--purple-tint),var(--panel))}
+small,.meta,summary{font-size:13px;color:var(--muted);line-height:1.6}
+h1{margin:6px 0 14px;font-size:clamp(24px,4vw,36px);letter-spacing:-.04em}
+h2{font-size:21px;margin:28px 0 14px}
+#topics,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#topics{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+#topics button{text-align:left;border-radius:17px;padding:13px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+#topics small{color:inherit;font-size:12px;font-weight:500}
+.track{height:5px;border-radius:6px;background:var(--line);width:100%;overflow:hidden;margin-top:auto}
+.track i{display:block;height:100%;background:var(--purple);border-radius:6px}
+[aria-pressed=true] i{background:#33776c}
+.question{display:flex;flex-direction:column;gap:14px}
+.prompt{font-size:17px;font-weight:600;line-height:1.55}
+.q-actions{margin-top:auto}
+.star{color:var(--gold);font-weight:700;font-size:13px}
+summary{cursor:pointer;margin-top:12px}
+#status{margin-top:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}#topics{grid-template-columns:1fr 1fr}#topics button{font-size:14px;padding:11px}button,select,a{font-size:13px;padding:10px}nav{font-size:13px}}
+</style></head>
+<body><main>
+<nav><a href="samx-semester-exam.html">← Semester Exam</a><strong id="progress"></strong></nav>
+<header><small>MDU · SEMESTER 1 &nbsp; / &nbsp; 25ESC-ME-102-H</small>
+<h1>Workshop Technology</h1>
+<div class="row" id="modes">
+<button data-mode="short" aria-pressed="true">Q1 · Short</button>
+<button data-mode="long" aria-pressed="false">Q2–9 · Long</button>
+<select id="source" aria-label="Paper source"><option value="all">All papers</option><option value="exam">Solved exams</option><option value="model">Model tests</option></select>
+<button id="stars" aria-pressed="false">★ Repeated</button>
+</div>
+<details><summary>How repeats are counted · WT-1.pdf</summary>
+<p class="meta">★ marks a shared question or subpart across distinct papers, including short and long variants. ★★ marks a repeat in both solved exams. Counts include all five papers. Topic bars compare appearances within the current filters. Matching prompts share one practice tile.</p>
+<p class="meta">Questions are lightly edited for clarity. Page numbers refer to the PDF. Model I Q1(d–e) and Model II Q8 are missing from the readable prompts. Duplicate scans count once.</p></details></header>
+<h2>Topic analysis</h2><div id="topics"></div>
+<div id="status" class="meta" role="status"></div><div id="list"></div>
+</main>
+<script src="src/data/wt-questions.js"></script>
+<script src="src/features/learning/learn-ai.js?v=calm-1"></script>
+<script>
+const el=id=>document.getElementById(id);
+const papers=['','Model I','Model II','Model III','Dec 2025','May 2026'];
+const storage='samx-wt-done-v1';
+let mode='short',topic='',stars=false,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
+const groups=new Map();
+for(const item of wtQuestions){
+ item.id=item.refs[0].slice(0,2);
+ item.mode=/[a-f]/.test(item.id)?'short':'long';
+ if(item.key==='-')continue;
+ if(!groups.has(item.key))groups.set(item.key,new Set());
+ for(const ref of item.refs)groups.get(item.key).add(ref[0]);
+}
+function paint(){
+ el('progress').textContent=wtQuestions.filter(x=>done.has(x.id)).length+' / '+wtQuestions.length+' practised';
+ document.querySelectorAll('[data-done]').forEach(b=>{
+  const yes=done.has(b.dataset.done);
+  b.setAttribute('aria-pressed',yes);
+  b.textContent=yes?'✓ Practised':'Mark practised';
+  b.closest('article').classList.toggle('completed',yes);
+ });
+}
+function citation(ref){
+ const n=ref[1];
+ return papers[ref[0]]+' · Q'+(/[a-f]/.test(n)?'1('+n+')':n)+' · p. '+ref.slice(2);
+}
+function card(item){
+ const group=groups.get(item.key);
+ const label=group?(group.has('4')&&group.has('5')?'★★ Both exams':'★ Repeated')+' · '+group.size+' papers':'';
+ return `<article class="question"><div class="meta">${item.show.map(citation).join('<br>')}</div>
+ ${label?'<div class="star">'+label+'</div>':''}
+ <div class="prompt">${item.q}</div>
+ <div class="row q-actions"><button data-done="${item.id}"></button><button data-ai="${item.id}">✦ AI Explain</button></div></article>`;
+}
+function render(){
+ const source=el('source').value;
+ const rows=wtQuestions.filter(x=>x.mode===mode&&(!stars||groups.has(x.key))).map(x=>({...x,
+ show:x.refs.filter(r=>source==='all'||(source==='exam')===(+r[0]>3))})).filter(x=>x.show.length);
+ const names=[...new Set(rows.map(x=>x.topic))];
+ const select=name=>rows.filter(x=>!name||x.topic===name);
+ const count=items=>items.reduce((n,x)=>n+x.show.length,0);
+ const max=Math.max(1,...names.map(n=>count(select(n))));
+ el('topics').innerHTML=['',...names].map(name=>{
+  const items=select(name),n=count(items),total=new Set(items.flatMap(x=>x.show.map(r=>r[0]))).size;
+  return `<button data-topic="${name}" aria-pressed="${topic===name}">${name||'All topics'}<small>${n} asked · ${total} paper${total===1?'':'s'}</small><span class="track"><i style="width:${name?n/max*100:n?100:0}%"></i></span></button>`;
+ }).join('');
+ el('status').textContent=select(topic).length+' practice tile'+(select(topic).length===1?'':'s')+' · '+(mode==='short'?'Q1 short answers':'Long answers')+' · ★ shared question or subpart';
+ el('list').innerHTML=names.filter(n=>!topic||topic===n).map(n=>{
+ const items=select(n);
+ return `<section class="unit"><h2>Unit ${items[0].unit} · ${n}</h2><div class="grid">${items.map(card).join('')}</div></section>`;
+ }).join('');
+ paint();
+}
+el('source').onchange=()=>{topic='';render()};
+el('modes').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='stars'){stars=!stars;b.setAttribute('aria-pressed',stars)}
+ else{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ topic='';render();
+};
+el('topics').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ topic=b.dataset.topic;render();el('status').scrollIntoView({block:'start'});
+};
+el('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {done:id,ai}=b.dataset;
+ if(ai){
+ const item=wtQuestions.find(x=>x.id===ai);
+ SamxLearnAI.open(item.q,'Workshop Technology',item.topic,'MDU Semester 1 · '+mode+' answer');return;
+ }
+ if(done.has(id))done.delete(id);else done.add(id);
+ try{localStorage.setItem(storage,JSON.stringify([...done]))}catch{}
+ paint();
+};
+render();
+</script></body></html>
