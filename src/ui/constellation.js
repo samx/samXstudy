@@ -18,7 +18,7 @@
   cancelAnimationFrame(entryFrame);
   entryFrame=requestAnimationFrame(()=>{
    if(!moving()||root.dataset.focusRoom||document.hidden)return;
-   const tiles=document.querySelectorAll('#landing .exam-tile,#app :is(.wp-card,.sx-syl-page-tile,.sx-date-row,.nf-tile,.sx-simple-music-row,.setting-link,.sx-pdf-row,.subject,.unit),.book .study-card');
+   const tiles=document.querySelectorAll('#landing .exam-tile,#app :is(.wp-card,.sx-syl-page-tile,.sx-date-row,.nf-tile,.sx-simple-music-row,.setting-link,.sx-pdf-row,.subject,.unit,.note-resume,.nr-index),.book .study-card');
    let order=0;
    for(const tile of tiles){
     const rect=tile.getBoundingClientRect();
@@ -115,7 +115,7 @@
     for(const b of bucket){
      const d=((b.x-x)**2+(b.y-y)**2)/(range*range);
      if(d>=1)continue;
-     ctx.globalAlpha=(1-d)*((dark ? .22 : .17)+near*.32);
+     ctx.globalAlpha=(1-d)*((dark ? .22 : .085)+near*.32);
      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(b.x,b.y);ctx.stroke();
      if(d<.8&&i%9===0){
       const k=(t*.48+b.r)%1;
@@ -129,10 +129,10 @@
    ctx.fillStyle=colors[i%3];
    const pulse=(1+Math.sin(t*1.6))/2;
    if(i%4===0||near>.1){
-    ctx.globalAlpha=.045+.055*pulse+.11*near;
+    ctx.globalAlpha=(dark ? .045 : .018)+.036*pulse+.11*near;
     ctx.beginPath();ctx.arc(x,y,3.3+pulse*2+near*4,0,2*Math.PI);ctx.fill();
    }
-   ctx.globalAlpha=Math.min(1,(dark ? .42 : .33)+pulse*.24+near*.32);
+   ctx.globalAlpha=Math.min(1,(dark ? .42 : .19)+pulse*(dark ? .24 : .13)+near*.32);
    ctx.beginPath();ctx.arc(x,y,.95+a.s*.46+near,0,2*Math.PI);ctx.fill();
   }
  }

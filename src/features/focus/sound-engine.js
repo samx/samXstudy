@@ -61,7 +61,25 @@ window.SamxFocusEngine = function createFocusEngine(env=window){
       const soft=keep(ctx.createBiquadFilter());soft.type='lowpass';soft.frequency.value=900;soft.connect(out);
       const chirp=(min,gap,hz,sweep,level)=>env.setTimeout(function next(){if(ticket!==generation)return;const t0=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(),f=hz*(.8+random()*.5);o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*sweep,t0+.12);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(level,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.18);o.connect(g);g.connect(out);o.start(t0);o.stop(t0+.2);o.onended=()=>g.disconnect();env.setTimeout(next,min+random()*gap)},min);
       if(id==='frozen-serenity'){band(noise('brown'),120,variant?2400:1600,.5,out,.03,23);band(noise(),500,2600,.045,out,.008,31);chirp(90,220,900,.6,.018)}
-      else if(id==='zen-garden'){band(noise('brown'),90,variant?900:650,.32,out,.1,17);tone(196,.025,-.2,soft);chirp(1400,4200,2600,1.35,.035)}
+      else if(id==='zen-garden'){
+        if(variant){
+          band(noise('brown'),90,900,.32,out,.1,17);
+          tone(196,.025,-.2,soft);
+          chirp(1400,4200,2600,1.35,.035);
+        }else{
+          // Slow overlapping swells keep Soft Breeze free of sudden transients.
+          band(noise('brown'),100,600,.21,out,.044,19);
+          const pad=gain(.72,soft);
+          mod(pad.gain,.15,27);
+          tone(146.83,.027,-.14,pad);
+          tone(220,.019,.16,pad);
+          tone(329.63,.009,-.25,pad);
+          const upper=gain(.5,pad);
+          mod(upper.gain,.47,37);
+          tone(369.99,.012,.26,upper);
+          tone(440,.005,-.18,upper);
+        }
+      }
       else if(id==='binaural-beats'){tone(174,.09,-1,out,false);tone(variant?184:180,.09,1,out,false)}
       else chords[id].forEach((hz,i)=>tone(hz*(variant?1.122:1),i?.05:.09,[-.2,.2,0][i]||0,soft));
       scene={id,out,rain,overlay,nodes,sources};ramp(out.gain,1,1.8);return true;
